@@ -20,10 +20,22 @@
 * Week 25.5. - 31.5.
 
 ### First coding period and evaluation (1.6.-3.7.)
+* Week
+* Week
+* Week
+* Week
 
 ### Second coding period and evaluation (29.6.-31.7.)
+* Week
+* Week
+* Week
+* Week
 
 ### Third coding period and evaluation (27.7.-31.8.)
+* Week
+* Week
+* Week
+* Week
 
 ### Appleseed inspired
 * [Animation](https://github.com/lorentzo/GSOC-Appleseed/wiki/Appleseed-inspired:-animation)
