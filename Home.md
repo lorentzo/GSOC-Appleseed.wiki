@@ -1,4 +1,4 @@
-# Home
+Project proposal: https://gist.github.com/lorentzo/f0c5e896f92ca54d151e1679be59689f
 
 Important dates: 
 
