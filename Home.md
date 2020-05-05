@@ -8,12 +8,12 @@ Important dates:
 * **June 29 - July 27** Second coding period
 * **July 27 - 31** Second evaluation period
 * **July 27 - August 24** Final coding period
-* **August 24 - 31** Students submit their code, write final report, and submit a final evaluation of their mentor
+* **August 24 - 31** Students submit their code, write the final report.
 
 * **September 8** Students passing GSoC 2020 are announced
 
 ### Bonding period (4.5.-1.6.)
-* [Week 4.5. - 10.5.]()
+* [Week 4.5. - 10.5.](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-4.5.-Till-10.5.)
 * Week 11.5. - 17.5
 * Week 18.5. - 24.5.
 * Week 25.5. - 31.5.
