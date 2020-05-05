@@ -23,3 +23,6 @@ Important dates:
 ### Second coding period and evaluation (29.6.-31.7.)
 
 ### Third coding period and evaluation (27.7.-31.8.)
+
+### Appleseed inspired
+* [Animation](https://github.com/lorentzo/GSOC-Appleseed/wiki/Appleseed-inspired:-animation)
