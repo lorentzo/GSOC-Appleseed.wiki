@@ -1,0 +1,25 @@
+# Home
+
+Important dates: 
+
+* **May 4 - June 1** Community Bonding Period
+* **June 1 - 29** First coding period
+* **June 29 - July 3** First evaluation period
+* **June 29 - July 27** Second coding period
+* **July 27 - 31** Second evaluation period
+* **July 27 - August 24** Final coding period
+* **August 24 - 31** Students submit their code, write final report, and submit a final evaluation of their mentor
+
+* **September 8** Students passing GSoC 2020 are announced
+
+### Bonding period (4.5.-1.6.)
+* [Week 4.5. - 10.5.]()
+* Week 11.5. - 17.5
+* Week 18.5. - 24.5.
+* Week 25.5. - 31.5.
+
+### First coding period and evaluation (1.6.-3.7.)
+
+### Second coding period and evaluation (29.6.-31.7.)
+
+### Third coding period and evaluation (27.7.-31.8.)
