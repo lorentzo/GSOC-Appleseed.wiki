@@ -51,7 +51,15 @@ Microfacet theory:
 
 ### Analysis of normal mapping problems.
 Non-symmetry:
-* Perturbed shading normals correspond to non-symmetric BRDF modification. Problem for bidirectional light transport.
-  * To achieve the effect of perturbed shading normal, foreshortening factor for light vector must use shading normal insted of geometric normal which results in non-symmetrical BRDF. [FURTHER DISCUSSION REQUIRED].
+* Perturbed shading normals correspond to non-symmetric BRDF modification. The problem for bidirectional light transport.
+  * To achieve the effect of perturbed shading normal, foreshortening factor for light vector must use shading normal instead of geometric normal which results in non-symmetrical BRDF. [FURTHER DISCUSSION REQUIRED].
+
+Tilting of the positive hemisphere:
+* Shading normals that represent fake geometry tilt positive hemisphere of outgoing directions so that the part of the hemisphere is under the real surface causing:
+  * contributions from the negative part of the hemisphere (view direction below the hemisphere) must be discarded which results in black fringes and darkening,
+  * leaking light through the surface where positive part of the hemisphere is under the surface.
+
 Energy conservation:
-* 
+* Foreshortening factor can be moved outside of the integral equation for energy conservation. Viewing directions perpendicular to geometric normal can cause large values.
+
+### Microsurface model
