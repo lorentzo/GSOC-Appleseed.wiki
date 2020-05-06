@@ -5,9 +5,12 @@
 ### Tuesday
 * Google Summer of code reading "next steps".
 * Meeting with Lars.
-* Channels for GSOC projects are opened.
+* Discord channels for GSOC projects are opened.
+* Setting up Journal repository.
 
 ### Wednesday
+* Investigating paper: Microfacet based Normal Mapping for Robust Monte Carlo Path Tracing. Schussler, Heitz, Hanika, Dachbacher in more detail.
+  * This paper is fundamental for my project. Project refinement should be done based on it.
 
 ### Thursday
 
