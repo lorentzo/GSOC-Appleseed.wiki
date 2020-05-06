@@ -70,3 +70,10 @@ Microfacet model as an alternative to shading normals. Instead of replacing geom
 Microsurface is composed of asymmetric cavities inspired by V-cavity model [Torrance and Sparrow 1967] composed of only two facets:
 * one facet is orientated by sampled normal from the normal map (aka perturbed normal) this normal has the dominant influence on the appearance,
 * the other is tangent to the geometric surface. This facet ensures that the average normal of microsurface remains the geometric normal. Where the average normal of the microsurface is normal of both facets weighted by their areas).
+
+Keypoints:
+* This definition results in discrete distribution of microfacet normals (Dirac delta distributions) which enables preserving high-frequency detail. That is, the final appearance of the surface is the result of microsurface and BRDF.
+* This configuration maximizes the surface area with perturbed normal and minimizes surface area with tangent normal. That is why the perturbed normal is dominant in appearance.
+* Tangent facet is not interacting with half of the incident directions.
+
+#### 2. Distribution of normals.
