@@ -116,3 +116,21 @@ BRDF of facet with perturbed normal is given by the user. BRDF of tangent facet 
 * Using specular BRDF for BRDF of the tangent facet.
   * Tangent facet is a reflector of the perturbed facet and the resulting appearance of the microsurface is driven by perturbed facet BRDF.
   * Evaluation and sampling of multiple scattering BRDF: TODO.
+
+### Results
+
+#### Validation
+* Artefacts
+* Energy conservation
+* Symmetry.
+* Performance.
+
+TODO
+
+#### Default model
+* Better results are with BRDF of tangent facet that is same as BRDF for perturbed facet. Interesting explanation.
+
+TODO
+
+#### Implementation
+TODO
