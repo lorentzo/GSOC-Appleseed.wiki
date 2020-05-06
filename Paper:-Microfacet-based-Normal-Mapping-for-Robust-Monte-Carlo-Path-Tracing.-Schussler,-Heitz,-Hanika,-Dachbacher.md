@@ -1,5 +1,7 @@
 This paper is fundamental for my project.
 
+Paper and supplemental are available [here](https://blogs.unity3d.com/2017/10/02/microfacet-based-normal-mapping-for-robust-monte-carlo-path-tracing/)
+
 ## Summary
 
 ## Keypoints per sections
@@ -71,9 +73,27 @@ Microsurface is composed of asymmetric cavities inspired by V-cavity model [Torr
 * one facet is orientated by sampled normal from the normal map (aka perturbed normal) this normal has the dominant influence on the appearance,
 * the other is tangent to the geometric surface. This facet ensures that the average normal of microsurface remains the geometric normal. Where the average normal of the microsurface is normal of both facets weighted by their areas).
 
-Keypoints:
-* This definition results in discrete distribution of microfacet normals (Dirac delta distributions) which enables preserving high-frequency detail. That is, the final appearance of the surface is the result of microsurface and BRDF.
+Key points:
+* This definition results in the discrete distribution of microfacet normals (Dirac delta distributions) which enables preserving high-frequency detail. That is, the final appearance of the surface is the result of microsurface and BRDF.
 * This configuration maximizes the surface area with perturbed normal and minimizes surface area with tangent normal. That is why the perturbed normal is dominant in appearance.
 * Tangent facet is not interacting with half of the incident directions.
 
 #### 2. Distribution of normals.
+Distribution of normals describes the area of microfacets which normals are pointing in a certain direction. The area is scaled on the unit surface (equation 4). [FIGURE OUT THE IMPLEMENTATION]
+
+#### 3. Projected areas and intersection probabilities.
+* Projected areas of both facets (equations 6 and 7).
+* Probability that ray from view direction intersects one or the other facet depends on facet area (equations 8 and 9).
+* Distribution of visible normals depends on intersection probability (equation 10). [FIGURE OUT THE IMPLEMENTATION]
+
+#### 4. Masking function
+Determines fraction of microfacets with certain normal visible from view direction. In this case:
+  * both facets are fully visible and masking function equals to 1,
+  * one of them is back facing (projected area is 0) and other one is partially masked.
+
+equation 13. [FIGURE OUT THE IMPLEMENTATION]
+
+#### 5. Masking-shadowing function
+Constructed using masking function with assumption of no correlation between masking and shadowing. Equation 14. [FIGURE OUT THE IMPLEMENTATION]
+
+###
