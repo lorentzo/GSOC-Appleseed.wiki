@@ -96,4 +96,23 @@ equation 13. [FIGURE OUT THE IMPLEMENTATION]
 #### 5. Masking-shadowing function
 Constructed using masking function with assumption of no correlation between masking and shadowing. Equation 14. [FIGURE OUT THE IMPLEMENTATION]
 
-###
+### BRDF of the microsurface
+Using provided microfacet BRDFs for perturbed and tangent facets construct BRDF of the entire microsurface.
+
+#### 1. Single scatttering BRDF
+* Contribution of facets with a single microfacet normal and microfacet BRDF the BRDF for the entire surface can be obtained from single scattering microfacet BRDF [Heitz 2014] (equation 15).
+  * In this case BRDF expression is simplified (equation 17) [FIGURE OUT THE IMPLEMENTATION] which is the sum of:
+    * cosine weighted microfacet BRDF of facet with perturbed normal multiplied by intersection probability and shadowing function.
+    * cosine weighted microfacet BRDF of facet with tangent normal multiplied by intersection probability and shadowing function.
+
+#### 2. Multiple-scattering BRDF
+TODO. But, we should change the random walk algorithm with some other approach.
+
+### Choosing BRDF for tangent facet
+BRDF of facet with perturbed normal is given by the user. BRDF of tangent facet has more options but it should interfere as little as possible with the average material appearance. Options:
+* BRDF of the tangent facet is the same as BRDF of perturbed facet.
+  * It will contribute similarly as surrounding perturbed facets would. 
+  * Evaluation and sampling of multiple scattering BRDF: TODO.
+* Using specular BRDF for BRDF of the tangent facet.
+  * Tangent facet is a reflector of the perturbed facet and the resulting appearance of the microsurface is driven by perturbed facet BRDF.
+  * Evaluation and sampling of multiple scattering BRDF: TODO.
