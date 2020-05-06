@@ -1,8 +1,7 @@
-### General
+## General
 **Project proposal:** https://gist.github.com/lorentzo/f0c5e896f92ca54d151e1679be59689f
 
 **Important dates:**
-
 * **May 4 - June 1** Community Bonding Period
 * **June 1 - 29** First coding period
 * **June 29 - July 3** First evaluation period
@@ -10,9 +9,13 @@
 * **July 27 - 31** Second evaluation period
 * **July 27 - August 24** Final coding period
 * **August 24 - 31** Students submit their code, write the final report.
-
 * **September 8** Students passing GSoC 2020 are announced
 
+## Literature analysis
+* [Paper: Microfacet-based Normal Mapping for Robust Monte Carlo Path Tracing. Schussler, Heitz, Hanika, Dachbacher](https://github.com/lorentzo/GSOC-Appleseed/wiki/Paper:-Microfacet-based-Normal-Mapping-for-Robust-Monte-Carlo-Path-Tracing.-Schussler,-Heitz,-Hanika,-Dachbacher)
+
+
+## Journal
 ### Bonding period (4.5.-1.6.)
 * [Week 4.5. - 10.5.](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-4.5.-Till-10.5.)
 * Week 11.5. - 17.5
