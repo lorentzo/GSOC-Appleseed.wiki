@@ -5,7 +5,7 @@ This paper is fundamental for my project.
 ## Keypoints per sections
 
 ### Abstract
-* Normal mapping: using shading normals that deviate from geometric normals. Problems:
+* Normal mapping: shading of the surface using shading normals that deviate from geometric normals. Problems:
   * Monte Carlo path tracing: 
     * asymmetry,
     * back-facing normals,
@@ -22,3 +22,16 @@ This paper is fundamental for my project.
     * same results for forward, backward and bidirectional path tracing.
 
 ### Introduction
+Geometric details:
+* Normal mapping techniques. Started with [Blinn 1978]. 
+* Parallax mapping techniques. Not mentioned in the paper, mentioning here because of completeness (good overview: Real-time rendering, ch6: Texturing, ch17: Curves and Curved Surfaces).
+* Displacement mapping techniques. The most realistic but the most expensive. Usually, replaced by normal and parallax mapping techniques.
+
+Problem with normal mapping:
+* Physically based rendering is obtained by deriving a model of light transport within the appropriate framework [Veach 1977]. Consistency of framework, important for Monte Carlo path tracing, is violated by normal mapping:
+  * symmetry,
+  * energy conservation.
+* Part of the problem is solved by [Veach 1977], but visible artifacts are still present. One solution is to use displacement mapping where geometry is not faked. 
+
+Proposed solution:
+* Use normal mapping for faking geometric details.
