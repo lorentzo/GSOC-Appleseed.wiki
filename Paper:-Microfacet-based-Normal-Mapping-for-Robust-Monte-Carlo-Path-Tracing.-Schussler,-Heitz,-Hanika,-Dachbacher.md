@@ -46,12 +46,12 @@ Proposed solution:
 Microfacet theory:
 * Microsurface profile (tangent and normal facet) is a variant of V-cavity model [Torrance and Sparrow 1967].
 * Microfacet model construction by [Heitz 2014]
-* Evaluation of multiple scattering BRDF using random walk [Heitz 2016]. Note: est mentioned that random walk is not a good way to evaluate multiple scattering BRDF.
-* Level of detail. For short distances the normal map is used to perturb shading normal. For large distances normal map data is merged into BRDF roughness value [Han et al 2007], [Toksvig 2005], [Dupuy et al. 2013], [Olano and Baker 2010].
+* Evaluation of multiple scattering BRDF using random walk [Heitz 2016]. Note: est mentioned that a random walk is not a good way to evaluate multiple scattering BRDF.
+* Level of detail. For short distances, the normal map is used to perturb shading normal. For large distances normal map data is merged into BRDF roughness value [Han et al 2007], [Toksvig 2005], [Dupuy et al. 2013], [Olano and Baker 2010].
 
 ### Analysis of normal mapping problems.
 Non-symmetry:
-* Perturbed shading normals correspond to non-symmetric BRDF modification. The problem for bidirectional light transport.
+* Perturbed shading normals correspond to non-symmetric BRDF modification causing the problem with bidirectional light transport.
   * To achieve the effect of perturbed shading normal, foreshortening factor for light vector must use shading normal instead of geometric normal which results in non-symmetrical BRDF. [FURTHER DISCUSSION REQUIRED].
 
 Tilting of the positive hemisphere:
@@ -63,3 +63,10 @@ Energy conservation:
 * Foreshortening factor can be moved outside of the integral equation for energy conservation. Viewing directions perpendicular to geometric normal can cause large values.
 
 ### Microsurface model
+Microfacet model as an alternative to shading normals. Instead of replacing geometric normal with sampled normal from the normal map, use the sampled normal to determine the orientation of microfacets. 
+* Apparent orientation of the surface is changed locally, maintaining BRDF validity using microfacet theory.
+
+#### 1. Microsurface profile
+Microsurface is composed of asymmetric cavities inspired by V-cavity model [Torrance and Sparrow 1967] composed of only two facets:
+* one facet is orientated by sampled normal from the normal map (aka perturbed normal) this normal has the dominant influence on the appearance,
+* the other is tangent to the geometric surface. This facet ensures that the average normal of microsurface remains the geometric normal. Where the average normal of the microsurface is normal of both facets weighted by their areas).
