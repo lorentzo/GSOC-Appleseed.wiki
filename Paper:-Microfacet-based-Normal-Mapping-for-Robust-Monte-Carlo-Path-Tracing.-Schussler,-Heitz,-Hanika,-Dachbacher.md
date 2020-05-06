@@ -34,4 +34,10 @@ Problem with normal mapping:
 * Part of the problem is solved by [Veach 1977], but visible artifacts are still present. One solution is to use displacement mapping where geometry is not faked. 
 
 Proposed solution:
-* Use normal mapping for faking geometric details.
+* Use normal mapping for faking geometric details over a flat surface by using microfacet model as a replacement for a shading normal. This alternative definition of normal mapping:
+  * is symmetric: works with bidirectional techniques,
+  * is energy-conserving: no energy loss, therefore, no visual artifacts such as black fringes but lower contrast is present,
+  * causes "no problems" for Monte Carlo path tracing,
+  * depends on the user input: normal map and BRDF,
+  * "default model" has an analytic expression,
+  * "general model" is evaluated stochastically it has no analytic sampling PDF (Metropolis light transport requires additional modifications)
