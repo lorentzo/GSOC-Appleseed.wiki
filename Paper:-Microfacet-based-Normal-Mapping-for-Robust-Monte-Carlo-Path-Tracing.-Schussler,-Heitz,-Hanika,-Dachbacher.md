@@ -48,3 +48,10 @@ Microfacet theory:
 * Microfacet model construction by [Heitz 2014]
 * Evaluation of multiple scattering BRDF using random walk [Heitz 2016]. Note: est mentioned that random walk is not a good way to evaluate multiple scattering BRDF.
 * Level of detail. For short distances the normal map is used to perturb shading normal. For large distances normal map data is merged into BRDF roughness value [Han et al 2007], [Toksvig 2005], [Dupuy et al. 2013], [Olano and Baker 2010].
+
+### Analysis of normal mapping problems.
+Non-symmetry:
+* Perturbed shading normals correspond to non-symmetric BRDF modification. Problem for bidirectional light transport.
+  * To achieve the effect of perturbed shading normal, foreshortening factor for light vector must use shading normal insted of geometric normal which results in non-symmetrical BRDF. [FURTHER DISCUSSION REQUIRED].
+Energy conservation:
+* 
