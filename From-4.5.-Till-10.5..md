@@ -15,5 +15,7 @@
   * This connection is fundamental for the project so minimal working example is required.
 
 ### Thursday
+* Adding project plan, deliverables and implementation details to wiki. Further refinement required.
+* Design discussion for microfacet based normal mapping (Discord: gsoc-normal-mapping)
 
 ### Friday
