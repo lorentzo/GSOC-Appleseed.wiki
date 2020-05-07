@@ -11,9 +11,10 @@
 * **August 24 - 31** Students submit their code, write the final report.
 * **September 8** Students passing GSoC 2020 are announced
 
-## Project Plan
+## Project Plan and deliverables
 * Initial project plan was part of [project proposal](https://gist.github.com/lorentzo/f0c5e896f92ca54d151e1679be59689f)
 * [Project plan](https://github.com/lorentzo/GSOC-Appleseed/wiki/Project-Plan)
+* [Deliverables](https://github.com/lorentzo/GSOC-Appleseed/wiki/Deliverables)
 
 ## Literature analysis
 * [Paper: Microfacet-based Normal Mapping for Robust Monte Carlo Path Tracing. Schussler, Heitz, Hanika, Dachbacher](https://github.com/lorentzo/GSOC-Appleseed/wiki/Paper:-Microfacet-based-Normal-Mapping-for-Robust-Monte-Carlo-Path-Tracing.-Schussler,-Heitz,-Hanika,-Dachbacher)
