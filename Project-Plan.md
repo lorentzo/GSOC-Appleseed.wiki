@@ -1,0 +1,88 @@
+## Time Plan for Project
+
+#### Community Bonding: May 4, 2020 - June 1, 2020
+* Spend time learning more about their organization’s community.
+* Spend time learning more about the codebase.
+* Learn about microfacet theory from Walter et al. [3], Schüssler et al. [4] and Heitz [5]. As a base bibliography that should certainly expand.
+* Examine source code from Mitsuba renderer, Unity blog [6].
+* Figure out the minimal working example: from C++ implementation to OSL
+* Project refining according to: Schüssler et al. [4]
+
+#### Coding and research #1: June 1, 2020 - June 29, 2020
+* week #1 June 1 - June 7
+  * Microsurface profile analysis, definition and design.
+  * Distribution of normals analysis, definition and design.
+  * Distribution of normals implementation.
+  * Unit testing.
+  * Documentation, work evaluation.
+* week #2 June 7 - June 14
+  * Projection area of microfacets analysis, definition and design.
+  * Intersection probabilities for microfacets analysis, definition and design.
+  * Implementation of intersection probabilities.
+  * Unit testing.
+  * Documentation, work evaluation, meeting.
+* week #3 June 15 - June 21
+  * Distribution of visible normals analysis, definition and design.
+  * Distribution of visible normals implementation.
+  * Unit testing.
+  * Documentation, work evaluation.
+* week #4 June 22 - June 28
+  * Masking function analysis, definition and design.
+  * Masking function implementation.
+  * unit testing.
+  * Documentation, work evaluation, meeting.
+
+#### Evaluation #1: 29 June - July 3, 2020
+* week #5 June 29 - July 5
+  * Start masking-shadowing function analysis, definition and design.
+  * Start masking-shadowing function implementation.
+ 
+#### Coding and research #2: June 29 - July 27, 2020
+* week #5: June 29 - July 5
+  * Finishing Masking-shadowing function work.
+  * Unit testing.
+  * Documentation, work evaluation.
+* week #6: July 6 - July 12
+  * Single-scattering BRDF for surface analysis and definition.
+  * Single-scattering BRDF for surface design.
+  * Documentation, work evaluation. Meeting.
+* week #7: July 13 - July 19
+  * Single-scattering BRDF for surface implementation.
+  * Unit testing.
+  * Documentation, work evaluation.
+* week #8: July 20 - July 26
+
+#### Evaluation #2: July 27 - 31, 2020
+* week #9: July 27 - August 2
+  * Start multiple-scattering BRDF for surface analysis and definition.
+    * Random walk algorithm analysis and definition.
+    * Analysis of existing multiple-scattering models in Appleseed.
+  * Documentation, work evaluation. Meeting.
+
+#### Coding and research #3: July 27 - August 24, 2020
+* week #9: July 27 - August 2
+  * Finish multiple-scattering BRDF for surface analysis and definition. 
+  * Design of multiple-scattering BRDF for surface.
+    * Multiple-scattering requires efficient implementation based on existing multiple-scattering models in Appleseed.
+  * Documentation, work evaluation.
+* week #10: August 3 - August 9
+  * Implementation of multiple-scattering BRDF for surface.
+  * Unit testing.
+  * Documentation. Work evaluation. Meeting.
+* week #12: August 10 - August 16
+  * Test scenes.
+  * Refactoring.
+  * Documentation.
+* week #13: August 17 - August 23
+
+#### Code submission: August 24 - 31, 2020
+* Week #13: August 23 - August 31
+  * Test scenes.
+  * Documentation.
+  * Future work.
+
+#### Mentor submission: August 31 - September 6, 2020
+* week #14: August 31 - September 26
+
+#### Results: September 8, 2020
+* Day: 25 September 8
