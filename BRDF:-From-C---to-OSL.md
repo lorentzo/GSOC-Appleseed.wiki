@@ -1,4 +1,4 @@
-### Introduction
+## Introduction
 Understand how is BRDF implemented using C++ integrated in OSL. Proposing steps with discussion with Franz and Est on discord. 
 
 ## Steps
