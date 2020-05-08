@@ -3,6 +3,17 @@ This paper is fundamental for my project.
 Paper and supplemental are available [here](https://blogs.unity3d.com/2017/10/02/microfacet-based-normal-mapping-for-robust-monte-carlo-path-tracing/)
 
 ## Summary
+Avoid energy conservation and non-symmertry problem by reformulating normal mapping from perturbing shading normal to perturbing microfacet normal.
+
+Using only two facets per shading in microsurface profile enables hi-frequency detail preservation which is important because the appearance is dominated by facet that is defined by normal from normal map and user-specified BRDF.
+
+Perturbing microfacet normal rather than shading normal fixes the problem of non-symmetry.
+
+Energy conservation is fulfilled using multiple scattering. Depending on tangent facet BRDF various implementations of multiple scattering exist:
+* if tangent facet has user-specified BRDF (that is same as facet with perturbed normal) then the random walk is used which allows infinite order scattering,
+* if tangent facet has purely specular BRDF, 2nd order scattering is possible with the analytical model which works with any light transport algorithm.
+
+The resulting model is a wrapper over arbitrary BRDF and normal map.
 
 ## Keypoints per sections
 
