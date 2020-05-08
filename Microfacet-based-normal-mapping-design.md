@@ -5,7 +5,7 @@ Microfacet based normal mapping introduces a change of paradigm where normal fro
 ##### 8.5.2020.
 * Generally, we would need multiple scattering (which is solved using random walk here) for energy conservation. But there is a specific case that is quite interesting for us. If we use specular BRDF for the tangent facet and decide on 2nd order scattering we can have an analytical model. Which is really good. This is something I would like to build on.
 *Of course, this model can be extended to "infinite" multiple scattering which is then completely energy conserving. But this requires figuring out some other way of performing multiple scattering rather than a random walk.
-*I would like to start with this 2nd order scattering model where tangent facet has specular BRDF because it is analytical and simpler. The authors have also recommended that one.
+* I would like to start with this 2nd order scattering model where tangent facet has specular BRDF because it is analytical and simpler. The authors have also recommended that one.
 * The steps for implementing this minimal working example are [here](https://github.com/lorentzo/GSOC-Appleseed/wiki/BRDF:-From-C-----to-OSL). 
 * Discussion with Est:
   * Materials available in Appleseed: https://appleseed.readthedocs.io/projects/appleseed-maya/en/master/shaders/shaders.html#materials
