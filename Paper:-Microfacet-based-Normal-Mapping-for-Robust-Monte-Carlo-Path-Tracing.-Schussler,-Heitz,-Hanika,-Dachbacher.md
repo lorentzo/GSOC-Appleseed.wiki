@@ -10,10 +10,10 @@ Using only two facets per shading in microsurface profile enables hi-frequency d
 Perturbing microfacet normal rather than shading normal fixes the problem of non-symmetry.
 
 Energy conservation is fulfilled using multiple scattering. Depending on tangent facet BRDF various implementations of multiple scattering exist:
-* if tangent facet has user-specified BRDF (that is same as facet with perturbed normal) then the random walk is used which allows infinite order scattering,
-* if tangent facet has purely specular BRDF, 2nd order scattering is possible with the analytical model which works with any light transport algorithm.
+* If tangent facet has user-specified BRDF (that is same as facet with perturbed normal) then the random walk is used which allows infinite order scattering. But the random walk is slow and it isn't working with every light transport algorithm. Further, it should importance and multiple importance sampling is desirable for lowering the variance.
+* If tangent facet has purely specular BRDF, 2nd order scattering is possible with the analytical model which works with any light transport algorithm.
 
-The resulting model is a wrapper over arbitrary BRDF and normal map.
+The resulting model is a wrapper over arbitrary BRDF and a normal map.
 
 ## Keypoints per sections
 
