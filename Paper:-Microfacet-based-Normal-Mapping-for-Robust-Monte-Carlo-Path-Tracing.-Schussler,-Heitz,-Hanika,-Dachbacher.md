@@ -91,10 +91,10 @@ Determines a fraction of microfacets with certain normal visible from view direc
   * both facets are fully visible and masking function equals to 1,
   * one of them is back facing (the projected area is 0) and other one is partially masked.
 
-equation 13. [FIGURE OUT THE IMPLEMENTATION]
+equation 13. [INVESTIGATE MORE]
 
 #### 5. Masking-shadowing function
-Constructed using masking function with assumption of no correlation between masking and shadowing. Equation 14. [FIGURE OUT THE IMPLEMENTATION]
+Constructed using masking function with assumption of no correlation between masking and shadowing. Equation 14. [INVESTIGATE MORE]
 
 ### BRDF of the microsurface
 Derive BRDF of microsurface which is a wrapper over:
@@ -108,7 +108,7 @@ Derive BRDF of microsurface which is a wrapper over:
     * cosine weighted microfacet BRDF of facet with tangent normal multiplied by intersection probability and shadowing function.
 
 #### 2. Multiple-scattering BRDF
-* Multiple scattering BRDF of a microsurface can be defined as the expectation of random-walk on the microsurface [Heitz 2016].
+* Multiple scattering BRDF of a microsurface can be defined as the expectation of random-walk on the microsurface [Heitz 2016]. Algorithm 1.
 * NOTE: Approach with the random walk is not preferred for Appleseed (Est). 
 * NOTE: If tangent facet BRDF is specular (with 2nd order scattering) model is analytical and random walk is not required. See more in the next section and equation 23. I propose implementing this case.
 
@@ -116,7 +116,8 @@ Derive BRDF of microsurface which is a wrapper over:
 BRDF of facet with perturbed normal is given by the user. BRDF of tangent facet has more options but it should interfere as little as possible with the average material appearance. Options:
 * BRDF of the tangent facet is the same as BRDF of perturbed facet.
   * It will contribute similarly as surrounding perturbed facets would. 
-  * Evaluation and sampling of multiple scattering BRDF: TODO.
+  * Evaluation and sampling: requires a random walk approach (algorithm 1)
+    * Special case BRDS if diffuse (Lambertian). Multiple scattering, in this case, doesn't require random walk algorithm and it can be computed analytically using the radiosity method [Goral et al 1984]. Still, random walk is required for importance sampling.
 * Using specular BRDF for BRDF of the tangent facet.
   * Tangent facet is a reflector of the perturbed facet and the resulting appearance of the microsurface is driven by perturbed facet BRDF.
   * Evaluation and sampling of multiple scattering BRDF: TODO.
