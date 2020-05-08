@@ -1,12 +1,12 @@
 ## Time Plan for Project
 
 #### Community Bonding: May 4, 2020 - June 1, 2020
-* Spend time learning more about their organization’s community.
+* Spend time learning more about community.
 * Spend time learning more about the codebase.
-* Learn about microfacet theory from Walter et al. [3], Schüssler et al. [4] and Heitz [5]. As a base bibliography that should certainly expand.
+* Learn about microfacet theory from Walter et al. [3], Schüssler et al. [4], and Heitz [5]. As a base bibliography that should certainly expand.
 * Examine source code from Mitsuba renderer, Unity blog [6].
 * Figure out the minimal working example: from C++ implementation to OSL
-* Project refining according to: Schüssler et al. [4]
+* Project refining according to Schüssler et al. [4]
 
 #### Coding and research #1: June 1, 2020 - June 29, 2020
 * week #1 June 1 - June 7
