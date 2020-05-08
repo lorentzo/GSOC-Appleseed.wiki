@@ -18,6 +18,7 @@
 
 ## Implementation
 * [BRDF: From C++ to OSL](https://github.com/lorentzo/GSOC-Appleseed/wiki/BRDF:-From-C---to-OSL)
+* [Microfacet based normal mapping design](https://github.com/lorentzo/GSOC-Appleseed/wiki/Microfacet-based-normal-mapping-design)
 
 ## Literature analysis
 * [Paper: Microfacet-based Normal Mapping for Robust Monte Carlo Path Tracing. Schussler, Heitz, Hanika, Dachbacher](https://github.com/lorentzo/GSOC-Appleseed/wiki/Paper:-Microfacet-based-Normal-Mapping-for-Robust-Monte-Carlo-Path-Tracing.-Schussler,-Heitz,-Hanika,-Dachbacher)
