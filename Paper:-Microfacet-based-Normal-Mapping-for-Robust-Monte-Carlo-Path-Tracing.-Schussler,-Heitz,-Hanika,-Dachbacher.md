@@ -3,7 +3,7 @@ This paper is fundamental for my project.
 Paper and supplemental are available [here](https://blogs.unity3d.com/2017/10/02/microfacet-based-normal-mapping-for-robust-monte-carlo-path-tracing/)
 
 ## Summary
-Avoid energy conservation and non-symmertry problem by reformulating normal mapping from perturbing shading normal to perturbing microfacet normal.
+Satisfy energy conservation and symmetry problem by reformulating normal mapping from perturbing shading normal to perturbing microfacet normal.
 
 Using only two facets per shading in microsurface profile enables hi-frequency detail preservation which is important because the appearance is dominated by facet that is defined by normal from normal map and user-specified BRDF.
 
