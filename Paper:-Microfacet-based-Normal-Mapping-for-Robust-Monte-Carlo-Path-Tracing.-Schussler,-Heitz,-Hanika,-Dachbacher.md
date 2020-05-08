@@ -128,7 +128,7 @@ The model is implemented in Mitsuba renderer. [Here](https://blogs.unity3d.com/2
  
 * Energy conservation
   * White furnace test for energy conservation.
-  * Multiple scattering component loses less energy then classic normal mapping and passess the white furnace test only if all scattering orders are calculated.
+  * Multiple scattering component loses less energy then classic normal mapping and passes the white furnace test only if all scattering orders are calculated. Limiting the scattering order results in energy loss.
 
 * Symmetry
   * PROBLEM: Classical normal mapping is resulting in non-symmertric BRDF which causes different results for forward, backward path tracing and Metropolis light transport. [Veach 1996] proposed a factor which fixes this but results in unaccepted variance. As classic normal mapping is not converging to the same result it can not be used for bidirectional path tracing.
@@ -137,12 +137,12 @@ The model is implemented in Mitsuba renderer. [Here](https://blogs.unity3d.com/2
 * Performance
   * The Proposed model is more costly than classic normal mapping. Larger cost is visible if the geometry is simple. For complex geometry, the cost of the proposed model is becoming closer to classic normal mapping.
 
-TODO
+#### Best model
+* Using the same BRDF for the tangent facet as for facet with perturbed normal produce more saturated appearance than using specular BRDF for the tangent facet. Explanation: absorption factor (Fresnel for microfacet BRDFs and albedo for diffuse BRDF) is multiplied twice as often during random walk if tangent facet has the same BRDF as facet with perturbed normal.
+* Energy loss (because of limited scattering order) produces a more contrasting appearance.
+* BEST MODEL: Using specular BRDF for tangent facet produces the best result. This model can be evaluated analytically (faster than random walk and without additional variance). Equation 23. Implementation name: normalmap_microfacet_default. NOTE: so that means if we choose this model, we don't need a random walk? This is great! [INVESTIGATE MORE]
 
-#### Default model
-* Better results are with BRDF of tangent facet that is same as BRDF for perturbed facet. Interesting explanation.
-
-TODO
-
-#### Implementation
-TODO
+#### Implementation in a path tracer
+* Integration: microfacet-based normal mapping is the wrapper over the input BRDF and normal-map texture. It is compatible with any BRDF model (parametric, measured, etc.) and any normal map or equivalent (bump, derivative, etc). NOTE: I think that wrapper is the way it should be implemented in the Appleseed. [INVESTIGATE MORE]
+* Best model: the model with specular BRDF for the tangent facet. It is analytical, works with any light transport. Given in Equation 23. Implementation in normalmap_microfacet_default. [INVESTIGATE MORE]
+* General model: stochastic evaluation (not closed-form PDF), random walk, algorithm 1, implementation normalmap_microfacet.
