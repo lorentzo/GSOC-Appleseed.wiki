@@ -118,9 +118,14 @@ BRDF of facet with perturbed normal is given by the user. BRDF of tangent facet 
   * Evaluation and sampling of multiple scattering BRDF: TODO.
 
 ### Results
+The model is implemented in Mitsuba renderer. [Here](https://blogs.unity3d.com/2017/10/02/microfacet-based-normal-mapping-for-robust-monte-carlo-path-tracing/) is the source code.
 
 #### Validation
-* Artefacts
+* Artefacts:
+  * PROBLEM: classical normal mapping produces black areas where specular reflection is oriented towards the surface. Also present on height-mapped surface if path tracer is cut after the first bounce (but it disappear if all bounces are calculated).
+  * SOLUTION: Proposed multiple scattering component of microfacet based normal mapping produce appearance without black regions (similar to full path-traced simulation).
+* NOTE: microscopic multiple scattering component does not match macroscopic multiple scattering that occurs on the displaced surface. These are fundamentally different scales and effects. The microscopic multiple scattering component is required to remove artifacts such as black regions.
+ 
 * Energy conservation
 * Symmetry.
 * Performance.
