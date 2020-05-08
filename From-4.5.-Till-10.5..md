@@ -20,3 +20,9 @@
 * Design discussion for microfacet based normal mapping (Discord: gsoc-normal-mapping).
 
 ### Friday
+* Investigating paper: Microfacet based Normal Mapping for Robust Monte Carlo Path Tracing. Schussler, Heitz, Hanika, Dachbacher in more detail.
+* Refining project plan. Refining C++ to OSL plan.
+* Meeting with Lars, conclusions:
+  * Get to know the code philosophy behind the appleseed BxDF parts and "connection to OSL".
+  * Get the minimal example going, using a "BRDF within a BRDF" (however that may look like in appleseed).
+  * Solve the "no random walk availability" issue. I think this 2nd scattering model where tangent facet has specular BRDF is a good way to go. Because that is the multiple scattering but it is not the "inifinite" order. 
