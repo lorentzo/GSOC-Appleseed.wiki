@@ -1,5 +1,3 @@
-## Time Plan for Project
-
 #### Community Bonding: May 4, 2020 - June 1, 2020
 * Spend time learning more about community.
 * Spend time learning more about the codebase.
