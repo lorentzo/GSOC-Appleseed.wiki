@@ -45,7 +45,6 @@ Proposed solution:
   * "general model" is evaluated stochastically it has no analytic sampling PDF (Metropolis light transport requires additional modifications)
 
 ### Related work
-Microfacet theory:
 * Microsurface profile (tangent and normal facet) is a variant of V-cavity model [Torrance and Sparrow 1967].
 * Microfacet model construction by [Heitz 2014]
 * Evaluation of multiple scattering BRDF using random walk [Heitz 2016]. Note: est mentioned that a random walk is not a good way to evaluate multiple scattering BRDF.
