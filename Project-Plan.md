@@ -55,6 +55,7 @@
   * Start multiple-scattering BRDF for surface analysis and definition.
     * Random walk algorithm analysis and definition.
     * Analysis of existing multiple-scattering models in Appleseed.
+    * Analysis of analytical model with 2nd order multiple scattering 
   * Documentation, work evaluation. Meeting.
 
 #### Coding and research #3: July 27 - August 24, 2020
@@ -62,6 +63,7 @@
   * Finish multiple-scattering BRDF for surface analysis and definition. 
   * Design of multiple-scattering BRDF for surface.
     * Multiple-scattering requires efficient implementation based on existing multiple-scattering models in Appleseed.
+    * Focus on 2nd order scattering model.
   * Documentation, work evaluation.
 * week #10: August 3 - August 9
   * Implementation of multiple-scattering BRDF for surface.
