@@ -117,10 +117,11 @@ BRDF of facet with perturbed normal is given by the user. BRDF of tangent facet 
 * BRDF of the tangent facet is the same as BRDF of perturbed facet.
   * It will contribute similarly as surrounding perturbed facets would. 
   * Evaluation and sampling: requires a random walk approach (algorithm 1)
-    * Special case BRDS if diffuse (Lambertian). Multiple scattering, in this case, doesn't require random walk algorithm and it can be computed analytically using the radiosity method [Goral et al 1984]. Still, random walk is required for importance sampling.
-* Using specular BRDF for BRDF of the tangent facet.
-  * Tangent facet is a reflector of the perturbed facet and the resulting appearance of the microsurface is driven by perturbed facet BRDF.
-  * Evaluation and sampling of multiple scattering BRDF: TODO.
+    * Special case BRDF is diffuse (Lambertian). Multiple scattering, in this case, doesn't require a random walk algorithm and it can be computed analytically using the radiosity method [Goral et al 1984]. Still, random walk is required for importance sampling.
+* Using purely specular BRDF (equation 22) for BRDF of the tangent facet.
+  * Tangent facet is a reflector of the perturbed facet and the resulting appearance of the microsurface is driven by perturbed facet and its BRDF.
+  * Note that sampling can't be performed for this case, therefore random walk should be modified. Modification is given in Algorithm 2. Where random walk is still used.
+  * Analytic single and double scattering (1st and 2nd order scattering). Figure 10 and discussion expose that 1st and 2nd order scattering with specular BRDF for tangent facet give analytic expression (not random walk needed!). Equation 23. [INVESTIGATE MORE].
 
 ### Results
 The model is implemented in Mitsuba renderer. [Here](https://blogs.unity3d.com/2017/10/02/microfacet-based-normal-mapping-for-robust-monte-carlo-path-tracing/) is the source code.
