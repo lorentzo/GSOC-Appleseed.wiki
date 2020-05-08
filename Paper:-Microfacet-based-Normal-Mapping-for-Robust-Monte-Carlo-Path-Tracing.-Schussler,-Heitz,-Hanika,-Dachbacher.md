@@ -124,11 +124,18 @@ The model is implemented in Mitsuba renderer. [Here](https://blogs.unity3d.com/2
 * Artefacts:
   * PROBLEM: classical normal mapping produces black areas where specular reflection is oriented towards the surface. Also present on height-mapped surface if path tracer is cut after the first bounce (but it disappear if all bounces are calculated).
   * SOLUTION: Proposed multiple scattering component of microfacet based normal mapping produce appearance without black regions (similar to full path-traced simulation).
-* NOTE: microscopic multiple scattering component does not match macroscopic multiple scattering that occurs on the displaced surface. These are fundamentally different scales and effects. The microscopic multiple scattering component is required to remove artifacts such as black regions.
+  * NOTE: microscopic multiple scattering component does not match macroscopic multiple scattering that occurs on the displaced surface. These are fundamentally different scales and effects. The microscopic multiple scattering component is required to remove artifacts such as black regions.
  
 * Energy conservation
-* Symmetry.
-* Performance.
+  * White furnace test for energy conservation.
+  * Multiple scattering component loses less energy then classic normal mapping and passess the white furnace test only if all scattering orders are calculated.
+
+* Symmetry
+  * PROBLEM: Classical normal mapping is resulting in non-symmertric BRDF which causes different results for forward, backward path tracing and Metropolis light transport. [Veach 1996] proposed a factor which fixes this but results in unaccepted variance. As classic normal mapping is not converging to the same result it can not be used for bidirectional path tracing.
+  * SOLUTION: proposed micro-facet based normal mapping is symmetric and works consistently with any light transport algorithm (additional modifications for metropolis light transport is required)
+
+* Performance
+  * The Proposed model is more costly than classic normal mapping. Larger cost is visible if the geometry is simple. For complex geometry, the cost of the proposed model is becoming closer to classic normal mapping.
 
 TODO
 
