@@ -12,6 +12,14 @@ Microfacet based normal mapping introduces a change of paradigm where normal fro
   * We have keyword params for closures: https://github.com/appleseedhq/appleseed/blob/master/src/appleseed.shaders/as_osl_extensions.h.in#L88
   * I suggest adding a keyword param to enable microfacet normal mapping to as_metal and as_glossy (check closure.h and closure.cpp) and then work from there
   * I think that normal mapping only applies to glossy and metal. We don't plan to add many BSDFs and for sure some legacy ones will be removed sooner or later
+  * Current state of BSDFs: 
+    * ashikmin and blinn are legacy models, we don't use it in practice
+    * bsdfblend and bsdfmix are not used
+    * kelemen is another legacy model
+    * plastic we use when converting scenes from mitsuba, but there are better ways to do it in OSL, so we don't use it much
+    * sheen is going to be replaced by a new layered sheen BRDF
+    * the specular brdf is used as a special case when you set roughness to zero in metal and glossy
+    * We can add some new things to some model, like iridescence or hazy gloss to microfacet models but I don't think we need many more BSDFs. Having too many is painful for users and for us if we want to run on the GPU at some point.
 * Those are some great points by Est! Note how this differs from "wrapping" workflow presented in the paper.
 
 ### User perspecive
