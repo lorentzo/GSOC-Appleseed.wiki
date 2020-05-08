@@ -78,12 +78,12 @@ Key points:
 * Tangent facet is not interacting with half of the incident directions.
 
 #### 2. Distribution of normals.
-Distribution of normals describes the area of microfacets which normals are pointing in a certain direction. The area is scaled on the unit surface (equation 4). [FIGURE OUT THE IMPLEMENTATION]
+Distribution of normals describes the area of microfacets which normals are pointing in a certain direction. The area is scaled on the unit surface (equation 4). [INVESTIGATE MORE]
 
 #### 3. Projected areas and intersection probabilities.
 * Projected areas of both facets (equations 6 and 7).
 * Probability that ray from view direction intersects one or the other facet depends on facet area (equations 8 and 9).
-* Distribution of visible normals depends on intersection probability (equation 10). [FIGURE OUT THE IMPLEMENTATION]
+* Distribution of visible normals depends on intersection probability (equation 10). [INVESTIGATE MORE]
 
 #### 4. Masking function
 Determines a fraction of microfacets with certain normal visible from view direction. In this case:
