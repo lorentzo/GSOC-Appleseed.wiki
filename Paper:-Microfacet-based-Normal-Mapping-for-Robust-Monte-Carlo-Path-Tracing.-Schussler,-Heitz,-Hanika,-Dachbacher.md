@@ -102,13 +102,15 @@ Derive BRDF of microsurface which is a wrapper over:
 * normal map (or derivative) that defines facet orientation.
 
 #### 1. Single scatttering BRDF
-* Contribution of facets with a single microfacet normal and microfacet BRDF the BRDF for the entire surface can be obtained from single scattering microfacet BRDF [Heitz 2014] (equation 15).
-  * In this case BRDF expression is simplified (equation 17) [FIGURE OUT THE IMPLEMENTATION] which is the sum of:
+* Contribution of facets with a single microfacet normal and microfacet BRDF to the BRDF for the entire surface can be obtained from single scattering microfacet BRDF [Heitz 2014] (equation 15).
+  * In our case BRDF expression is simplified (equation 17) [INVESTIGATE MORE] which is the sum of:
     * cosine weighted microfacet BRDF of facet with perturbed normal multiplied by intersection probability and shadowing function.
     * cosine weighted microfacet BRDF of facet with tangent normal multiplied by intersection probability and shadowing function.
 
 #### 2. Multiple-scattering BRDF
-TODO. But, we should change the random walk algorithm with some other approach.
+* Multiple scattering BRDF of a microsurface can be defined as the expectation of random-walk on the microsurface [Heitz 2016].
+* NOTE: Approach with the random walk is not preferred for Appleseed (Est). 
+* NOTE: If tangent facet BRDF is specular (with 2nd order scattering) model is analytical and random walk is not required. See more in the next section and equation 23. I propose implementing this case.
 
 ### Choosing BRDF for tangent facet
 BRDF of facet with perturbed normal is given by the user. BRDF of tangent facet has more options but it should interfere as little as possible with the average material appearance. Options:
