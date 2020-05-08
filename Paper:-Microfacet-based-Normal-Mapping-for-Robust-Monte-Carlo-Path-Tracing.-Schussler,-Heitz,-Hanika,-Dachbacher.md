@@ -145,7 +145,7 @@ The model is implemented in Mitsuba renderer. [Here](https://blogs.unity3d.com/2
 #### Implementation in a path tracer
 * Integration: microfacet-based normal mapping is the wrapper over the input BRDF and normal-map texture. It is compatible with any BRDF model (parametric, measured, etc.) and any normal map or equivalent (bump, derivative, etc). NOTE: I think that wrapper is the way it should be implemented in the Appleseed. [INVESTIGATE MORE]
 * Best model: the model with specular BRDF for the tangent facet. It is analytical, works with any light transport. Given in Equation 23. Implementation in normalmap_microfacet_default. [INVESTIGATE MORE]
-* General model: stochastic evaluation (not closed-form PDF), random walk, algorithm 1, implementation normalmap_microfacet. Use random walk for importance sampling. Unbiased stochastic estimate and unbiased importance sampling enables multiple importance sampling. Requires modification for MLT.
+* General model: stochastic evaluation (not closed-form PDF), random walk, algorithm 1, implementation normalmap_microfacet. Use random walk for importance sampling. Unbiased stochastic estimate and unbiased importance sampling enable multiple importance sampling. Requires modification for MLT. NOTE: if we decide on this, we should replace random walk with something else.
 
 ### Conclusion
 * Reformulate normal mapping based on microfacet theory. Replacement for classical normal mapping. 
