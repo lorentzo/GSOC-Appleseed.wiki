@@ -142,8 +142,8 @@ The model is implemented in Mitsuba renderer. [Here](https://blogs.unity3d.com/2
 * Performance
   * The Proposed model is more costly than classic normal mapping. Larger cost is visible if the geometry is simple. For complex geometry, the cost of the proposed model is becoming closer to classic normal mapping.
 
-#### Best model
-* Using the same BRDF for the tangent facet as for facet with perturbed normal produce more saturated appearance than using specular BRDF for the tangent facet. Explanation: absorption factor (Fresnel for microfacet BRDFs and albedo for diffuse BRDF) is multiplied twice as often during random walk if tangent facet has the same BRDF as facet with perturbed normal.
+#### Choosing the best model
+* Using the same BRDF for the tangent facet as for facet with perturbed normal produce more saturated appearance than using specular BRDF for the tangent facet. Explanation: absorption factor (Fresnel for microfacet BRDFs and albedo for diffuse BRDF) is multiplied twice as often during the random walk if tangent facet has the same BRDF as facet with perturbed normal.
 * Energy loss (because of limited scattering order) produces a more contrasting appearance.
 * BEST MODEL: Using specular BRDF for tangent facet produces the best result. This model can be evaluated analytically (faster than random walk and without additional variance). Equation 23. Implementation name: normalmap_microfacet_default. NOTE: so that means if we choose this model, we don't need a random walk? This is great! [INVESTIGATE MORE]
 
