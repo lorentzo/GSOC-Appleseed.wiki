@@ -86,3 +86,19 @@
 
 #### Results: September 8, 2020
 * Day: 25 September 8
+
+### References
+
+[1] Raymond, B., Guennebaud, G., & Barla, P. (2016). Multi-scale rendering of scratched materials using a structured SV-BRDF model. ACM Transactions on Graphics (TOG), 35(4), 1-11.
+
+[2] Jakob, W., Hašan, M., Yan, L. Q., Lawrence, J., Ramamoorthi, R., & Marschner, S. (2014). Discrete stochastic microfacet models. ACM Transactions on Graphics (TOG), 33(4), 1-10.
+
+[3] Walter, B., Marschner, S. R., Li, H., & Torrance, K. E. (2007). Microfacet Models for Refraction through Rough Surfaces. Rendering techniques, 2007, 18th.
+
+[4] Schüssler, V., Heitz, E., Hanika, J., & Dachsbacher, C. (2017). Microfacet-based normal mapping for robust Monte Carlo path tracing. ACM Transactions on Graphics (TOG), 36(6), 1-12.
+
+[5] Heitz, E. (2014). Understanding the masking-shadowing function in microfacet-based BRDFs.
+
+[6] Unity blog, (2017). Microfacet-based Normal Mapping for Robust Monte Carlo Path Tracing. URL: https://blogs.unity3d.com/2017/10/02/microfacet-based-normal-mapping-for-robust-monte-carlo-path-tracing/
+
+[7] Mikkelsen, Morten S. "Microfacet Based Bidirectional Reflectance Distribution Function." (2009).
