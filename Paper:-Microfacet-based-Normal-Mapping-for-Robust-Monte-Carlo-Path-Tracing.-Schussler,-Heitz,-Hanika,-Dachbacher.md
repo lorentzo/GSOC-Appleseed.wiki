@@ -52,8 +52,8 @@ Proposed solution:
   * is energy-conserving: no energy loss, therefore, no visual artifacts such as black fringes but lower contrast is present,
   * causes "no problems" for Monte Carlo path tracing,
   * depends on the user input: normal map and BRDF,
-  * "default model" has an analytic expression,
-  * "general model" is evaluated stochastically it has no analytic sampling PDF (Metropolis light transport requires additional modifications)
+  * "default model" (see equation 23) has an analytic expression,
+  * "general model" (see algorithm 1) is evaluated stochastically it has no analytic sampling PDF (Metropolis light transport requires additional modifications)
 
 ### Related work
 * Microsurface profile (tangent and normal facet) is a variant of V-cavity model [Torrance and Sparrow 1967].
