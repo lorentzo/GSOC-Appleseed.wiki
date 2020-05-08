@@ -87,9 +87,9 @@ Distribution of normals describes the area of microfacets which normals are poin
 * Distribution of visible normals depends on intersection probability (equation 10). [FIGURE OUT THE IMPLEMENTATION]
 
 #### 4. Masking function
-Determines fraction of microfacets with certain normal visible from view direction. In this case:
+Determines a fraction of microfacets with certain normal visible from view direction. In this case:
   * both facets are fully visible and masking function equals to 1,
-  * one of them is back facing (projected area is 0) and other one is partially masked.
+  * one of them is back facing (the projected area is 0) and other one is partially masked.
 
 equation 13. [FIGURE OUT THE IMPLEMENTATION]
 
@@ -97,7 +97,9 @@ equation 13. [FIGURE OUT THE IMPLEMENTATION]
 Constructed using masking function with assumption of no correlation between masking and shadowing. Equation 14. [FIGURE OUT THE IMPLEMENTATION]
 
 ### BRDF of the microsurface
-Using provided microfacet BRDFs for perturbed and tangent facets construct BRDF of the entire microsurface.
+Derive BRDF of microsurface which is a wrapper over:
+* input BRDF that defines facet BRDF,
+* normal map (or derivative) that defines facet orientation.
 
 #### 1. Single scatttering BRDF
 * Contribution of facets with a single microfacet normal and microfacet BRDF the BRDF for the entire surface can be obtained from single scattering microfacet BRDF [Heitz 2014] (equation 15).
