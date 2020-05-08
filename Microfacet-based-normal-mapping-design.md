@@ -12,18 +12,10 @@ Microfacet based normal mapping introduces a change of paradigm where normal fro
   * We have keyword params for closures: https://github.com/appleseedhq/appleseed/blob/master/src/appleseed.shaders/as_osl_extensions.h.in#L88
   * I suggest adding a keyword param to enable microfacet normal mapping to as_metal and as_glossy (check closure.h and closure.cpp) and then work from there
   * I think that normal mapping only applies to glossy and metal. We don't plan to add many BSDFs and for sure some legacy ones will be removed sooner or later
-
-
-
-
-
-
+* Those are some great points by Est! Note how this differs from "wrapping" workflow presented in the paper.
 
 ### User perspecive
-From the user perspective, microfacet based normal mapping is a wrapper over:
-* normal map (or derivations),
-* arbitrary BRDF.
-
-In an OSL nodding environment microfacet based normal mapping model would accept at least normal map and BRDF as input.
+From the user perspective, microfacet based normal mapping is a keyword in metalBRDF of glossyBRDF (see discussion 8.5.2020.). Normal mapping is then performed internally.
 
 ### Developer perspective
+Once microfacet_based_normal mapping keyword is on. Part of the code for microfacet mapping is activated.
