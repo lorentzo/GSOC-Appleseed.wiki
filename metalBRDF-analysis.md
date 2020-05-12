@@ -25,7 +25,8 @@ metalBRDF is inheriting BSDF, therefore needs to implement the following functio
 * outgoing (Dual3f): world space outgoing direction, unit-length
 
 #### Returns
-* sample (BSDFSample)
+* sample (BSDFSample) (renderer/modeling/bsdf/bsdfsample.cpp)
+  * incoming direction, pdf, scattering mode
 
 ### metalBRDF::evaluate()
 * If has glossy mode use MicrofacetBRDFHelper::evalute() (renderer/modeling/bsdf/microfacethelper.h). Return this value.
