@@ -20,20 +20,30 @@ metalBRDF is inheriting BSDF, therefore needs to implement the following functio
 * If roughness == 0 and has specular mode use SpecularBRDFHelper::sample() (renderer/modeling/bsdf/specularhelper.h). Return this value.
 * If has glossy mode use MicrofacetBRDFHelper::sample() (renderer/modeling/bsdf/microfacethelper.h). Return this value.
 
-#### Specific parameters:
+#### Specific input parameters:
 * sampling_context (SamplingContext)
 * outgoing (Dual3f): world space outgoing direction, unit-length
+
+#### Returns
+* sample (BSDFSample)
 
 ### metalBRDF::evaluate()
 * If has glossy mode use MicrofacetBRDFHelper::evalute() (renderer/modeling/bsdf/microfacethelper.h). Return this value.
 
-#### Specific parameters:
+#### Specific input parameters:
 * outgoint (Vector3f) // world space outgoing direction, unit-length
 * incoming (Vector3f) // world space incoming direction, unit-length
+
+#### Returns:
+* value (DirectShadingComponents)
+* pdf (float)
 
 ### metalBRDF::evaluate_pdf()
 * If has glossy mode use MicrofacetBRDFHelper::pdf() (renderer/modeling/bsdf/microfacethelper.h). Return this value.
 
-#### Specific parameters:
+#### Specific input parameters:
 * outgoint (Vector3f) // world space outgoing direction, unit-length
 * incoming (Vector3f) // world space incoming direction, unit-length
+
+#### Returns
+* pdf (float)
