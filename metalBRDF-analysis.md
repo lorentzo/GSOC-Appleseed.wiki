@@ -1,0 +1,17 @@
+metalBRDF is inheriting BSDF, therefore needs to implement the following functions:
+* sample()
+  * Description: Given an outgoing direction, sample the BSDF and compute the incoming direction, its probability density and the value of the BSDF for this pair of directions. Return the scattering mode. The returned scattering mode can only be None, Diffuse, Glossy or Specular. If the scattering mode is None, the BSDF value is undefined. If the scattering mode is any other value than None, the returned PDF value must either be equal to DiracDelta or must be strictly positive.
+* evaluate()
+  * Description: Evaluate the BSDF for a given pair of directions. Return the PDF value for this pair of directions. If the returned probability is zero, the BSDF value is undefined.
+* evaluate_pdf()
+  * Evaluate the PDF for a given pair of directions.
+
+### metalBRDF::sample()
+* If roughness == 0 and has specular mode use SpecularBRDFHelper::sample() (renderer/modeling/bsdf/specularhelper.h). Return this value.
+* If has glossy mode use MicrofacetBRDFHelper::sample() (renderer/modeling/bsdf/microfacethelper.h). Return this value.
+
+### metalBRDF::evaluate()
+* If has glossy mode use MicrofacetBRDFHelper::evalute() (renderer/modeling/bsdf/microfacethelper.h). Return this value.
+
+### metalBRDF::evaluate_pdf()
+* If has glossy mode use MicrofacetBRDFHelper::pdf() (renderer/modeling/bsdf/microfacethelper.h). Return this value.
