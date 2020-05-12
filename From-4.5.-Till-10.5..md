@@ -33,3 +33,4 @@
   * Get the minimal example going, using a "BRDF within a BRDF" (however that may look like in appleseed).
   * Solve the "no random walk availability" issue. I think this 2nd scattering model where tangent facet has specular BRDF is a good way to go. Because that is the multiple scattering but it is not the "inifinite" order. 
 * Investigating Appleseed BSDF and OSL design. Discussing microfacet_normal_mapping design with Est.
+  * [Results](https://github.com/lorentzo/GSOC-Appleseed/wiki/Microfacet-based-normal-mapping-design)
