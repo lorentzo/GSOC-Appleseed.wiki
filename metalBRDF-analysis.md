@@ -6,6 +6,16 @@ metalBRDF is inheriting BSDF, therefore needs to implement the following functio
 * evaluate_pdf()
   * Evaluate the PDF for a given pair of directions.
 
+### Same parameters
+* data: normal_reflectance, edge_tint, edge_tint_weight, reflectance_multiplier, roughness, anisotropy, energy_compensation
+  * These values are registered for closure inputs.
+* local_geometry: defined in BSDF::LocalGeometry. Consists of:
+  * m_shading_point (ShadingPoint)
+  * m_geometric_normal (Vector3f): world space geometric normal at the shading point, unit-length
+  * m_shading_basis (Basis3f): world space shading basis at the shading point
+* modes: defined in renderer/kernel/lighting/scatteringmode.h
+  * has_diffuse(), has_glossy(), has_specular(), ...
+
 ### metalBRDF::sample()
 * If roughness == 0 and has specular mode use SpecularBRDFHelper::sample() (renderer/modeling/bsdf/specularhelper.h). Return this value.
 * If has glossy mode use MicrofacetBRDFHelper::sample() (renderer/modeling/bsdf/microfacethelper.h). Return this value.
