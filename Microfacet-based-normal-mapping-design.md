@@ -2,6 +2,13 @@ Microfacet based normal mapping introduces a change of paradigm where normal fro
 
 ### Notes:
 
+##### 12.5.2020
+* Comparing to supplemental code for microfacet based normal mapping [here](https://blogs.unity3d.com/2017/10/02/microfacet-based-normal-mapping-for-robust-monte-carlo-path-tracing/), microfacet based normal mapping is done for sample(), evaluate(), evaluate_pdf().
+* Plan is to modify metalBRDF:
+  * Modify sample(), evaluate(), evaluate_pdf()
+  * First add microfacet based normal mapping keyword, and if keyword is activated:
+    * Use micrfocet based normal mapping case in sample(), evaluate() or evaluate_pdf()
+
 ##### 8.5.2020.
 * Generally, we would need multiple scattering (which is solved using random walk here) for energy conservation. But there is a specific case that is quite interesting for us. If we use specular BRDF for the tangent facet and decide on 2nd order scattering we can have an analytical model. Which is really good. This is something I would like to build on.
 *Of course, this model can be extended to "infinite" multiple scattering which is then completely energy conserving. But this requires figuring out some other way of performing multiple scattering rather than a random walk.
