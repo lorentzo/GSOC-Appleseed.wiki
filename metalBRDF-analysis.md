@@ -1,3 +1,5 @@
+## Implementation
+
 metalBRDF is inheriting BSDF, therefore needs to implement the following functions:
 * `sample()`
   * Description: Given an outgoing direction, sample the BSDF and compute the incoming direction, its probability density and the value of the BSDF for this pair of directions. Return the scattering mode. The returned scattering mode can only be None, Diffuse, Glossy or Specular. If the scattering mode is None, the BSDF value is undefined. If the scattering mode is any other value than None, the returned PDF value must either be equal to DiracDelta or must be strictly positive.
@@ -48,3 +50,8 @@ metalBRDF is inheriting BSDF, therefore needs to implement the following functio
 
 #### Returns
 * pdf (float)
+
+## OSL closure
+* Registered as closure [renderer/kernel/shading/closures.cpp](https://github.com/appleseedhq/appleseed/blob/f8cc01671f9e393a4087e66e144f3c15334c8fbc/src/appleseed/renderer/kernel/shading/closures.cpp#L866) and [appleseed.shaders/as_osl_extensions.h.in](https://github.com/appleseedhq/appleseed/blob/f8cc01671f9e393a4087e66e144f3c15334c8fbc/src/appleseed.shaders/as_osl_extensions.h.in#L80)
+  * normal, tangent, normal_reflectance, edge_tint, edge_tint_weight, reflectance_multiplier, roughness, anisotropy, energy_compensation
+* OSL surface shader defined in[appleseed.shaders/src/appleseed](https://github.com/appleseedhq/appleseed/blob/master/src/appleseed.shaders/src/appleseed/as_metal.osl), manual [maya docs](https://appleseed.readthedocs.io/projects/appleseed-maya/en/master/shaders/material/as_metal.html#label-as-metal)
