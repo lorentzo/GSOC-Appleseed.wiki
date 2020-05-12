@@ -6,6 +6,7 @@ Microfacet based normal mapping introduces a change of paradigm where normal fro
 * Comparing to supplemental code for microfacet based normal mapping [here](https://blogs.unity3d.com/2017/10/02/microfacet-based-normal-mapping-for-robust-monte-carlo-path-tracing/), microfacet based normal mapping is done for sample(), evaluate(), evaluate_pdf().
 * Plan is to modify metalBRDF:
   * Modify sample(), evaluate(), evaluate_pdf()
+  * Modification should use `local_geometry` information which contains geometric normal, shading basis (shading normal) and shading point data.
   * First add microfacet based normal mapping keyword, and if keyword is activated:
     * Use micrfocet based normal mapping case in sample(), evaluate() or evaluate_pdf()
 
