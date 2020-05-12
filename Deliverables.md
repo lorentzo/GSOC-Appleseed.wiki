@@ -1,4 +1,3 @@
-## Deliverables
 
 #### Minimal
 * Design and construction process of microfacet BRDF with continuous and discrete microfacet distribution of normals. This will be done as documentation which will contain detailed explanations, steps, problems and solutions. This can be used for further research and development of microfacet BRDFs.
