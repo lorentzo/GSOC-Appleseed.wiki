@@ -16,3 +16,6 @@
 * Further work:
   * Implementation and derivation of 2nd order scattering microfacet based normal mapping with specular tangent facet from [microfacet based normal mapping paper](https://blogs.unity3d.com/2017/10/02/microfacet-based-normal-mapping-for-robust-monte-carlo-path-tracing/)
   * Understand `local_geometry` data.
+
+### Wednesday
+* working on my phd
