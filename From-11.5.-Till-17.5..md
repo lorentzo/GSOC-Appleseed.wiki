@@ -32,3 +32,4 @@
     * This perturbed shading information is used to calculate masking function as well as the probability of intersection.
   * Implementation idea for metalBRDF::evaluate() in Appleseed:
     * Using `local_geometry` we can access to shading normal and perform perturbations as above and then use this perturbed local_geometry and incoming and outgoing directions to evaluate microfacetBRDFhelper.
+* Further refining the big picture of rendering process [results](https://github.com/lorentzo/GSOC-Appleseed/wiki/Rendering-process)
