@@ -24,4 +24,11 @@ QUESTIONS:
   * `shading_point` contains `shading_basis`. **NOTE:** OSL shaders can modify the shading basis in the shading point when using bump, normal maps or anisotropy.
 * `PhysicalSurfaceShader::evaluation()` is using light engine for further value calculation in the intersected point. Example of light engine is [bidirection path tracing light engine](https://github.com/appleseedhq/appleseed/blob/3667a520a7f84edfaaebe20c4813aef67f8e1c42/src/appleseed/renderer/kernel/lighting/bdpt/bdptlightingengine.cpp). Important parameters: `SamplingContext`, `PixelContext`, `ShadingContext`, `ShadingPoint`
 * `BDPTLightingEngine::compute_lighting()` is using `BDPTLightingEngine::connect()` which is calling `BSDF::evaluate()` with following parameters:
-  * 
+  * data: `camera_vertex.m_bsdf_data`
+  * local_geometry: `local_geometry`
+    * shading point
+    * geometric normal
+    * shading basis
+  * outgoing: `static_cast<Vector3f>(normalize(light_vertex.m_position - camera_vertex.m_position))`
+  * incoming: `static_cast<Vector3f>(camera_vertex.m_dir_to_prev_vertex)`
+  * other
