@@ -19,3 +19,14 @@
 
 ### Wednesday
 * working on my phd
+
+### Thursday
+* Comparing 2nd order scattering model (with specular tangent facet) from [microfacet based normal mapping paper](https://blogs.unity3d.com/2017/10/02/microfacet-based-normal-mapping-for-robust-monte-carlo-path-tracing/) and its source code (evaluate function) available in MITSUBA with metalBRDF (evaluate function) in appleseed.   
+  * General steps of NormalMapMicrofacetDefault (evaluate function) implementation in MITSUBA:
+    * perturbed facet BRDF and normal map are given as parameters to NormalMapMicrofacetDefault class, NormalMapMicrofacetDefault::evaluate() requires information such as incoming and outgoing direction 
+    * Perturbed normal is sampled from the normal map
+    * Shading and geometric frame are built around perturbed normal
+    * incoming direction is perturbed using built frame
+    * outgoing direction is perturbed using built frame  
+    * This perturbed shading information is used to in given BRDF evaluation
+    * This perturbed shading information is used to calculate masking function as well as the probability of intersection.
