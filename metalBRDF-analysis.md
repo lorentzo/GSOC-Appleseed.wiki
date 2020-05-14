@@ -1,6 +1,6 @@
 ## Implementation
 
-metalBRDF is inheriting BSDF, therefore needs to implement the following functions:
+[metalBRDF](https://github.com/appleseedhq/appleseed/blob/890575a566c975a3bf21b884c9bdadf18e392196/src/appleseed/renderer/modeling/bsdf/metalbrdf.cpp) is inheriting BSDF, therefore needs to implement the following functions:
 * `sample()`
   * Description: Given an outgoing direction, sample the BSDF and compute the incoming direction, its probability density and the value of the BSDF for this pair of directions. Return the scattering mode. The returned scattering mode can only be None, Diffuse, Glossy or Specular. If the scattering mode is None, the BSDF value is undefined. If the scattering mode is any other value than None, the returned PDF value must either be equal to DiracDelta or must be strictly positive.
   * Called by [diagnosticsurfaceshader](https://github.com/appleseedhq/appleseed/blob/890575a566c975a3bf21b884c9bdadf18e392196/src/appleseed/renderer/modeling/surfaceshader/diagnosticsurfaceshader.cpp) and [path tracer](https://github.com/appleseedhq/appleseed/blob/890575a566c975a3bf21b884c9bdadf18e392196/src/appleseed/renderer/kernel/lighting/pathtracer.h)
