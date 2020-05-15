@@ -40,7 +40,7 @@
 ### NormalMapMicrofacetDefault::sample()
 
 ### NormalMapMicrofacetDefault::eval(BSDFSamplingRecord, )
-* Acquire perturbed facet direction `wp` from normal map (given in constructor). **NOTE:** Appleseed contains the iformation of perturbed normal in `local_geometry.m_shading_point.get_shading_normal()` because OSL perturbes normal according to bump or normal map.
+* Acquire perturbed facet direction `wp` from normal map (given in constructor). **NOTE:** Appleseed already contains the information of perturbed normal in `local_geometry.m_shading_point.get_shading_normal()` because OSL perturbes normal according to bump or normal map before BRDF evaluation (that is, it is already sent for evaluation).
 * Verificate if microfacet base normal mapping is required. If not, simply evaluate given BRDF with given parameters (BSDFSamplingRecord) and return.
 * Prepare data for input BRDF evaluation:
   * `bsdfsamplingrecord`:
