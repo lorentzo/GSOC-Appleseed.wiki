@@ -43,3 +43,8 @@
   * It uses `BSDFSamplingRecord` which contains all the data for BRDF sampling and evaluating. This information corresponds to data, local_geometry, incoming, outgoing in Appleseed implementation of BRDF sampling/evaluating.
   * `MicrofacetBasedNormalMappingDefault` requires BRDF and normal map. While in this implementation perturbed normal from normal map must be used during given BRDF evaluation, in Appleseed local_geometry already contains that data!
   * Investigating `MicrofacetBasedNormalMappingDefault::eval()` in detail. It seems that little information (only input/output direction) is changed for given BRDF evaluation. Most of the work is done by shadow and lambda term.
+* Meeting with Lars:
+  * investigate `MicrofacetBasedNormalMappingDefault::sample()` and `MicrofacetBasedNormalMappingDefault::pdf()` and eq 23 from the paper.
+  * modify `metalBRDF::evaluate()`, `metalBRDF::sample()` and `metalBRDF::evaluate_pdf()` as learned from `MicrofacetBasedNormalMappingDefault`
+  * test modified metalBRDF
+  * modify other BRDFs (glossy, specular) or go to the higher level scattering (MicrofacetBasedNormalMappingDefault is 2nd order scattering model with specular facet)
