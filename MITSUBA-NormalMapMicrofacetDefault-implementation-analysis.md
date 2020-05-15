@@ -1,14 +1,19 @@
-NormalMapMicrofacetDefault (supplemental code) inherits BSDF in [BSDF.h](https://github.com/mitsuba-renderer/mitsuba/blob/1fd0f671dfcb77f813c0d6a36f2aa4e480b5ca8e/include/mitsuba/render/bsdf.h) and behaves like any other BRDF by implementing:
+`NormalMapMicrofacetDefault` (supplemental code) inherits BSDF in [BSDF.h](https://github.com/mitsuba-renderer/mitsuba/blob/1fd0f671dfcb77f813c0d6a36f2aa4e480b5ca8e/include/mitsuba/render/bsdf.h) and behaves like any other BRDF by implementing:
 * `sample(BSDFSamplingRecord, )` -- Sample the BSDF and return the importance weight (the value of the BSDF divided by the probability density of the sample, multiplied by the cosine foreshortening factor when a non-delta component is sampled). When the probability density is not explicitly required, this function should be preferred
 * `sample(BSDFSamplingRecord, )` -- similar as above but used when probability density is explicitly required
 * `eval(BSDFSamplingRecord, )` -- Evaluate the BSDF f(wi, wo) or its adjoint version f^{*}(wi, wo). Query the BSDF as a whole or pick out individual components. When querying a smooth (i.e. non-degenerate) component, it already multiplies the result by the cosine foreshortening factor with respect to the outgoing direction.
 * ``pdf(BSDFSamplingRecord, )`` -- Compute the probability of sampling bRec.wo (outgoing) (given bRec.wi (incoming)). Probability density that would result when supplying the same BSDF query record to the sample() method. 
 
 ### General Parameters
-* `BSDFSamplingRecord` defined in BSDF.h. It can be constructed with Intersection data, Sampler data, outgoing vector, incoming vector. It contains the following data which is used for BSDF sampling and evaluation:
-  * `its` (Intersection) -- underlying surface interaction
-  * `sampler` (Sampler) -- Some BSDF implementations can significantly improve the quality of their importance sampling routines when having access to extra random numbers. This attribute provides a means of providing this capability to the BSDF.
-  * `wi` (Vector) -- Normalized incident direction in local coordinates (point away from the scattering event)
-  * `wo` (Vector) -- Normalized outgoing direction in local coordinates (point away from the scattering event)
-  * `mode` (ETransportMode) --  Transported mode (radiance or importance). Required for rendering with nonreciprocal BSDFs such as transmission through a dielectric material
-  * other: eta (IOR), typeMask (BSDF component types that should be sampled/evaluated), component (BSDF component index that should be sampled/evaluated), etc.
+`BSDFSamplingRecord` defined in BSDF.h. 
+ *  constructed with:
+    * surface interaction (Intersection) and sampler (Sampler)
+    * surface interaction (Intersection) and an outgoint direction (wo)
+    * surface interaction (Intersection) an an incident/exitant direction (wi, wo) 
+ * It contains the following data which is used for BSDF sampling and evaluation:
+    * `its` (Intersection) -- underlying surface interaction
+    * `sampler` (Sampler) -- Some BSDF implementations can significantly improve the quality of their importance sampling routines when having access to extra random numbers. This attribute provides a means of providing this capability to the BSDF.
+    * `wi` (Vector) -- Normalized incident direction in local coordinates (point away from the scattering event)
+    * `wo` (Vector) -- Normalized outgoing direction in local coordinates (point away from the scattering event)
+    * `mode` (ETransportMode) --  Transported mode (radiance or importance). Required for rendering with nonreciprocal BSDFs such as transmission through a dielectric material
+    * other: `eta` (IOR), typeMask (BSDF component types that should be sampled/evaluated), component (BSDF component index that should be sampled/evaluated), etc.
