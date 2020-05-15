@@ -109,7 +109,14 @@ TODO
 TODO
 
 ### Shadow term G1
-TODO
+G1 calculates the fraction of micrfacets with normal wm visible from wi. Eq 13
+* `cosTheta_wp` where theta is angle between `wp` and `wg`
+* `costTheta_w` - where theta is angle between `w` and `wg`. `w` is usually outgoing.
+* `w_dot_wp = dot (w, wp)`
+* `w_dot_wt = dot (w, wt)`
+* `sinTheta_wp` where theta is angle between `wp` and `wg`
+* return `min(1, max(0, cosTheta_wp) * max(0, costTheta_w) / (w_dot_wp * w_dot_wt + sinTheta_wp))`
+ * From eq 13 to code, step by step: https://github.com/lorentzo/GSOC-Appleseed/blob/master/shadow.pdf
 
 ### lambda term 
 lambda_p(wi) calculates the probability of intersection of perturbed facet if incident direction is wi. This is combination of eq 8, eq 6 and eq 7.
