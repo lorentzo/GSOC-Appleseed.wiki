@@ -20,9 +20,14 @@
     * `get_shading_normal()` -- (possibly modified) world space shading normal at the intersection point
     * `get_geometric_normal()`  -- world space geometric normal at the intersection point
     * `get_shading_basis()` --  world space orthonormal basis around the (possibly modified) shading normal
-    * `get_dpdx()`, `get_dpdy()` --  return the screen space partial derivatives of the intersection point.
+    * `get_dpdx()`, `get_dpdy()` --  return the screen space partial derivatives of the intersection point (tangents?)
   * `m_geometric_normal` (`Vector3f`): world space geometric normal at the shading point, unit-length
-  * `m_shading_basis` (`Basis3f`): world space shading basis at the shading point
+  * `m_shading_basis` ([Basis3f](https://github.com/appleseedhq/appleseed/blob/96c4992476ed9a5c5d49e64ce21259cb09c1cacd/src/appleseed/foundation/math/basis.h)): world space shading basis at the shading point
+    * `get_normal()` -- basis vector #1
+    * `get_tangent_u()` -- basis vector #2
+    * `get_tangent_v()` -- basis vector #2
+    * `transform_to_local()`
+    * `transform_to_parent()`
 * `modes`: defined in `renderer/kernel/lighting/scatteringmode.h`
   * `has_diffuse()`, `has_glossy()`, `has_specular()`, ...
 
