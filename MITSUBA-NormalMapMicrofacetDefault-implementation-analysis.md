@@ -117,3 +117,4 @@ lambda_p(wi) calculates the probability of intersection of perturbed facet if in
 * calculate `wt_dot_wi = dot (wt, wi)` where wt is calculated from wp: `normalize(Vector(-wp.x, -wp.y, 0.f))`
 * calculate `sintTheta_wp = sinTheta(wp)` where theta is angle between `wg` and `wp`.
 * return `wi_dot_wp / (wi_dot_wp + wt_dot_wi * sintTheta_wp)`
+* equations from paper to code step by step: https://github.com/lorentzo/GSOC-Appleseed/raw/master/lambda.pdf
