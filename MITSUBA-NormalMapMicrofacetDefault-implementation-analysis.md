@@ -19,7 +19,10 @@
       * `shape` (Shape) -- associated shape
       * `p` (Point) -- Intersection point in 3D coordinates
       * `geoFrame` (Frame) -- Geometry frame
-      * `shFrame` (Frame) -- Shading frame
+      * `shFrame` ([Frame](https://github.com/mitsuba-renderer/mitsuba/blob/1fd0f671dfcb77f813c0d6a36f2aa4e480b5ca8e/include/mitsuba/core/frame.h)) -- Shading frame. Constructed using single vector, tangent and normal vectors or other orthonormal vector
+        * toLocal() -- Convert from world coordinates to local coordinates
+        * toWorld() -- Convert from local coordinates to world coordinates
+        * cosTheta, sinTheta, tanTheta, sinPhi, cosPhi
       * `wi` (Vector) -- Incident direction in the local shading frame
       * other 
     * `sampler` (Sampler) -- Some BSDF implementations can significantly improve the quality of their importance sampling routines when having access to extra random numbers. This attribute provides a means of providing this capability to the BSDF.
