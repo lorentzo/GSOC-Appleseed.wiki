@@ -39,7 +39,8 @@
 
 ### NormalMapMicrofacetDefault::sample()
 
-### NormalMapMicrofacetDefault::eval(BSDFSamplingRecord)
-
+### NormalMapMicrofacetDefault::eval(BSDFSamplingRecord, )
+* Acquire perturbed facet direction `wp` from normal map (given in constructor). **NOTE:** Appleseed contains the iformation of perturbed normal in `local_geometry.m_shading_point.get_shading_normal()` because OSL perturbes normal according to bump or normal map.
+* 
 
 ### NormalMapMicrofacetDefault::pdf()
