@@ -16,11 +16,11 @@
       * `toLocal()` -- Convert a world-space vector into local shading coordinates
       * `getBSDF()` -- Returns the BSDF of the intersected shape.
       * `getNormalDerivative()`
-      * shape (Shape) -- associated shape
-      * p (Point) -- Intersection point in 3D coordinates
-      * geoFrame (Frame) -- Geometry frame
-      * shFrame (Frame) -- Shading frame
-      * wi (Vector) -- Incident direction in the local shading frame
+      * `shape` (Shape) -- associated shape
+      * `p` (Point) -- Intersection point in 3D coordinates
+      * `geoFrame` (Frame) -- Geometry frame
+      * `shFrame` (Frame) -- Shading frame
+      * `wi` (Vector) -- Incident direction in the local shading frame
       * other 
     * `sampler` (Sampler) -- Some BSDF implementations can significantly improve the quality of their importance sampling routines when having access to extra random numbers. This attribute provides a means of providing this capability to the BSDF.
     * `wi` (Vector) -- Normalized incident direction in local coordinates (point away from the scattering event)
