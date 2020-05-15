@@ -33,3 +33,11 @@
   * Implementation idea for metalBRDF::evaluate() in Appleseed:
     * Using `local_geometry` we can access to shading normal and perform perturbations as above and then use this perturbed local_geometry and incoming and outgoing directions to evaluate microfacetBRDFhelper.
 * Further refining the big picture of rendering process [results](https://github.com/lorentzo/GSOC-Appleseed/wiki/Rendering-process)
+
+### Friday:
+* Investigating `local_geometry` components from `BSDF.h`, [result](https://github.com/lorentzo/GSOC-Appleseed/wiki/metalBRDF-analysis).
+  * `shading_point` (ShadingPoint) and `shading_basis` (Basis), `geometric_normal` (Vector3f)
+  * I think that `local_geometry.shading_point` contains all the information (geometric normal, shading normal, basis) for implementing the microfacet based normal mapping.
+* Investigating MITSUBA implementation of `MicrofacetBasedNormalMappingDefault`, [reslut](https://github.com/lorentzo/GSOC-Appleseed/wiki/MITSUBA-NormalMapMicrofacetDefault-implementation-analysis)
+  * MicrofacetBasedNormalMappingDefault behaves like any other BRDF: sample(), pdf(), eval().
+  * It uses `BSDFSamplingRecord` which contains all the data for BRDF samping and evaluating. This information corresponds to data, local_geometry, incoming, outgoing in Appleseed implementation of BRDF sampling/evaluationg.
