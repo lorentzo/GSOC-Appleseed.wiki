@@ -101,7 +101,7 @@ TODO
   * `w` <- input `wo`
 * Evaluate term for i -> t -> p -> o path (thrid line eq23)
 
-* Sum the evaluated parts and return.
+Sum the evaluated parts and return.
 
 **NOTE:** All the evaluations use the same `BRDF`(input), `lamda_p(wi)` and `G1(wp, w)` explained below.
 
