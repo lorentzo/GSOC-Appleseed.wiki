@@ -62,6 +62,24 @@ TODO
   * `w` <- input `wo`
 
 **Evaluation of i -> p -> t -> o path**
+* Prepare data for input BRDF evaluation:
+  * `bsdfsamplingrecord`:
+    * `its` (Intersection)
+      * `geoFrame` <- frame constructed using (world) `wp` 
+      * `shFrame` <- frame constructed using (world) `wp` 
+      * `wi` <- transformed input `wi` regarding to frame constructed using (world) `wp` 
+    * `wo` (Vector)
+      * `wo_refl` <- `normalize(input.wo - 2.0f * dot(input.wo, wt_) * wt_)` where `wt_` is world tangent calculated from `wp` (`normalize(Vector(-wp.x, -wp.y, 0.f))`)
+      * `wo` <- transformed `wo_refl` regarding to frame constructed using (world) `wp`
+* Prepare data for `lambda_p(wp, wi)` evaluation (probability that `wi` intersectes perturbed facet)
+  * `wp` <- sampled from normal map above
+  * `wi` <- input `wi`
+* Prepare data for `G1` evaluation (shadow term evaluation)
+  * `wp` <- sampled from normal map above
+  * `w` <- input `wo`
+* Prepare data for not shadowed wp (1.0 - G1)
+  * `wp` <- sampled from normal map above
+  * `w` <- `normalize(input.wo - 2.0f * dot(input.wo, wt_) * wt_)` where `wt_` is world tangent calculated from `wp` (`normalize(Vector(-wp.x, -wp.y, 0.f))`). Resulting directio is transformed to local using input shFrame!
 
 **Evaluation of i -> t -> p -> o path** 
 
