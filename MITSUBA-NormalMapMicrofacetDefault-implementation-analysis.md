@@ -60,6 +60,7 @@ TODO
 * Prepare data for `G1(wp, w)` evaluation (shadow term evaluation)
   * `wp` <- sampled from normal map above
   * `w` <- input `wo`
+* Evaluate term for i -> p -> o path (first line eq23)
 
 **Evaluation of i -> p -> t -> o path**
 * Prepare data for input BRDF evaluation:
@@ -79,11 +80,30 @@ TODO
   * `w` <- input `wo`
 * Prepare data for not shadowed wp (1.0 - G1)
   * `wp` <- sampled from normal map above
-  * `w` <- `normalize(input.wo - 2.0f * dot(input.wo, wt_) * wt_)` where `wt_` is world tangent calculated from `wp` (`normalize(Vector(-wp.x, -wp.y, 0.f))`). Resulting directio is transformed to local using input shFrame!
+  * `w` <- `normalize(input.wo - 2.0f * dot(input.wo, wt_) * wt_)` where `wt_` is world tangent calculated from `wp` (`normalize(Vector(-wp.x, -wp.y, 0.f))`). Resulting direction is transformed to local using input shFrame!
+* Evaluate term for i -> p -> t -> o path (second line eq23)
 
 **Evaluation of i -> t -> p -> o path** 
+* Prepare data for input BRDF evaluation:
+  * `bsdfsamplingrecord`:
+    * `its` (Intersection)
+      * `geoFrame` <- frame constructed using (world) `wp` 
+      * `shFrame` <- frame constructed using (world) `wp` 
+      * `wi` <- transformed input `wi` regarding to frame constructed using (world) `wp` 
+    * `wi` <- `normalize(wi - 2.0f * dot(wi, wt_) * wt_)` and transformed to local perturbed frame.
+    * `wo` (Vector)
+      * `wo` <- transformed input `wo` regarding to frame constructed using (world) `wp`
+* Prepare data for `lambda_p(wp, wi)` evaluation (probability that `wi` intersectes perturbed facet)
+  * `wp` <- sampled from normal map above
+  * `wi` <- input `wi`
+* Prepare data for `G1(wp, w)` evaluation (shadow term evaluation)
+  * `wp` <- sampled from normal map above
+  * `w` <- input `wo`
+* Evaluate term for i -> t -> p -> o path (thrid line eq23)
 
-All the evaluations use the same BRDF(input), lamda_p(wi) and G1(wp, w) explained below.
+* Sum the evaluated parts and return.
+
+**NOTE:** All the evaluations use the same BRDF(input), lamda_p(wi) and G1(wp, w) explained below.
 
 ### NormalMapMicrofacetDefault::pdf()
 TODO
