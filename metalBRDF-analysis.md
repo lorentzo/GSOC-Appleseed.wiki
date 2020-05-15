@@ -15,7 +15,11 @@
 * `data`: normal_reflectance, edge_tint, edge_tint_weight, reflectance_multiplier, roughness, anisotropy, energy_compensation
   * These values are registered for closure inputs.
 * `local_geometry`: defined in `BSDF::LocalGeometry`. Consists of:
-  * `m_shading_point` (`ShadingPoint`)
+  * `m_shading_point` ([ShadingPoint](https://github.com/appleseedhq/appleseed/blob/8c32045818c11a1ac6c9d0305f39a90e03b45066/src/appleseed/renderer/kernel/shading/shadingpoint.h)). Interesting functions:
+    * `get_original_shading_normal()` -- original world space shading normal at the intersection point
+    * `get_shading_normal()` -- (possibly modified) world space shading normal at the intersection point
+    * `get_geometric_normal()`  -- world space geometric normal at the intersection point
+    * get_shading_basis() --  world space orthonormal basis around the (possibly modified) shading normal
   * `m_geometric_normal` (`Vector3f`): world space geometric normal at the shading point, unit-length
   * `m_shading_basis` (`Basis3f`): world space shading basis at the shading point
 * `modes`: defined in `renderer/kernel/lighting/scatteringmode.h`
