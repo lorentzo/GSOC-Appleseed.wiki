@@ -11,7 +11,17 @@
     * surface interaction (Intersection) and an outgoint direction (wo)
     * surface interaction (Intersection) an an incident/exitant direction (wi, wo) 
  * It contains the following data which is used for BSDF sampling and evaluation:
-    * `its` (Intersection) -- underlying surface interaction
+    * `its` (Intersection) -- underlying surface interaction  Defined in [shape.h](https://github.com/mitsuba-renderer/mitsuba/blob/1fd0f671dfcb77f813c0d6a36f2aa4e480b5ca8e/include/mitsuba/render/shape.h). Container for all information related to a surface intersection:
+      * `toWorld()` -- Convert a local shading-space vector into world space
+      * `toLocal()` -- Convert a world-space vector into local shading coordinates
+      * `getBSDF()` -- Returns the BSDF of the intersected shape.
+      * `getNormalDerivative()`
+      * shape (Shape) -- associated shape
+      * p (Point) -- Intersection point in 3D coordinates
+      * geoFrame (Frame) -- Geometry frame
+      * shFrame (Frame) -- Shading frame
+      * wi (Vector) -- Incident direction in the local shading frame
+      * other 
     * `sampler` (Sampler) -- Some BSDF implementations can significantly improve the quality of their importance sampling routines when having access to extra random numbers. This attribute provides a means of providing this capability to the BSDF.
     * `wi` (Vector) -- Normalized incident direction in local coordinates (point away from the scattering event)
     * `wo` (Vector) -- Normalized outgoing direction in local coordinates (point away from the scattering event)
