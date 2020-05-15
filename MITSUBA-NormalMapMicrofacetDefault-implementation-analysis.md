@@ -38,10 +38,13 @@
     * other: `eta` (IOR), typeMask (BSDF component types that should be sampled/evaluated), component (BSDF component index that should be sampled/evaluated), etc.
 
 ### NormalMapMicrofacetDefault::sample()
+TODO
 
 ### NormalMapMicrofacetDefault::eval(BSDFSamplingRecord, )
 * Acquire perturbed facet direction `wp` from normal map (given in constructor). **NOTE:** Appleseed already contains the information of perturbed normal in `local_geometry.m_shading_point.get_shading_normal()` because OSL perturbes normal according to bump or normal map before BRDF evaluation (that is, it is already sent for evaluation).
 * Verificate if microfacet base normal mapping is required. If not, simply evaluate given BRDF with given parameters (BSDFSamplingRecord) and return.
+
+**Evaluation of i -> p -> o path**
 * Prepare data for input BRDF evaluation:
   * `bsdfsamplingrecord`:
     * `its` (Intersection)
@@ -51,11 +54,24 @@
     * `wo` (Vector)
       * `wo` <- transformed input `wo` regarding to frame constructed using (world) `wp`
     * **NOTE:** modification of data for input BRDF evaluation in Appleseed is actually not required because `local_geometry` already contains perturbed frames!
-* Prepare data for `lambda_p(wi)` evaluation (probability that `wi` intersectes perturbed facet)
+* Prepare data for `lambda_p(wp, wi)` evaluation (probability that `wi` intersectes perturbed facet)
   * `wp` <- sampled from normal map above
   * `wi` <- input `wi`
 * Prepare data for `G1(wp, w)` evaluation (shadow term evaluation)
   * `wp` <- sampled from normal map above
   * `w` <- input `wo`
 
+**Evaluation of i -> p -> t -> o path**
+
+**Evaluation of i -> t -> p -> o path** 
+
+All the evaluations use the same BRDF(input), lamda_p(wi) and G1(wp, w) explained below.
+
 ### NormalMapMicrofacetDefault::pdf()
+TODO
+
+### Shadow term G1
+TODO
+
+### lambda term 
+TODO
