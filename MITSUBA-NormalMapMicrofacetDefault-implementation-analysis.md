@@ -103,7 +103,7 @@ TODO
 
 * Sum the evaluated parts and return.
 
-**NOTE:** All the evaluations use the same BRDF(input), lamda_p(wi) and G1(wp, w) explained below.
+**NOTE:** All the evaluations use the same `BRDF`(input), `lamda_p(wi)` and `G1(wp, w)` explained below.
 
 ### NormalMapMicrofacetDefault::pdf()
 TODO
@@ -112,4 +112,8 @@ TODO
 TODO
 
 ### lambda term 
-TODO
+lambda_p(wi) calculates the probability of intersection of perturbed facet if incident direction is wi. This is combination of eq 8, eq 6 and eq 7.
+* calculate `wi_dot_wp = dot(wi, wp)`
+* calculate `wt_dot_wi = dot (wt, wi)` where wt is calculated from wp: `normalize(Vector(-wp.x, -wp.y, 0.f))`
+* calculate `sintTheta_wp = sinTheta(wp)` where theta is angle between `wg` and `wp`.
+* return `wi_dot_wp / (wi_dot_wp + wt_dot_wi * sintTheta_wp)`
