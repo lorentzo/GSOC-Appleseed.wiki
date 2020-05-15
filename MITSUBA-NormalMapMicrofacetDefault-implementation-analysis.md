@@ -1,3 +1,5 @@
+`NormalMapMicrofacetDefault` represents analytical model where 2nd order scattering is supported and where tangent facet has specular BRDF.
+
 `NormalMapMicrofacetDefault` (supplemental code) inherits BSDF in [BSDF.h](https://github.com/mitsuba-renderer/mitsuba/blob/1fd0f671dfcb77f813c0d6a36f2aa4e480b5ca8e/include/mitsuba/render/bsdf.h) and behaves like any other BRDF by implementing:
 * `sample(BSDFSamplingRecord, )` -- Sample the BSDF and return the importance weight (the value of the BSDF divided by the probability density of the sample, multiplied by the cosine foreshortening factor when a non-delta component is sampled). When the probability density is not explicitly required, this function should be preferred
 * `sample(BSDFSamplingRecord, )` -- similar as above but used when probability density is explicitly required
