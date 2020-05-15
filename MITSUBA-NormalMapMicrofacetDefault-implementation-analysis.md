@@ -50,8 +50,12 @@
       * `wi` <- transformed input `wi` regarding to frame constructed using (world) `wp` 
     * `wo` (Vector)
       * `wo` <- transformed input `wo` regarding to frame constructed using (world) `wp`
-
-* Using `bsdfsamplingrecord.shFrame.toWorld(wp)` construct `frame_wp`
-* Using `frame_wp` construct Intersection data 
+    * **NOTE:** modification of data for input BRDF evaluation in Appleseed is actually not required because `local_geometry` already contains perturbed frames!
+* Prepare data for `lambda_p(wi)` evaluation (probability that `wi` intersectes perturbed facet)
+  * `wp` <- sampled from normal map above
+  * `wi` <- input `wi`
+* Prepare data for `G1(wp, w)` evaluation (shadow term evaluation)
+  * `wp` <- sampled from normal map above
+  * `w` <- input `wo`
 
 ### NormalMapMicrofacetDefault::pdf()
