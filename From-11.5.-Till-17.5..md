@@ -38,8 +38,8 @@
 * Investigating `local_geometry` components from `BSDF.h`, [result](https://github.com/lorentzo/GSOC-Appleseed/wiki/metalBRDF-analysis).
   * `shading_point` (ShadingPoint) and `shading_basis` (Basis), `geometric_normal` (Vector3f)
   * I think that `local_geometry.shading_point` contains all the information (geometric normal, shading normal, basis) for implementing the microfacet based normal mapping.
-* Investigating MITSUBA implementation of `MicrofacetBasedNormalMappingDefault`, [reslut](https://github.com/lorentzo/GSOC-Appleseed/wiki/MITSUBA-NormalMapMicrofacetDefault-implementation-analysis)
+* Investigating MITSUBA implementation of `MicrofacetBasedNormalMappingDefault`, [result](https://github.com/lorentzo/GSOC-Appleseed/wiki/MITSUBA-NormalMapMicrofacetDefault-implementation-analysis)
   * MicrofacetBasedNormalMappingDefault behaves like any other BRDF: sample(), pdf(), eval().
-  * It uses `BSDFSamplingRecord` which contains all the data for BRDF samping and evaluating. This information corresponds to data, local_geometry, incoming, outgoing in Appleseed implementation of BRDF sampling/evaluationg.
-  * MicrofacetBasedNormalMappingDefault requires BRDF and normal map. While in this implementation perturbed normal from normal map must be used during given BRDF evaluation, in Appleseed local_geometry already contains that data!
+  * It uses `BSDFSamplingRecord` which contains all the data for BRDF sampling and evaluating. This information corresponds to data, local_geometry, incoming, outgoing in Appleseed implementation of BRDF sampling/evaluating.
+  * `MicrofacetBasedNormalMappingDefault` requires BRDF and normal map. While in this implementation perturbed normal from normal map must be used during given BRDF evaluation, in Appleseed local_geometry already contains that data!
   * Investigating `MicrofacetBasedNormalMappingDefault::eval()` in detail. It seems that little information (only input/output direction) is changed for given BRDF evaluation. Most of the work is done by shadow and lambda term.
