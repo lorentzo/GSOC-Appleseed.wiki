@@ -19,7 +19,8 @@
     * `get_original_shading_normal()` -- original world space shading normal at the intersection point
     * `get_shading_normal()` -- (possibly modified) world space shading normal at the intersection point
     * `get_geometric_normal()`  -- world space geometric normal at the intersection point
-    * get_shading_basis() --  world space orthonormal basis around the (possibly modified) shading normal
+    * `get_shading_basis()` --  world space orthonormal basis around the (possibly modified) shading normal
+    * `get_dpdx()`, `get_dpdy()` --  return the screen space partial derivatives of the intersection point.
   * `m_geometric_normal` (`Vector3f`): world space geometric normal at the shading point, unit-length
   * `m_shading_basis` (`Basis3f`): world space shading basis at the shading point
 * `modes`: defined in `renderer/kernel/lighting/scatteringmode.h`
