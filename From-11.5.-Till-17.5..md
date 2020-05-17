@@ -48,3 +48,6 @@
   * modify `metalBRDF::evaluate()`, `metalBRDF::sample()` and `metalBRDF::evaluate_pdf()` as learned from `MicrofacetBasedNormalMappingDefault`
   * test modified metalBRDF
   * modify other BRDFs (glossy, specular) or go to the higher level scattering (MicrofacetBasedNormalMappingDefault is 2nd order scattering model with specular facet)
+  * Contribution change:
+    * minimal is 2nd order scattering model
+    * modifying existing BRDFs instead of creating new ones 
