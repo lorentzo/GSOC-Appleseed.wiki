@@ -108,7 +108,11 @@ Sum the evaluated parts and return.
 **NOTE:** All the evaluations use the same `BRDF`(input), `lamda_p(wi)` and `G1(wp, w)` explained below.
 
 ### NormalMapMicrofacetDefault::pdf()
-TODO
+`wp` <- vector sampled from normal map. (Appleseed: `local_geometry.shading_point.get_shading_normal()`)
+`wi_local` <- Normalized incident direction in local coordinates (point away from the scattering event) given as input in BSDFSamplingRecord. (Appleseed: `incoming` (input to `BSDF::sample()`, world space, pointing outward) therefore `local_geometry.shading_point.get_shading_basis().transform_to_local(incoming)`)
+
+**Path: i -> p -> o** (if lambda
+
 
 ### Shadow term G1
 G1 calculates the fraction of micrfacets with normal wm visible from wi. Eq 13
