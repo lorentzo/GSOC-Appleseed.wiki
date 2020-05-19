@@ -34,6 +34,7 @@ Code is available [here](https://blogs.unity3d.com/2017/10/02/microfacet-based-n
       * `wi` (Vector) -- Incident direction in the local shading frame
       * other 
     * `sampler` (Sampler) -- Some BSDF implementations can significantly improve the quality of their importance sampling routines when having access to extra random numbers. This attribute provides a means of providing this capability to the BSDF.
+  * [sampler.h](https://github.com/mitsuba-renderer/mitsuba/blob/master/include/mitsuba/render/sampler.h), [sampler.cpp](https://github.com/mitsuba-renderer/mitsuba/blob/1fd0f671dfcb77f813c0d6a36f2aa4e480b5ca8e/src/libbidir/rsampler.cpp)
     * `wi` (Vector) -- Normalized incident direction in local coordinates (point away from the scattering event)
     * `wo` (Vector) -- Normalized outgoing direction in local coordinates (point away from the scattering event)
     * `mode` (ETransportMode) --  Transported mode (radiance or importance). Required for rendering with nonreciprocal BSDFs such as transmission through a dielectric material
