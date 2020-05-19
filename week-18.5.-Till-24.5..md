@@ -3,7 +3,7 @@
 
 ### Tuesday
 * Investigating `NormalMapMicrofacetDefault::pdf` results [here](https://github.com/lorentzo/GSOC-Appleseed/wiki/MITSUBA-NormalMapMicrofacetDefault-implementation-analysis).
-* Implementing NormalMapMicrofacetDefault in `metalBRDF` (`evalute` and `pdf`), [results](https://github.com/lorentzo/appleseed/blob/master/src/appleseed/renderer/modeling/bsdf/metalbrdf.cpp). 
+* Implementing NormalMapMicrofacetDefault in `metalBRDF` (`evalute` and `pdf`), [results](https://github.com/lorentzo/appleseed/blob/metalBRDF_mod_microfacet_normal/src/appleseed/renderer/modeling/bsdf/metalbrdf.cpp). 
 * Investigating and starting implementing `NormalMapMicrofacetDefault::sample()` in `metalBRDF`.
   * Problems: 
     * `bRec.sampler->next1D() < lambda_p(wp, bRec.wi)` what does it means? How to get next1 in appleseed?
