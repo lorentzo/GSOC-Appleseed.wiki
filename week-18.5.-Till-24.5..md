@@ -7,7 +7,7 @@
 * Investigating and starting implementing `NormalMapMicrofacetDefault::sample()` in `metalBRDF`.
   * Problems: 
     * `bRec.sampler->next1D() < lambda_p(wp, bRec.wi)` what does it means? How to get next1 in appleseed?
-    * `Vector wr = -bRec.its.toWorld(bRec.wi);` wi is not given in appleseed sample()
+    * `Vector wr = -bRec.its.toWorld(bRec.wi);` wi (incoming) is not given in appleseed sample(), only outgoing is provided.
     * `bRec.sampler->next1D() > G1_` what does it means? How to get next1 in appleseed?
 * Further work:
   * Testing `metalBRDF::evaluate()` and `metalBRDF::evaluate_pdf()`. Can it be done without `metalBRDF::sample()`?
