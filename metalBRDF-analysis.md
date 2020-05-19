@@ -38,7 +38,7 @@
 
 #### Specific input parameters:
 * `sampling_context` (`SamplingContext`)
-* `outgoing` (`Dual3f`): world space outgoing direction, unit-length
+* `outgoing` (`Dual3f`): world space outgoing direction, unit-length, pointing outward.
 
 #### Returns
 * `sample` (`BSDFSample`) (renderer/modeling/bsdf/bsdfsample.cpp)
@@ -48,8 +48,8 @@
 * If has glossy mode use `MicrofacetBRDFHelper::evalute()` (renderer/modeling/bsdf/microfacethelper.h). Return this value.
 
 #### Specific input parameters:
-* `outgoint` (`Vector3f`) world space outgoing direction, unit-length
-* `incoming` (`Vector3f`) world space incoming direction, unit-length
+* `outgoint` (`Vector3f`) world space outgoing direction, unit-length, pointing outward.
+* `incoming` (`Vector3f`) world space incoming direction, unit-length, pointing outward.
 
 #### Returns:
 * `value` (`DirectShadingComponents`)
@@ -59,8 +59,8 @@
 * If has glossy mode use `MicrofacetBRDFHelper::pdf()` (`renderer/modeling/bsdf/microfacethelper.h`). Return this value.
 
 #### Specific input parameters:
-* `outgoint` (`Vector3f`) world space outgoing direction, unit-length
-* `incoming` (`Vector3f`) world space incoming direction, unit-length
+* `outgoint` (`Vector3f`) world space outgoing direction, unit-length, pointing outward.
+* `incoming` (`Vector3f`) world space incoming direction, unit-length, pointing outward.
 
 #### Returns
 * `pdf` (`float`)
