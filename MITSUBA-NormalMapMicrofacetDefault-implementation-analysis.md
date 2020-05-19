@@ -109,7 +109,8 @@ Sum the evaluated parts and return.
 
 ### NormalMapMicrofacetDefault::pdf(BSDFSamplingRecord bRec)
 * `wp` <- vector sampled from normal map. Local? Outward? (Appleseed: `local_geometry.shading_point.get_shading_normal()`)
-* `bRec.wi == wi_local` <- Normalized incident direction in local coordinates (point away from the scattering event) given as input in `BSDFSamplingRecord bRec`. (Appleseed: `incoming` (input to `BSDF::evaluate_pdf()`, world space, pointing outward) therefore `local_geometry.shading_point.get_shading_basis().transform_to_local(incoming)`)
+* `bRec.wi == wi_local` <- Normalized incident direction in local coordinates (point away from the scattering event). (Appleseed: `incoming` (input to `BSDF::evaluate_pdf()`, world space, pointing outward) therefore `local_geometry.shading_point.get_shading_basis().transform_to_local(incoming)`)
+* `bRec.wo == wo_local` <-  Normalized outgoing direction in local coordinates (point away from the scattering event). (Appleseed: `outgoing` (input to `BSDF::evaluate_pdf()`, world space, pointing outward) therefore `local_geometry.shading_point.get_shading_basis().transform_to_local(outgoing)`). perturbed_basis?
 * `wi_global` <- `bRec.its.toWorld(bRec.wi)` (world, outward, incoming direction). (Appleseed: `incoming` (input to `BSDF::evaluate_pdf()`, world space, pointing outward)
 * `wo_global` <- `bRec.its.toWorld(bRec.wo)` (world, outward, outgoing direction). (Appleseed: `outgoing` (input to `BSDF::sample()`, world space, pointing outward)
 * `perturbed_wp` <- `Intersection` data initialized from given `BSDFSamplingRecord bRec` with exception:
@@ -118,8 +119,12 @@ Sum the evaluated parts and return.
     * where `frame_wp` is `Frame` constructed using `wp` (which is transformed to world using `bRec.intersection.to_world()`) 
     * NOTE: this step is not needed in Appleseed because local_geometry already contains perturbed normal and shading basis around this normal
 * `queryWp` <- BSDFSamplingRecord constructed using `perturbed_wp`, `perturbed_wp.to_local(wi_global)` and `perturbed_wp.to_local(wo_global)` (Appleseed: this step is not needed because local_geometry already contains data from `perturbed_wp` and `incoming` and `outgoing` are transformed to local in `microfacetBRDFhelper`)
-**Path: i -> p -> o** (if lambda_p(wp, wi_local) > 0)
+* `probability_wp` <- `lambda_p(wp, wi_local)` (Appleseed: implement lambda_p)
+* wt_ <- tangent constructed from wp: normalize(Vector(-wp.x, -wp.y, 0.f)) and transformed to world using bRec.to_world(). Appleseed: `basis(local_geometry.get_geom_normal).to_world(wt)`
 
+**Path: i -> p -> o** (if probability_wp > 0)
+
+probability_wp * nested_brdf->pdf(queryWp) * G1(wp, wo_local)
 
 ### Shadow term G1
 `G1` calculates the fraction of micrfacets with normal wm visible from wi. Eq 13
