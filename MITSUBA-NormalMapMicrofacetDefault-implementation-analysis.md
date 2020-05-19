@@ -39,10 +39,10 @@ Code is available [here](https://blogs.unity3d.com/2017/10/02/microfacet-based-n
     * `mode` (ETransportMode) --  Transported mode (radiance or importance). Required for rendering with nonreciprocal BSDFs such as transmission through a dielectric material
     * other: `eta` (IOR), typeMask (BSDF component types that should be sampled/evaluated), component (BSDF component index that should be sampled/evaluated), etc.
 
-### NormalMapMicrofacetDefault::sample()
-TODO
+### Spectrum NormalMapMicrofacetDefault::sample()
+* Same parameters as in eval() and pdf()
 
-### NormalMapMicrofacetDefault::eval(BSDFSamplingRecord, )
+### Spectrum NormalMapMicrofacetDefault::eval(BSDFSamplingRecord, )
 * Acquire perturbed facet direction `wp` from normal map (given in constructor). **NOTE:** Appleseed already contains the information of perturbed normal in `local_geometry.m_shading_point.get_shading_normal()` because OSL perturbes normal according to bump or normal map before BRDF evaluation (that is, it is already sent for evaluation).
 * Verificate if microfacet base normal mapping is required. If not, simply evaluate given BRDF with given parameters (BSDFSamplingRecord) and return.
 
@@ -107,7 +107,7 @@ Sum the evaluated parts and return.
 
 **NOTE:** All the evaluations use the same `BRDF`(input), `lamda_p(wi)` and `G1(wp, w)` explained below.
 
-### NormalMapMicrofacetDefault::pdf(BSDFSamplingRecord bRec)
+### Float NormalMapMicrofacetDefault::pdf(BSDFSamplingRecord bRec)
 * `wp` <- vector sampled from normal map. Local? Outward? (Appleseed: `local_geometry.shading_point.get_shading_normal()`)
 * `bRec.wi == wi_local` <- Normalized incident direction in local coordinates (point away from the scattering event). (Appleseed: `incoming` (input to `BSDF::evaluate_pdf()`, world space, pointing outward) therefore `local_geometry.shading_point.get_shading_basis().transform_to_local(incoming)`)
 * `bRec.wo == wo_local` <-  Normalized outgoing direction in local coordinates (point away from the scattering event). (Appleseed: `outgoing` (input to `BSDF::evaluate_pdf()`, world space, pointing outward) therefore `local_geometry.shading_point.get_shading_basis().transform_to_local(outgoing)`). perturbed_basis?
