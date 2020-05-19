@@ -30,6 +30,17 @@ Microfacet based normal mapping introduces a change of paradigm where normal fro
     * We can add some new things to some model, like iridescence or hazy gloss to microfacet models but I don't think we need many more BSDFs. Having too many is painful for users and for us if we want to run on the GPU at some point.
 * Those are some great points by Est! Note how this differs from "wrapping" workflow presented in the paper.
 
+### metalBRDF::evaluate()
+**i -> p -> o** 
+* `MicrofacetBRDFHelper<GGXMDF>::evaluate`
+  * shading frame with perturbed normal `wp` from normal map
+    * local_geometry already contains perturbed normal `wp` and shading basis (frame) built around `wp`
+  * `incoming` in perturbed shading frame (basis)
+    * `MicrofacetBRDFHelper` uses `local_geometry` with given `incoming` to obtain this
+  * `outgoing` in perturbed shading frame (basis)
+    * `MicrofacetBRDFHelper` uses `local_geometry` with given `outgoing` to obtain this
+
+
 ### User perspecive
 From the user perspective, microfacet based normal mapping is a keyword in metalBRDF of glossyBRDF (see discussion 8.5.2020.). Normal mapping is then performed internally.
 
