@@ -38,6 +38,7 @@
 
 #### Specific input parameters:
 * `sampling_context` (`SamplingContext`)
+  * SamplingContext is [global type](https://github.com/appleseedhq/appleseed/blob/c353bb4da2772d53c8d7443b1b9a58bb2d2ebeaf/src/appleseed/renderer/global/globaltypes.h) of [QMCSamplingContext](https://github.com/appleseedhq/appleseed/blob/d68bf9a772fa3816bb43c590dfd5dc65dedbd9a5/src/appleseed/foundation/math/sampling/qmcsamplingcontext.h)
 * `outgoing` (`Dual3f`): world space outgoing direction, unit-length, pointing outward.
 
 #### Returns
