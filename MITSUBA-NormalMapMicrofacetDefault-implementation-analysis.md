@@ -118,13 +118,25 @@ Sum the evaluated parts and return.
   * `perturbed_wp.geoFrame` <- `frame_wp` (Appleseed local_geometry.set_shading_basis(basis))
     * where `frame_wp` is `Frame` constructed using `wp` (which is transformed to world using `bRec.intersection.to_world()`) 
     * NOTE: this step is not needed in Appleseed because local_geometry already contains perturbed normal and shading basis around this normal
-* `queryWp` <- BSDFSamplingRecord constructed using `perturbed_wp`, `perturbed_wp.to_local(wi_global)` and `perturbed_wp.to_local(wo_global)` (Appleseed: this step is not needed because local_geometry already contains data from `perturbed_wp` and `incoming` and `outgoing` are transformed to local in `microfacetBRDFhelper`)
 * `probability_wp` <- `lambda_p(wp, wi_local)` (Appleseed: implement lambda_p)
 * wt_ <- tangent constructed from wp: normalize(Vector(-wp.x, -wp.y, 0.f)) and transformed to world using bRec.to_world(). Appleseed: `basis(local_geometry.get_geom_normal).to_world(wt)`
+* `woReflected` <- `normalize(wo - 2.0f * dot(wo, wt_) * wt_)`
+* `wiReflected` <- `normalize(wi - 2.0f * dot(wi, wt_) * wt_)`
 
 **Path: i -> p -> o** (if probability_wp > 0)
+* `queryWp` <- BSDFSamplingRecord constructed using `perturbed_wp`, `perturbed_wp.to_local(wi_global)` and `perturbed_wp.to_local(wo_global)` (Appleseed: this step is not needed because local_geometry already contains data from `perturbed_wp` and `incoming` and `outgoing` are transformed to local in `microfacetBRDFhelper`)
 
 probability_wp * nested_brdf->pdf(queryWp) * G1(wp, wo_local)
+
+**i -> p -> t -> o** if (dot(wo, wt_) > 1e-6)
+* `queryWpt` <- BSDFSamplingRecord constructed using `perturbed_wp`, `perturbed_wp.to_local(wi_global)` and `perturbed_wp.to_local(woReflected)`
+
+probability_wp * nested_brdf->pdf(queryWpt) * (1- G1(wp, bRec.its.toLocal(woReflected))
+
+**i -> t -> p -> o** if (probability_wp < 1.f && dot(wi, wt_) > 1e-6)
+* `queryWtp` <- BSDFSamplingRecord constructed using `perturbed_wp`, `perturbed_wp.to_local(wiReflected)` and `perturbed_wp.to_local(wo_global)`
+
+(1.f - probability_wp) * nested_brdf->pdf(queryWtp);
 
 ### Shadow term G1
 `G1` calculates the fraction of micrfacets with normal wm visible from wi. Eq 13
