@@ -42,8 +42,12 @@
 * `outgoing` (`Dual3f`): world space outgoing direction, unit-length, pointing outward.
 
 #### Returns
-* `sample` (`BSDFSample`) (renderer/modeling/bsdf/bsdfsample.cpp)
-  * incoming direction, pdf, scattering mode
+* `sample` ([BSDFSample](https://github.com/appleseedhq/appleseed/blob/890575a566c975a3bf21b884c9bdadf18e392196/src/appleseed/renderer/modeling/bsdf/bsdfsample.h))
+  * `incoming` (`Dual3f`) - world space incoming direction, unit-length, defined only if m_mode != None
+  * `value` (`DirectShadingComponents`) - BSDF value, defined only if m_mode != None
+  * `probability` (`float`) - PDF value
+  * `mode` (`ScatteringMode::Mode`) - scattering mode
+  * other: aov_components, min_roughness
 
 ### metalBRDF::evaluate()
 * If has glossy mode use `MicrofacetBRDFHelper::evalute()` (renderer/modeling/bsdf/microfacethelper.h). Return this value.
