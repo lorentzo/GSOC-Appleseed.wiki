@@ -40,8 +40,11 @@ Code is available [here](https://blogs.unity3d.com/2017/10/02/microfacet-based-n
     * `mode` (ETransportMode) --  Transported mode (radiance or importance). Required for rendering with nonreciprocal BSDFs such as transmission through a dielectric material
     * other: `eta` (IOR), typeMask (BSDF component types that should be sampled/evaluated), component (BSDF component index that should be sampled/evaluated), etc.
 
-### Spectrum NormalMapMicrofacetDefault::sample()
-* Same parameters as in eval() and pdf()
+### Spectrum NormalMapMicrofacetDefault::sample(BSDFSamplingRecord bRec)
+* Get perturbed normal `wp` by sampling normal map (local?). Check the validity of perturbed normal.
+* Initialise intersection data `perturbed_wp` with intersection data from `bRec.its`. Set shading and geometric frame to frame built on `wp`.
+* Calculate tangent `wt` from `wp` and transform to world using `bRec.its.to_world()`
+* For some reason `bRec` contains `wi` (and not `wo`?) and `wo` is calculated by `sample()`
 
 ### Spectrum NormalMapMicrofacetDefault::eval(BSDFSamplingRecord, )
 * Acquire perturbed facet direction `wp` from normal map (given in constructor). **NOTE:** Appleseed already contains the information of perturbed normal in `local_geometry.m_shading_point.get_shading_normal()` because OSL perturbes normal according to bump or normal map before BRDF evaluation (that is, it is already sent for evaluation).
