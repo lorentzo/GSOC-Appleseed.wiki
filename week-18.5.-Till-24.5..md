@@ -22,9 +22,9 @@
   * todo: modification of `metalBRDF::sample()` for glossy case (microfacetHelper) for value and pdf.
 
 ### Thursday
-Problems:
-* local_geometry
-  * what is the difference between basis and directions
-  * Vector3f or Vector3d
-* mitsuba: sample() with incoming direction
+* Compiling code, fixing bugs. Code: [code](https://github.com/lorentzo/appleseed/blob/metalBRDF_mod_microfacet_normal/src/appleseed/renderer/modeling/bsdf/metalbrdf.cpp)
+  * Problems:
+    * use Vector3f or Vector3d?
+* Invesigation of `local_geometry`. Tomorrow I will update the findings.  
+* mitsuba: sample() with incoming direction?
   
