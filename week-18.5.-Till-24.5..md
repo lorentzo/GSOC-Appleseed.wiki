@@ -20,4 +20,11 @@
 * Implementation of microfacet based normal mapping as modification to `metalBRDF::sample()` only for specular case (specularHelper) and BRDF value, [code](https://github.com/lorentzo/appleseed/blob/metalBRDF_mod_microfacet_normal/src/appleseed/renderer/modeling/bsdf/metalbrdf.cpp)
   * todo: modification of `metalBRDF::sample()` for specular case (specularHelper) for pdf.
   * todo: modification of `metalBRDF::sample()` for glossy case (microfacetHelper) for value and pdf.
+
+### Thursday
+Problems:
+* local_geometry
+  * what is the difference between basis and directions
+  * Vector3f or Vector3d
+* mitsuba: sample() with incoming direction
   
