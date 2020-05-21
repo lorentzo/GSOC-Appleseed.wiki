@@ -45,7 +45,7 @@
 * `sample` ([BSDFSample](https://github.com/appleseedhq/appleseed/blob/890575a566c975a3bf21b884c9bdadf18e392196/src/appleseed/renderer/modeling/bsdf/bsdfsample.h))
   * `incoming` (`Dual3f`) - world space incoming direction, unit-length, defined only if m_mode != None
   * `value` ([DirectShadingComponents](https://github.com/appleseedhq/appleseed/blob/890575a566c975a3bf21b884c9bdadf18e392196/src/appleseed/renderer/kernel/shading/directshadingcomponents.h)) - BSDF value, defined only if m_mode != None
-    * diffuse, glossy, volume, emission, beauty ([Spectrum](https://github.com/appleseedhq/appleseed/blob/8c32045818c11a1ac6c9d0305f39a90e03b45066/src/appleseed/renderer/utility/rgbspectrum.h))
+    * `diffuse`, `glossy`, `volume`, `emission`, `beauty` ([Spectrum](https://github.com/appleseedhq/appleseed/blob/8c32045818c11a1ac6c9d0305f39a90e03b45066/src/appleseed/renderer/utility/rgbspectrum.h))
   * `probability` (`float`) - PDF value
   * `mode` (`ScatteringMode::Mode`) - scattering mode
   * other: aov_components, min_roughness
