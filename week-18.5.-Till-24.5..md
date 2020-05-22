@@ -34,7 +34,7 @@
     * further explore local_geometry: meaning that the rendering process should be understood better.
 * Running tests for metalBRDF basis modification: https://github.com/appleseedhq/appleseed/tree/master/sandbox/tests/test%20scenes/basis%20modifiers/ref (test 18 and test 19)
   * tests are using the unidirectional path tracer,
-  * tests are using BSDF::sample() and BSDF::evaluate(). That means I have to get back to implementation/modification of metalBRDF::sample() for microfacet based normal mapping
+  * tests are using `BSDF::sample()` and `BSDF::evaluate()`. That means I have to get back to implementation/modification of `metalBRDF::sample()` for microfacet based normal mapping
   * BSDF::evaluate() and works fine (as far as I can tell)
   * Any other tests? 
   * What is the ground truth in given tests? That is, if normal mapping is troublemaker, I can not compare it to existing tests.
