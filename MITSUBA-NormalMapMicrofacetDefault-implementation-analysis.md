@@ -1,5 +1,7 @@
 Code is available [here](https://blogs.unity3d.com/2017/10/02/microfacet-based-normal-mapping-for-robust-monte-carlo-path-tracing/) -- author implemetation in mitsuba.
 
+Mitsuba documentation [here](https://www.mitsuba-renderer.org/api/group__librender.html).
+
 `NormalMapMicrofacetDefault` represents analytical model where 2nd order scattering is supported and where tangent facet has specular BRDF.
 
 `NormalMapMicrofacetDefault` constructor requires:
