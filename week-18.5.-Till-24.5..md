@@ -39,7 +39,7 @@
   * Using normal maps for basis modification would be a good idea.
   * Getting geometry and normal map from the authors seems like a good idea.
   * What is the ground truth in given tests? That is, if normal mapping is troublemaker, I can not compare it to existing tests.
-* Further implementating/modifying of metalBRDF::sample()
+* Further implementating/modifying of metalBRDF::sample(), [code](https://github.com/lorentzo/appleseed/blob/metalBRDF_mod_microfacet_normal/src/appleseed/renderer/modeling/bsdf/metalbrdf.cpp)
   * Appleseed `metalBRDF::sample()` is given outgoing direction. It calculates pdf, BSDF value and incoming direction which is calculated using sample generator ([glossy, microfacethelper case](https://github.com/appleseedhq/appleseed/blob/890575a566c975a3bf21b884c9bdadf18e392196/src/appleseed/renderer/modeling/bsdf/microfacethelper.h#L112) or law of reflection (specular, specularhelper case)
   * Therefore microfacet modification should be applied both to pdf and BRDF value.
 * Meeting with mentor:
