@@ -36,10 +36,13 @@
   * tests are using the unidirectional path tracer,
   * tests are using `BSDF::sample()` and `BSDF::evaluate()`. That means I have to get back to implementation/modification of `metalBRDF::sample()` for microfacet based normal mapping
   * BSDF::evaluate() and works fine (as far as I can tell)
-  * Any other tests? 
+  * Using normal maps for basis modification would be a good idea.
+  * Getting geometry and normal map from the authors seems like a good idea.
   * What is the ground truth in given tests? That is, if normal mapping is troublemaker, I can not compare it to existing tests.
 * Further implementating/modifying of metalBRDF::sample()
-  * Appleseed metalBRDF::sample() is given outgoing direction. It calculates pdf, BSDF value and incoming direction which is calculated using sample generator ([glossy, microfacethelper case](https://github.com/appleseedhq/appleseed/blob/890575a566c975a3bf21b884c9bdadf18e392196/src/appleseed/renderer/modeling/bsdf/microfacethelper.h#L112) or law of reflection (specular, specularhelper case)
+  * Appleseed `metalBRDF::sample()` is given outgoing direction. It calculates pdf, BSDF value and incoming direction which is calculated using sample generator ([glossy, microfacethelper case](https://github.com/appleseedhq/appleseed/blob/890575a566c975a3bf21b884c9bdadf18e392196/src/appleseed/renderer/modeling/bsdf/microfacethelper.h#L112) or law of reflection (specular, specularhelper case)
   * Therefore microfacet modification should be applied both to pdf and BRDF value.
-    * Problem is that equation 23 (2nd order scattering, specular tangent facet model) requires sampling of BRDF with both perturbed incoming and outgoing direction! It doesn't make sense! metalBRDF::sample() is using only outgoing direction.
+* Meeting with mentor:
+  * finish `metalBRDF::sample()` modification for 2nd order scattering
+  * use normal maps for basis modification while testing (ask authors about the geometry and the maps)
   
