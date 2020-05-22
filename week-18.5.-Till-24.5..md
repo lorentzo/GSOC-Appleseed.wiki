@@ -27,4 +27,16 @@
     * use Vector3f or Vector3d?
 * Invesigation of `local_geometry`. Tomorrow I will update the findings.  
 * mitsuba: sample() with incoming direction?
+
+### Friday
+* Further testing code (fixing compilation bugs).
+  * Problem: is local_geometry used in a right way?
+    * further explore local_geometry: meaning that the rendering process should be understood better.
+* Running tests for metalBRDF basis modification: https://github.com/appleseedhq/appleseed/tree/master/sandbox/tests/test%20scenes/basis%20modifiers/ref (test 18 and test 19)
+  * tests are using unidirectional path tracer
+  * tests are using BSDF::sample() and BSDF::evaluate(). That means I have to get back to implementation/modification of metalBRDF::sample() for microfacet based normal mapping
+* Further implementating/modifying of metalBRDF::sample()
+  * Appleseed metalBRDF::sample() is given outgoing direction. It calculates pdf, BSDF value and incoming direction which is calculated using sample generator ([glossy, microfacethelper case](https://github.com/appleseedhq/appleseed/blob/890575a566c975a3bf21b884c9bdadf18e392196/src/appleseed/renderer/modeling/bsdf/microfacethelper.h#L112) or law of reflection (specular, specularhelper case)
+  * Therefore microfacet modification should be applied both to pdf and BRDF value.
+    * Problem is that equation 23 (2nd order scattering, specular tangent facet model) requires sampling of BRDF with both perturbed incoming and outgoing direction! It doesn't make sense! metalBRDF::sample() is using only outgoing direction.
   
