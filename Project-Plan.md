@@ -183,34 +183,81 @@
 ## Coding and research #3: July 27 - August 24, 2020
 * By now, all minimal contributions should be done:
   * If all minimal contributions are NOT done, than evaluations of work done per weeks will result in different plan that can not be known now. That is, plan will be different than follows. Following plan will be made with assumption that all minimal contributions are done.
-  * If all minimal contributions are done, then the following decision is to be made: should we concentrate on higher-order scattering model or should we create a general-case helper class for microfacet based normal mapping (2nd order, specular tangent). Both fall in additional contributions. 
+  * If all minimal contributions are done, then the following decision is to be made: should we concentrate on higher-order scattering model or apply microfacet based normal mapping on other specific BRDFs or should we create a general-case helper class for microfacet based normal mapping (2nd order, specular tangent). Both fall in additional contributions. The following plan will describe what steps are required for higher-order scattering model which seems more time demanding.
 
 ### week #9: July 27 - August 2
-    * Start multiple-scattering BRDF for surface analysis and definition.
-    * Random walk algorithm analysis and definition.
-    * Analysis of existing multiple-scattering models in Appleseed.
-    * Analysis of analytical model with 2nd order multiple scattering 
-  * Documentation, work evaluation. Meeting.
-  * Finish multiple-scattering BRDF for surface analysis and definition. 
-  * Design of multiple-scattering BRDF for surface.
-    * Multiple-scattering requires efficient implementation based on existing multiple-scattering models in Appleseed.
-    * Focus on 2nd order scattering model.
-  * Documentation, work evaluation.
-* week #10: August 3 - August 9
-  * Implementation of multiple-scattering BRDF for surface.
-  * Unit testing.
-  * Documentation. Work evaluation. Meeting.
-* week #12: August 10 - August 16
-  * Test scenes.
-  * Refactoring.
-  * Documentation.
-* week #13: August 17 - August 23
+* RESEARCH
+  * Investigate higher-order (multiple-scattering), algorithm 1 (random walk) and related sections.
+  * Find other solutions for performing multiple-scattering.
+* DEVELOPMENT
+  * Modification of metalBRDF for higher-order using existing code in Appleseed or using the code given in a supplement.
+* TESTING
+      * higher-order scattering model on test scenes.
+* EVALUATION & DOCUMENTATION
+      * Evaluation of work.
+      * Documentation of work: github wiki.
+* MEETING
+      * mentor
 
-#### Code submission: August 24 - 31, 2020
-* Week #13: August 23 - August 31
-  * Test scenes.
-  * Documentation.
-  * Future work.
+### week #10: August 3 - August 9
+* RESEARCH
+  * Investigate higher-order (multiple-scattering), algorithm 1 (random walk) and related sections.
+  * Investigate implementation of random walk implementation in Appleseed.
+  * Find other solutions for performing multiple-scattering.
+* DEVELOPMENT
+  * Modification of metalBRDF for higher-order using existing code in Appleseed or using the code given in a supplement or code that is found.
+* TESTING
+      * higher-order scattering model on test scenes.
+* EVALUATION & DOCUMENTATION
+      * Evaluation of work.
+      * Documentation of work: github wiki.
+* MEETING
+      * mentor
+
+### week #12: August 10 - August 16
+* RESEARCH
+  * Investigate higher-order (multiple-scattering), algorithm 1 (random walk) and related sections.
+  * Investigate implementation of random walk implementation in Appleseed.
+  * Investigate supplemental code.
+  * Investigate found methods for multiple-scattering.
+* DEVELOPMENT
+  * Modification of metalBRDF for higher-order using existing code in Appleseed or using the code given in a supplement or code that is found.
+* TESTING
+      * higher-order scattering model on test scenes.
+* EVALUATION & DOCUMENTATION
+      * Evaluation of work.
+      * Documentation of work: github wiki.
+* MEETING
+      * mentor
+
+### week #13: August 17 - August 23
+* RESEARCH
+  * Investigate higher-order (multiple-scattering), algorithm 1 (random walk) and related sections.
+  * Investigate implementation of random walk implementation in Appleseed.
+  * Investigate supplemental code.
+  * Investigate found methods for multiple-scattering.
+* DEVELOPMENT
+  * Modification of metalBRDF for higher-order using existing code in Appleseed or using the code given in a supplement or code that is found.
+* TESTING
+      * higher-order scattering model on test scenes.
+* EVALUATION & DOCUMENTATION
+      * Evaluation of work.
+      * Documentation of work: github wiki.
+* MEETING
+      * mentor
+
+## Code submission: August 24 - 31, 2020
+### Week #14: August 23 - August 31
+* DEVELOPMENT
+    * Perform final bug fixing procedures.
+* TESTING
+    * Perfom final tests on existing test scenes.
+    * Optionally create some new test scenes for testing.
+* EVALUATION & DOCUMENTATION
+      * Evaluation of work: future work.
+      * Documentation of work: turning github wiki into more readable documentation.
+* MEETING
+      * mentor
 
 #### Mentor submission: August 31 - September 6, 2020
 * week #14: August 31 - September 26
