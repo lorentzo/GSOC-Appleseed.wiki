@@ -192,12 +192,12 @@
 * DEVELOPMENT
   * Modification of metalBRDF for higher-order using existing code in Appleseed or using the code given in a supplement.
 * TESTING
-      * higher-order scattering model on test scenes.
+  * higher-order scattering model on test scenes.
 * EVALUATION & DOCUMENTATION
-      * Evaluation of work.
-      * Documentation of work: github wiki.
+  * Evaluation of work.
+  * Documentation of work: github wiki.
 * MEETING
-      * mentor
+  * mentor
 
 ### week #10: August 3 - August 9
 * RESEARCH
@@ -207,12 +207,12 @@
 * DEVELOPMENT
   * Modification of metalBRDF for higher-order using existing code in Appleseed or using the code given in a supplement or code that is found.
 * TESTING
-      * higher-order scattering model on test scenes.
+  * higher-order scattering model on test scenes.
 * EVALUATION & DOCUMENTATION
-      * Evaluation of work.
-      * Documentation of work: github wiki.
+  * Evaluation of work.
+  * Documentation of work: github wiki.
 * MEETING
-      * mentor
+  * mentor
 
 ### week #12: August 10 - August 16
 * RESEARCH
@@ -223,12 +223,12 @@
 * DEVELOPMENT
   * Modification of metalBRDF for higher-order using existing code in Appleseed or using the code given in a supplement or code that is found.
 * TESTING
-      * higher-order scattering model on test scenes.
+  * higher-order scattering model on test scenes.
 * EVALUATION & DOCUMENTATION
-      * Evaluation of work.
-      * Documentation of work: github wiki.
+  * Evaluation of work.
+  * Documentation of work: github wiki.
 * MEETING
-      * mentor
+  * mentor
 
 ### week #13: August 17 - August 23
 * RESEARCH
@@ -239,12 +239,12 @@
 * DEVELOPMENT
   * Modification of metalBRDF for higher-order using existing code in Appleseed or using the code given in a supplement or code that is found.
 * TESTING
-      * higher-order scattering model on test scenes.
+  * higher-order scattering model on test scenes.
 * EVALUATION & DOCUMENTATION
-      * Evaluation of work.
-      * Documentation of work: github wiki.
+  * Evaluation of work.
+  * Documentation of work: github wiki.
 * MEETING
-      * mentor
+  * mentor
 
 ## Code submission: August 24 - 31, 2020
 ### Week #14: August 23 - August 31
@@ -254,15 +254,15 @@
     * Perfom final tests on existing test scenes.
     * Optionally create some new test scenes for testing.
 * EVALUATION & DOCUMENTATION
-      * Evaluation of work: future work.
-      * Documentation of work: turning github wiki into more readable documentation.
+    * Evaluation of work: future work.
+    * Documentation of work: turning github wiki into more readable documentation.
 * MEETING
-      * mentor
+    * mentor
 
-#### Mentor submission: August 31 - September 6, 2020
-* week #14: August 31 - September 26
+## Mentor submission: August 31 - September 6, 2020
+* week #15: August 31 - September 26
 
-#### Results: September 8, 2020
+## Results: September 8, 2020
 * Day: 25 September 8
 
 ### References
