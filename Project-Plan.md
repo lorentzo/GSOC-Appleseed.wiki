@@ -181,6 +181,10 @@
       * evaluation mail.
 
 ## Coding and research #3: July 27 - August 24, 2020
+* By now, all minimal contributions should be done:
+  * If all minimal contributions are NOT done, than evaluations of work done per weeks will result in different plan that can not be known now. That is, plan will be different than follows. Following plan will be made with assumption that all minimal contributions are done.
+  * If all minimal contributions are done, then the following decision is to be made: should we concentrate on higher-order scattering model or should we create a general-case helper class for microfacet based normal mapping (2nd order, specular tangent). Both fall in additional contributions. 
+
 ### week #9: July 27 - August 2
     * Start multiple-scattering BRDF for surface analysis and definition.
     * Random walk algorithm analysis and definition.
