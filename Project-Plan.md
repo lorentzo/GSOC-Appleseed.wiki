@@ -9,16 +9,23 @@
 #### Coding and research #1: June 1, 2020 - June 29, 2020
 * week #1 June 1 - June 7
   * RESEARCH
-    * sections 4 and 5 from the paper with special attention to equations: 6,7,8,9,13 and 23
-    * this contains a theoretical analysis of microfacet profile, distribution of normals, projected areas and intersection probabilities and masking functions
-    * also this contains a theoretical analysis of analytical BRDF expression for 2nd order scattering microfacet based model with specular tangent facet.
+    * Section 4 from the paper with special attention to equations: 6,7,8,9,13.
+      * Aim: theoretical analysis of microfacet profile, distribution of normals, projected areas, intersection probabilities, and masking functions.
+    * Section 5 from the paper with special attention to equations: 15,16,17.
+      * Aim: single scattering and up to 2nd order scattering model.
+    * Section 5 from the paper with special attention to equation 23.
+      * Aim: analytical expression for 2nd order scattering microfacet based model with specular tangent facet.
   * DEVELOPMENT
-    * modification of metalBRDF 
-  * TESTING & DOCUMENTATION
-    * test scenes
+    * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
+      * Aim: 2nd order scattering microfacet based model with specular tangent facet implementation for `sample()`, `evaluate()`, `pdf()`.
+    * Modification of `metalBRDF`.
+      * Aim: 2nd order scattering microfacet based model with specular tangent facet implementation for `sample()`, `evaluate()`, `pdf()`.
+  * TESTING
+    * Test scenes: basis modifiers.
   * EVALUATION & DOCUMENTATION
-    * evaluation of work
-    * Documentation of work
+    * Evaluation of work.
+    * Documentation of work: github wiki.
+
 * week #2 June 7 - June 14
   * Projection area of microfacets analysis, definition and design.
   * Intersection probabilities for microfacets analysis, definition and design.
