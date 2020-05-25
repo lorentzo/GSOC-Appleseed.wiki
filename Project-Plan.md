@@ -1,4 +1,4 @@
-#### Community Bonding: May 4, 2020 - June 1, 2020
+## Community Bonding: May 4, 2020 - June 1, 2020
 * Spend time learning more about community.
 * Spend time learning more about the codebase.
 * Learn about microfacet theory from Walter et al. [3], Schüssler et al. [4], and Heitz [5]. As a base bibliography that should certainly expand.
@@ -6,8 +6,8 @@
 * Figure out the minimal working example: from C++ implementation to OSL
 * Project refining according to Schüssler et al. [4]
 
-#### Coding and research #1: June 1, 2020 - June 29, 2020
-* week #1 June 1 - June 7
+## Coding and research #1: June 1, 2020 - June 29, 2020
+### week #1 June 1 - June 7
   * RESEARCH
     * Section 4 from the paper with special attention to equations: 6,7,8,9,13.
       * Aim: theoretical analysis of microfacet profile, distribution of normals, projected areas, intersection probabilities.
@@ -28,7 +28,7 @@
   * MEETING
       * mentor
 
-* week #2 June 7 - June 14
+### week #2 June 7 - June 14
   * RESEARCH
     * Section 4 from the paper with special attention to equations: 6,7,8,9,13.
       * Aim: theoretical analysis masking functions.
@@ -48,7 +48,7 @@
       * Documentation of work: github wiki.
   * MEETING
       * mentor
-* week #3 June 15 - June 21
+### week #3 June 15 - June 21
   * RESEARCH
     * Section 5 from the paper with special attention to equations: 15,16,17.
       * Aim: single scattering and up to 2nd order scattering model.
@@ -69,7 +69,7 @@
       * Documentation of work: github wiki.
   * MEETING
       * mentor
-* week #4 June 22 - June 28
+### week #4 June 22 - June 28
   * RESEARCH
     * Section 5 from the paper with special attention to equations: 15,16,17.
       * Aim: understanding higher-order scattering
@@ -88,7 +88,7 @@
   * MEETING
       * mentor
 
-#### Evaluation #1: 29 June - July 3, 2020
+## Evaluation #1: 29 June - July 3, 2020
   * EVALUATION & DOCUMENTATION
       * Evaluation of work.
       * Documentation of work: github wiki.
@@ -96,6 +96,8 @@
       * mentor
   * GSOC
       * evaluation mail.
+
+### Updating in place from here onward...
  
 #### Coding and research #2: June 29 - July 27, 2020
 * week #5: June 29 - July 5
