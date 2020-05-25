@@ -96,34 +96,97 @@
       * mentor
   * GSOC
       * evaluation mail.
-
-### Updating in place from here onward...
  
-#### Coding and research #2: June 29 - July 27, 2020
-* week #5: June 29 - July 5
-  * Finishing Masking-shadowing function work.
-  * Unit testing.
-  * Documentation, work evaluation.
-* week #6: July 6 - July 12
-  * Single-scattering BRDF for surface analysis and definition.
-  * Single-scattering BRDF for surface design.
-  * Documentation, work evaluation. Meeting.
-* week #7: July 13 - July 19
-  * Single-scattering BRDF for surface implementation.
-  * Unit testing.
-  * Documentation, work evaluation.
-* week #8: July 20 - July 26
+## Coding and research #2: June 29 - July 27, 2020
+### week #5: June 29 - July 5
+  * RESEARCH
+    * Section 5 from the paper with special attention to equations: 15,16,17.
+      * Aim: understanding higher-order scattering (algorithm 1)
+    * Section 6 from the paper with special attention to equation 23.
+      * Aim: non-analytical expression for 2nd order scattering microfacet based model with specular tangent facet (algorithm 2) and derivation of analytical expression.
+  * DEVELOPMENT
+      * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
+        * Aim: understand 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
+      * Modification of `glossyBRDF`.
+        * Aim: 2nd order scattering microfacet based model with specular tangent facet implementation for `sample()`, `evaluate()`, `pdf()`.
+        * Aim: finishing code, testing.
+  * TESTING
+      * Test scenes: basis modifiers.
+  * EVALUATION & DOCUMENTATION
+      * Evaluation of work.
+      * Documentation of work: github wiki.
+  * MEETING
+      * mentor
 
-#### Evaluation #2: July 27 - 31, 2020
-* week #9: July 27 - August 2
-  * Start multiple-scattering BRDF for surface analysis and definition.
+### week #6: July 6 - July 12
+  * RESEARCH
+    * Section 5 from the paper with special attention to equations: 15,16,17.
+      * Aim: understanding higher-order scattering (algorithm 1)
+    * Section 6 from the paper with special attention to equation 23.
+      * Aim: non-analytical expression for 2nd order scattering microfacet based model with specular tangent facet (algorithm 2) and derivation of analytical expression.
+  * DEVELOPMENT
+      * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
+        * Aim: understand 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
+      * Modification of `glossyBRDF`.
+        * Aim: 2nd order scattering microfacet based model with specular tangent facet implementation for `sample()`, `evaluate()`, `pdf()`.
+        * Aim: enhancing code (removing repetitive code, better integration, readibility, checking for Appleseed code guidlines, reusability)
+  * TESTING
+      * Test scenes: basis modifiers.
+      * Adding additional test scenes with geometry and normal maps from the paper.
+  * EVALUATION & DOCUMENTATION
+      * Evaluation of work.
+      * Documentation of work: github wiki.
+  * MEETING
+      * mentor
+
+* week #7: July 13 - July 19
+  * RESEARCH
+    * Section 5 from the paper with special attention to equations: 15,16,17.
+      * Aim: understanding higher-order scattering (algorithm 1)
+    * Section 6 from the paper with special attention to equation 23.
+      * Aim: non-analytical expression for 2nd order scattering microfacet based model with specular tangent facet (algorithm 2) and derivation of analytical expression.
+  * DEVELOPMENT
+      * Modification of `metalBRDF` and `glossyBRDF` for usage in OSL. This means the usage of `keyword` which serves as a flag if microfacet based normal mapping is used.
+  * TESTING
+      * Testing OSL closures for metal and glossy.
+  * EVALUATION & DOCUMENTATION
+      * Evaluation of work.
+      * Documentation of work: github wiki.
+  * MEETING
+      * mentor
+
+* week #8: July 20 - July 26
+  * RESEARCH
+    * Sections 5 and 6 from the paper with special attention to equations 23.
+      * Aim: understanding which parts of 2nd order scattering microfacet based model with specular tangent facet model can be reused for creating general-case helper class for microfacet based normal mapping.
+  * DEVELOPMENT
+    * Continue `metalBRDF` and `glossyBRDF` modification for usage in OSL.
+    * Based on modifications made on `metalBRDF` and `glossyBRDF` figure out which parts can be reused for creating general-case helper class for microfacet based normal mapping which could be then incorporated in other BRDFs.
+  * TESTING
+      * `metalBRDF` and `glossyBRDF` on different test scenes.
+      * metal and glossy OSL closures.
+  * EVALUATION & DOCUMENTATION
+      * Evaluation of work.
+      * Documentation of work: github wiki.
+  * MEETING
+      * mentor
+
+## Evaluation #2: July 27 - 31, 2020
+  * EVALUATION & DOCUMENTATION
+      * Evaluation of work.
+      * Documentation of work: github wiki.
+  * MEETING
+      * mentor
+  * GSOC
+      * evaluation mail.
+
+## Coding and research #3: July 27 - August 24, 2020
+### week #9: July 27 - August 2
+    * Start multiple-scattering BRDF for surface analysis and definition.
     * Random walk algorithm analysis and definition.
     * Analysis of existing multiple-scattering models in Appleseed.
     * Analysis of analytical model with 2nd order multiple scattering 
   * Documentation, work evaluation. Meeting.
-
-#### Coding and research #3: July 27 - August 24, 2020
-* week #9: July 27 - August 2
   * Finish multiple-scattering BRDF for surface analysis and definition. 
   * Design of multiple-scattering BRDF for surface.
     * Multiple-scattering requires efficient implementation based on existing multiple-scattering models in Appleseed.
