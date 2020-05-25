@@ -214,7 +214,7 @@
 * MEETING
   * mentor
 
-### week #12: August 10 - August 16
+### week #11: August 10 - August 16
 * RESEARCH
   * Investigate higher-order (multiple-scattering), algorithm 1 (random walk) and related sections.
   * Investigate implementation of random walk implementation in Appleseed.
@@ -230,7 +230,7 @@
 * MEETING
   * mentor
 
-### week #13: August 17 - August 23
+### week #12: August 17 - August 23
 * RESEARCH
   * Investigate higher-order (multiple-scattering), algorithm 1 (random walk) and related sections.
   * Investigate implementation of random walk implementation in Appleseed.
@@ -247,7 +247,7 @@
   * mentor
 
 ## Code submission: August 24 - 31, 2020
-### Week #14: August 23 - August 31
+### Week #13: August 23 - August 31
 * DEVELOPMENT
     * Perform final bug fixing procedures.
 * TESTING
@@ -260,10 +260,10 @@
     * mentor
 
 ## Mentor submission: August 31 - September 6, 2020
-* week #15: August 31 - September 6
+### week #14: August 31 - September 6
 
 ## Results: September 8, 2020
-* Day: 25 September 8
+### Day: 25 September 8
 
 ### References
 
