@@ -251,7 +251,7 @@
 * DEVELOPMENT
     * Perform final bug fixing procedures.
 * TESTING
-    * Perfom final tests on existing test scenes.
+    * Perform final tests on existing test scenes.
     * Optionally create some new test scenes for testing.
 * EVALUATION & DOCUMENTATION
     * Evaluation of work: future work.
@@ -260,7 +260,7 @@
     * mentor
 
 ## Mentor submission: August 31 - September 6, 2020
-* week #15: August 31 - September 26
+* week #15: August 31 - September 6
 
 ## Results: September 8, 2020
 * Day: 25 September 8
