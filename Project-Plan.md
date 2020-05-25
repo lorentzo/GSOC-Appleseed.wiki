@@ -89,9 +89,13 @@
       * mentor
 
 #### Evaluation #1: 29 June - July 3, 2020
-* week #5 June 29 - July 5
-  * Start masking-shadowing function analysis, definition and design.
-  * Start masking-shadowing function implementation.
+  * EVALUATION & DOCUMENTATION
+      * Evaluation of work.
+      * Documentation of work: github wiki.
+  * MEETING
+      * mentor
+  * GSOC
+      * evaluation mail.
  
 #### Coding and research #2: June 29 - July 27, 2020
 * week #5: June 29 - July 5
