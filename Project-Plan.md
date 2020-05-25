@@ -139,7 +139,7 @@
   * MEETING
       * mentor
 
-* week #7: July 13 - July 19
+### week #7: July 13 - July 19
   * RESEARCH
     * Section 5 from the paper with special attention to equations: 15,16,17.
       * Aim: understanding higher-order scattering (algorithm 1)
@@ -155,7 +155,7 @@
   * MEETING
       * mentor
 
-* week #8: July 20 - July 26
+### week #8: July 20 - July 26
   * RESEARCH
     * Sections 5 and 6 from the paper with special attention to equations 23.
       * Aim: understanding which parts of 2nd order scattering microfacet based model with specular tangent facet model can be reused for creating general-case helper class for microfacet based normal mapping.
