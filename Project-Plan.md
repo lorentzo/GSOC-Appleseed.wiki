@@ -275,7 +275,7 @@
 ## Results: September 8, 2020
 ### Day: 25 September 8
 
-### References
+## References
 
 [1] Raymond, B., Guennebaud, G., & Barla, P. (2016). Multi-scale rendering of scratched materials using a structured SV-BRDF model. ACM Transactions on Graphics (TOG), 35(4), 1-11.
 
