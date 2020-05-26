@@ -12,3 +12,12 @@
   * Double-check the implementation for bugs and perform additional testing.
   * Make a project plan more visually pleasing.
   * Refine the contributions with specific deliverables in mind.
+
+### Tuesday
+* Further refning [project plan](https://github.com/lorentzo/GSOC-Appleseed/wiki/Project-Plan) and [deliverables](https://github.com/lorentzo/GSOC-Appleseed/wiki/Deliverables)
+  * Now plan is more development orentated with specific deliverables.
+* Testing and fixing `metalBRDF` modification ([code](https://github.com/lorentzo/appleseed/blob/metalBRDF_mod_microfacet_normal/src/appleseed/renderer/modeling/bsdf/metalbrdf.cpp)).
+  * Problem are the spaces in which the calculation is made. 
+  * Questions:
+    * `local_geometry.m_shading_basis.to_parent()` what is parent?
+    
