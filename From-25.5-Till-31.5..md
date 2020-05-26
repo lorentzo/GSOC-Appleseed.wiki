@@ -12,6 +12,12 @@
   * Double-check the implementation for bugs and perform additional testing.
   * Make a project plan more visually pleasing.
   * Refine the contributions with specific deliverables in mind.
+* First results images:
+MBNM
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/first_results/MBNMmetalBRDF3215.png)
+NM
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/first_results/metalBRDF3215.png)
+* Other images are available [here](https://github.com/lorentzo/GSOC-Appleseed/tree/master/metalBRDF/first_results)
 
 ### Tuesday
 * Further refning [project plan](https://github.com/lorentzo/GSOC-Appleseed/wiki/Project-Plan) and [deliverables](https://github.com/lorentzo/GSOC-Appleseed/wiki/Deliverables)
