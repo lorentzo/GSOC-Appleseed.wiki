@@ -250,7 +250,7 @@
   * Evaluation of work.
   * Documentation of work: github wiki.
 * MEETING
-  * mentor
+  * Mentor.
 
 ## Code submission: August 24 - 31, 2020
 ### Week #13: August 23 - August 31
@@ -264,9 +264,13 @@
     * Documentation of work: turning github wiki into more readable documentation.
 * MEETING
     * Mentor.
+* GSOC
+  * "GSoC students submit their code, project summaries, and final evaluations of their mentors"
 
 ## Mentor submission: August 31 - September 6, 2020
 ### week #14: August 31 - September 6
+* GSOC:
+  * "GSoC mentors review student code samples and determine if the students have successfully completed their project "
 
 ## Results: September 8, 2020
 ### Day: 25 September 8
