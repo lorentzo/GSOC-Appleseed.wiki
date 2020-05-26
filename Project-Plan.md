@@ -67,7 +67,7 @@
       * Test scenes: basis modifiers test scenes with different textures.
       * Adding new scenes similar to basis modifiers scenes.
   * EVALUATION & DOCUMENTATION
-      * Evaluation of work.
+      * Evaluation of work that has been done and further adaptation of the project plan.
       * Documentation of work: github wiki.
   * MEETING
       * Mentor.
@@ -83,13 +83,14 @@
         * Aim: understand 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
       * Modification of `glossyBRDF`.
         * Aim: 2nd order scattering microfacet based model with specular tangent facet implementation for `sample()`, `evaluate()`, `pdf()`.
+        * NOTE: if it proves more convenient, development of metalBRDF for usage in OSL (see later weeks) can be done before modification of `glossyBRDF`. After that, modification of `glossyBRDF` should be made.
   * TESTING
-      * Test scenes: basis modifiers.
+      * Test scenes: basis modifiers with diferent textures.
   * EVALUATION & DOCUMENTATION
-      * Evaluation of work.
+      * Evaluation of work that has been done and further adaptation of the project plan.
       * Documentation of work: github wiki.
   * MEETING
-      * mentor
+      * Mentor.
 
 ## Evaluation #1: 29 June - July 3, 2020
   * EVALUATION & DOCUMENTATION
@@ -116,7 +117,7 @@
   * TESTING
       * Test scenes: basis modifiers.
   * EVALUATION & DOCUMENTATION
-      * Evaluation of work.
+      * Evaluation of work that has been done and further adaptation of the project plan.
       * Documentation of work: github wiki.
   * MEETING
       * mentor
@@ -137,10 +138,10 @@
       * Test scenes: basis modifiers.
       * Adding additional test scenes with geometry and normal maps from the paper.
   * EVALUATION & DOCUMENTATION
-      * Evaluation of work.
+      * Evaluation of work that has been done and further adaptation of the project plan.
       * Documentation of work: github wiki.
   * MEETING
-      * mentor
+      * Mentor.
 
 ### week #7: July 13 - July 19
   * RESEARCH
@@ -153,10 +154,10 @@
   * TESTING
       * Testing OSL closures for metal and glossy.
   * EVALUATION & DOCUMENTATION
-      * Evaluation of work.
+      * Evaluation of work: work that has been done and adaptation of further plan.
       * Documentation of work: github wiki.
   * MEETING
-      * mentor
+      * Mentor.
 
 ### week #8: July 20 - July 26
   * RESEARCH
@@ -167,7 +168,7 @@
     * Based on modifications made on `metalBRDF` and `glossyBRDF` figure out which parts can be reused for creating general-case helper class for microfacet based normal mapping which could be then incorporated in other BRDFs.
   * TESTING
       * `metalBRDF` and `glossyBRDF` on different test scenes.
-      * metal and glossy OSL closures.
+      * `metal` and `glossy` OSL closures.
   * EVALUATION & DOCUMENTATION
       * Evaluation of work.
       * Documentation of work: github wiki.
@@ -179,43 +180,45 @@
       * Evaluation of work.
       * Documentation of work: github wiki.
   * MEETING
-      * mentor
+      * Mentor.
   * GSOC
       * evaluation mail.
 
 ## Coding and research #3: July 27 - August 24, 2020
 * By now, all minimal contributions should be done:
-  * If all minimal contributions are NOT done, than evaluations of work done per weeks will result in different plan that can not be known now. That is, plan will be different than follows. Following plan will be made with assumption that all minimal contributions are done.
-  * If all minimal contributions are done, then the following decision is to be made: should we concentrate on higher-order scattering model or apply microfacet based normal mapping on other specific BRDFs or should we create a general-case helper class for microfacet based normal mapping (2nd order, specular tangent). Both fall in additional contributions. The following plan will describe what steps are required for higher-order scattering model which seems more time demanding.
+  * If all minimal contributions ARE NOT done, then evaluations of work done per week so far will result in a different plan that can not be known now. That is, the plan will be different from what follows. The following plan will be made with the assumption that all minimal contributions are done.
+  * If all minimal contributions ARE done, then the following decision is to be made: should we concentrate on higher-order scattering model or apply microfacet based normal mapping on other specific BRDFs or should we create a general-case helper class for microfacet based normal mapping (2nd order, specular tangent). All fall in additional contributions. The following plan will describe what steps are required for a higher-order scattering model which requires more planning.
 
 ### week #9: July 27 - August 2
 * RESEARCH
-  * Investigate higher-order (multiple-scattering), algorithm 1 (random walk) and related sections.
+  * Investigate higher-order (multiple-scattering), algorithm 1 (random walk), and related sections.
+  * Investigate code given as a supplement.
   * Find other solutions for performing multiple-scattering.
 * DEVELOPMENT
   * Modification of metalBRDF for higher-order using existing code in Appleseed or using the code given in a supplement.
 * TESTING
-  * higher-order scattering model on test scenes.
+  * Higher-order scattering model on basis modifier test scenes (existing and new)
 * EVALUATION & DOCUMENTATION
   * Evaluation of work.
   * Documentation of work: github wiki.
 * MEETING
-  * mentor
+  * Mentor.
 
 ### week #10: August 3 - August 9
 * RESEARCH
-  * Investigate higher-order (multiple-scattering), algorithm 1 (random walk) and related sections.
+  * Investigate higher-order (multiple-scattering), algorithm 1 (random walk), and related sections.
   * Investigate implementation of random walk implementation in Appleseed.
+  * Investigate code given as a supplement.
   * Find other solutions for performing multiple-scattering.
 * DEVELOPMENT
   * Modification of metalBRDF for higher-order using existing code in Appleseed or using the code given in a supplement or code that is found.
 * TESTING
-  * higher-order scattering model on test scenes.
+  * higher-order scattering model on basis modifier test scenes.
 * EVALUATION & DOCUMENTATION
   * Evaluation of work.
   * Documentation of work: github wiki.
 * MEETING
-  * mentor
+  * Mentor.
 
 ### week #11: August 10 - August 16
 * RESEARCH
@@ -226,7 +229,7 @@
 * DEVELOPMENT
   * Modification of metalBRDF for higher-order using existing code in Appleseed or using the code given in a supplement or code that is found.
 * TESTING
-  * higher-order scattering model on test scenes.
+  * higher-order scattering model on basis modifier test scenes.
 * EVALUATION & DOCUMENTATION
   * Evaluation of work.
   * Documentation of work: github wiki.
@@ -242,7 +245,7 @@
 * DEVELOPMENT
   * Modification of metalBRDF for higher-order using existing code in Appleseed or using the code given in a supplement or code that is found.
 * TESTING
-  * higher-order scattering model on test scenes.
+  * higher-order scattering model on basis modifier test scenes.
 * EVALUATION & DOCUMENTATION
   * Evaluation of work.
   * Documentation of work: github wiki.
@@ -260,7 +263,7 @@
     * Evaluation of work: future work.
     * Documentation of work: turning github wiki into more readable documentation.
 * MEETING
-    * mentor
+    * Mentor.
 
 ## Mentor submission: August 31 - September 6, 2020
 ### week #14: August 31 - September 6
