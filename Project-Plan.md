@@ -12,69 +12,72 @@
     * Section 4 from the paper with special attention to equations: 6,7,8,9,13.
       * Aim: theoretical analysis of microfacet profile, distribution of normals, projected areas, intersection probabilities.
     * Section 5 from the paper with special attention to equations: 15,16,17.
-      * Aim: single scattering and up to 2nd order scattering model.
+      * Aim: understanding single scattering and 2nd order scattering model.
     * Section 6 from the paper with special attention to equation 23.
-      * Aim: analytical expression for 2nd order scattering microfacet based model with specular tangent facet.
+      * Aim: understanding analytical expression for 2nd order scattering microfacet based model with specular tangent facet.
   * DEVELOPMENT
     * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
-      * Aim: 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
-    * Modification of `metalBRDF`.
-      * Aim: 2nd order scattering microfacet based model with specular tangent facet implementation for `sample()`, `evaluate()`, `pdf()`.
+      * Aim: understanding the implementation 2nd order scattering microfacet based model with specular tangent facet for `sample()`, `evaluate()`, `pdf()`.
+    * Modification of `metalBRDF` in appleseed.
+      * Aim: implement 2nd order scattering microfacet based model with specular tangent facet for `sample()`, `evaluate()`, `pdf()`.
   * TESTING
-    * Test scenes: basis modifiers.
+    * Using basis modifier test scenes for evaluating the code.
   * EVALUATION & DOCUMENTATION
-    * Evaluation of work.
+    * Evaluation of work that has been done and further adaptation of the project plan.
     * Documentation of work: github wiki.
   * MEETING
-      * mentor
+      * Mentor.
 
 ### week #2 June 7 - June 14
   * RESEARCH
     * Section 4 from the paper with special attention to equations: 6,7,8,9,13.
       * Aim: theoretical analysis masking functions.
     * Section 5 from the paper with special attention to equations: 15,16,17.
-      * Aim: single scattering and up to 2nd order scattering model.
+      * Aim: understanding single scattering and 2nd order scattering model.
     * Section 6 from the paper with special attention to equation 23.
-      * Aim: analytical expression for 2nd order scattering microfacet based model with specular tangent facet.
+      * Aim: understanding analytical expression for 2nd order scattering microfacet based model with specular tangent facet.
   * DEVELOPMENT
     * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
       * Aim: understand 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
     * Modification of `metalBRDF`.
       * Aim: 2nd order scattering microfacet based model with specular tangent facet implementation for `sample()`, `evaluate()`, `pdf()`. Checking the correctness of the implementation.
   * TESTING
-      * Test scenes: basis modifiers.
+      * Test scenes: basis modifiers test scenes with different textures.
   * EVALUATION & DOCUMENTATION
-      * Evaluation of work.
+      * Evaluation of work that has been done and further adaptation of the project plan.
       * Documentation of work: github wiki.
   * MEETING
-      * mentor
+      * Mentor.
+
 ### week #3 June 15 - June 21
   * RESEARCH
     * Section 5 from the paper with special attention to equations: 15,16,17.
-      * Aim: single scattering and up to 2nd order scattering model.
-      * Aim: understanding higher-order scattering
+      * Aim: understanding single scattering and 2nd order scattering model.
+      * Aim: understanding higher-order scattering.
     * Section 6 from the paper with special attention to equation 23.
-      * Aim: analytical expression for 2nd order scattering microfacet based model with specular tangent facet.
-      * Aim: non-analytical expression for 2nd order scattering microfacet based model with specular tangent facet (starting with random walk).
+      * Aim: understanding analytical expression for 2nd order scattering microfacet based model with specular tangent facet.
+      * Aim: understanding non-analytical expression for 2nd order scattering microfacet based model with specular tangent facet (starting with random walk).
   * DEVELOPMENT
       * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
         * Aim: understand 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
       * Modification of `metalBRDF`.
-        * Aim: 2nd order scattering microfacet based model with specular tangent facet implementation for `sample()`, `evaluate()`, `pdf()`. Enhancing code: better integration, removing repetitions, reusability.
+        * Aim: 2nd order scattering microfacet based model with specular tangent facet implementation for `sample()`, `evaluate()`, `pdf()`. 
+        * Enhancing code: better integration, removing repetitions, reusability.
   * TESTING
-      * Test scenes: basis modifiers.
+      * Test scenes: basis modifiers test scenes with different textures.
       * Adding new scenes similar to basis modifiers scenes.
   * EVALUATION & DOCUMENTATION
       * Evaluation of work.
       * Documentation of work: github wiki.
   * MEETING
-      * mentor
+      * Mentor.
+
 ### week #4 June 22 - June 28
   * RESEARCH
     * Section 5 from the paper with special attention to equations: 15,16,17.
-      * Aim: understanding higher-order scattering
+      * Aim: understanding higher-order scattering.
     * Section 6 from the paper with special attention to equation 23.
-      * Aim: non-analytical expression for 2nd order scattering microfacet based model with specular tangent facet (algorithm 2)
+      * Aim: non-analytical expression for 2nd order scattering microfacet based model with specular tangent facet (algorithm 2).
   * DEVELOPMENT
       * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
         * Aim: understand 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
