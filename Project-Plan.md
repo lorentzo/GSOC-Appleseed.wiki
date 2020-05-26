@@ -273,7 +273,7 @@
   * "GSoC mentors review student code samples and determine if the students have successfully completed their project "
 
 ## Results: September 8, 2020
-### Day: 25 September 8
+### Day: September 8
 
 ## References
 
