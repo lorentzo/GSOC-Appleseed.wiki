@@ -27,3 +27,6 @@ NM
   * Questions:
     * `local_geometry.m_shading_basis.to_parent()` what is parent?
     * why are some textures resulting in `2020-05-25T16:05:23.535996Z <013>    99 MB warning | 1 sample at pixel (508, 285) had NaN, negative or infinite components and was ignored.` even with appleseed implementations?
+
+### Wednesday
+* work on phd.
