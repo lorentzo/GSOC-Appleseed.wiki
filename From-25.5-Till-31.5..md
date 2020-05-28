@@ -30,3 +30,6 @@ NM
 
 ### Wednesday
 * work on phd.
+
+### Thursday
+* Work on my phd.
