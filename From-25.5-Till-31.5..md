@@ -43,5 +43,7 @@ NM
   * is multiple scattering an expected behavior if normal maps would be working correctly? (compare with displaced geometry)
   * how is tangent facet constructed? Using geometric or perturbed normal?
   * what is the meaning of `wt` in code?
+  * in `local_geometry` the shading point contains all info required. Other variables in `local_geometry` are just a copy from shading point.
 * Further work:
   * fix the vector calculations in metalBRDF calculation.
+  * `wt`.
