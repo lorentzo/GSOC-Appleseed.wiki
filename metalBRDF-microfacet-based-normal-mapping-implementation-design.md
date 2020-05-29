@@ -35,3 +35,7 @@ In **Appleseed** I have defined `cosTheta(v)` same as above. Therefore, perturbe
 **Appleseed**:
 * perturbed intersection data is contained in `local_geometry`. Perturbation of incoming/outgoing is done during evaluation of "nested" BRDF.
 * lambda_p and G contribution are calculated as in supplement.
+
+### i -> p -> t -> o path evaluation
+**Supplemental implementation** in mitsuba:
+* check if `dot(world outgoing, world tangent of perturbed normal) > 0`
