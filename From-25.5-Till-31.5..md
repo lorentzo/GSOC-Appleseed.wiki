@@ -47,3 +47,4 @@ NM
 * Further work:
   * fix the vector calculations in metalBRDF calculation.
   * `wt`.
+  * siggraph plan.
