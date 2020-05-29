@@ -11,7 +11,7 @@ I have concluded:
 * Intersection of primary ray is shaded using `ShadingEngine::shade()` which shades both environment and objects (defined here: `renderer/kernel/shading/shadingengine.cpp`).
 * `ShadingEngine::shade()`:
   * `ShadingEngine::shade_hit_point()`
-    * OSL and surface shader are called here. Surface shader is physical_surface shader as default.
+    * OSL and surface shader are called here. Surface shader is `physical_surface_shader` as default.
   * `ShadingEngine::shade_environment()`
 
 NOTES:
@@ -20,7 +20,7 @@ NOTES:
 * Light engine is passing light geometry to the BSDF::sample().
 
 ### Another approach
-* [PhysicalSurfaceShader](https://github.com/appleseedhq/appleseed/blob/0c01e1e67e4e9460eed62bec1cf5b68841587ab9/src/appleseed/renderer/modeling/surfaceshader/physicalsurfaceshader.cpp) is evaluated when primary ray intersects an object. Q: Where is the code that invokes PhysicalSurfaceShader?
+* [PhysicalSurfaceShader](https://github.com/appleseedhq/appleseed/blob/0c01e1e67e4e9460eed62bec1cf5b68841587ab9/src/appleseed/renderer/modeling/surfaceshader/physicalsurfaceshader.cpp) is evaluated when primary ray intersects an object.
 * For evaluation `SamplingContext`, `PixelContext`, `ShadingContext`, `ShadingPoint` are used.
   * `shading_context` contains light engine.
   * `shading_point` contains `shading_basis`. **NOTE:** OSL shaders can modify the shading basis in the shading point when using bump, normal maps or anisotropy.
