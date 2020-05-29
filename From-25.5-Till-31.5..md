@@ -29,7 +29,19 @@ NM
     * why are some textures resulting in `2020-05-25T16:05:23.535996Z <013>    99 MB warning | 1 sample at pixel (508, 285) had NaN, negative or infinite components and was ignored.` even with appleseed implementations?
 
 ### Wednesday
-* work on phd.
+* work on phd/EGEV2020
 
 ### Thursday
-* Work on my phd.
+* Work on my phd/EGEV2020
+
+### Friday
+* work on my phd/EGEV2020
+* fixing the metalBRDF modification
+  * transfer vectors to local space except if appleseed BRDF is called with those vectors.
+  * figure out when to use perturbed or original frame for transfering vectors to local space.
+* Meeting with mentor
+  * is multiple scattering an expected behavior if normal maps would be working correctly? (compare with displaced geometry)
+  * how is tangent facet constructed? Using geometric or perturbed normal?
+  * what is the meaning of `wt` in code?
+* Further work:
+  * fix the vector calculations in metalBRDF calculation.
