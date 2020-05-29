@@ -56,6 +56,14 @@ Mitsuba documentation [here](https://www.mitsuba-renderer.org/api/group__librend
   * add shadow term contribution
 * return outgoing direction 
 
+### General notes
+* Perturbed normal is calculated using `Texture::eval(Intersection its, bool filter)` defined in [src/librender/texture.cpp](https://github.com/mitsuba-renderer/mitsuba/blob/1fd0f671dfcb77f813c0d6a36f2aa4e480b5ca8e/src/librender/texture.cpp) and [include/mitsuba/render/texture.h](https://github.com/mitsuba-renderer/mitsuba/blob/1fd0f671dfcb77f813c0d6a36f2aa4e480b5ca8e/include/mitsuba/render/texture.h)
+  * Return the texture value at its, filtered or not.
+  * Function is using intersection uv parameter for evaluating `MipMap::eval(uv)` defined in [include/mitsuba/render/mipmap.h](https://github.com/mitsuba-renderer/mitsuba/blob/1fd0f671dfcb77f813c0d6a36f2aa4e480b5ca8e/include/mitsuba/render/mipmap.h)
+  * sampled texture value is returned as linearRGB (range [0,1]) which is then transfered to normal vector in range [-1,1] (`normalize(2.f * wp - Vector(1.f))`).
+  * resulting normal vector should be in local space.
+
+
 ### Spectrum NormalMapMicrofacetDefault::eval(BSDFSamplingRecord, )
 * Acquire perturbed facet direction `wp` from normal map (given in constructor). **NOTE:** Appleseed already contains the information of perturbed normal in `local_geometry.m_shading_point.get_shading_normal()` because OSL perturbes normal according to bump or normal map before BRDF evaluation (that is, it is already sent for evaluation).
 * Verificate if microfacet base normal mapping is required. If not, simply evaluate given BRDF with given parameters (BSDFSamplingRecord) and return.
