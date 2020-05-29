@@ -9,7 +9,11 @@ I have concluded:
 * Pixel renderer delegates to sample renderer which is in `renderer/kernel/rendering/generic/genericsamplerenderer.cpp`.
 * `GenericSampleRenderer::render_sample()` is called which is constructing primary ray and calculating intersection.
 * Intersection of primary ray is shaded using `ShadingEngine::shade()` which shades both environment and objects (defined here: `renderer/kernel/shading/shadingengine.cpp`).
-* `ShadingEngine::shade()` is using `DiagnosticSurfaceShader::evaluate()` which is defined here: `renderer/modeling/surfaceshader/diagnosticsurfaceshader.cpp` (or `EnvironmentShader::evaluate()` in case of environment). I am not sure why is diagnostic used? Is it a default? Where is physical surface shader used in shading engine?
+* `ShadingEngine::shade()`:
+  * `ShadingEngine::shade_hit_point()`
+  * `ShadingEngine::shade_environment()`
+
+ `DiagnosticSurfaceShader::evaluate()` which is defined here: `renderer/modeling/surfaceshader/diagnosticsurfaceshader.cpp` (or `EnvironmentShader::evaluate()` in case of environment). I am not sure why is diagnostic used? Is it a default? Where is physical surface shader used in shading engine?
 * Finally, `DiagnosticSurfaceShader::evaluate()` is calling OSL shader and/or BSDF::sample() to calculate sample value. 
 
 QUESTIONS:
