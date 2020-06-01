@@ -16,6 +16,7 @@
   * Use simpler casting method.
   * Figure out what is wrong with view vector.
   * Figure out nan values.
+  * make project plan more specific.
 
 Default: 
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_1_6_2020/metalBRDF7063.png)
