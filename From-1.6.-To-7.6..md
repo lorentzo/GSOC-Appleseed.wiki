@@ -10,6 +10,7 @@
 * Running some test scenes. 
   * Results below. New artifact: probably view direction is used wrongly. Note how the result is different for plane (1st image) and sphere (2nd image)
   * Still nan sample values are present.
+  * Est mentioned furnance test. But for metalBRDF it is not possible. Maybe glossyBRDF?
 
 * Further work:
   * Use simpler casting method.
