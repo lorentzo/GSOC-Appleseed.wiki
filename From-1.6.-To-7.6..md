@@ -7,4 +7,20 @@
   * `const Vector3d v1(1.0, 2.0, 3.0);`
   * `const Vector3f v2(v1);`
   * `const Vector3f v3 = 2.0f * Vector3f(v1);`
-* Running some test scenes. New artifact: probably view direction is used wrongly.
+* Running some test scenes. New artifact: probably view direction is used wrongly. Note how the result is different for plane (1st image) and sphere (2nd image)
+* Further work:
+  * Use simpler casting method.
+  * Figure out what is wrong with view vector.
+
+Default: 
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_1_6_2020/metalBRDF7063.png)
+
+Microfacet Based:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_1_6_2020/7063.png)
+
+Default
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_1_6_2020/papermetalBRDF.png)
+
+Microfacet based:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_1_6_2020/paper.png)
+
