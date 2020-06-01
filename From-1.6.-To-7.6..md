@@ -11,7 +11,7 @@
   * Results below. New artifact: probably view direction is used wrongly. Note how the result is different for plane (1st image) and sphere (2nd image)
   * Still nan sample values are present.
   * Est mentioned furnance test. But for metalBRDF it is not possible. Maybe glossyBRDF?
-
+    * there is a param to disable fresnel in glossy and with that you can run a furnace test by setting reflectance to 1 and using a constant environment, energy compensation test scenes
 * Further work:
   * Use simpler casting method.
   * Figure out what is wrong with view vector.
