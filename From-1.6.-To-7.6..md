@@ -24,3 +24,5 @@ Default
 Microfacet based:
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_1_6_2020/paper.png)
 
+Other results: https://github.com/lorentzo/GSOC-Appleseed/tree/master/metalBRDF/results_1_6_2020
+
