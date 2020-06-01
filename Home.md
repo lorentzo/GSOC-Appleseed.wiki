@@ -2,8 +2,8 @@
 **Project proposal:** https://gist.github.com/lorentzo/f0c5e896f92ca54d151e1679be59689f
 
 **Important dates:**
-* **May 4 - June 1** Community Bonding Period **CURRENT**
-* **June 1 - 29** First coding period
+* **May 4 - June 1** Community Bonding Period 
+* **June 1 - 29** First coding period **CURRENT**
 * **June 29 - July 3** First evaluation period
 * **June 29 - July 27** Second coding period
 * **July 27 - 31** Second evaluation period
