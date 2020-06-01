@@ -17,6 +17,7 @@
 * [Deliverables](https://github.com/lorentzo/GSOC-Appleseed/wiki/Deliverables)
 
 ## Implementation
+* [metalBRDF microfacet based normal mapping](https://github.com/lorentzo/GSOC-Appleseed/wiki/metalBRDF-microfacet-based-normal-mapping-implementation-design)
 * [metalBRDF and as_metal analysis](https://github.com/lorentzo/GSOC-Appleseed/wiki/metalBRDF-analysis)
 * [MITSUBA NormalMapMicrofacetDefault implementation analysis](https://github.com/lorentzo/GSOC-Appleseed/wiki/MITSUBA-NormalMapMicrofacetDefault-implementation-analysis)
 * [BRDF: From C++ to OSL](https://github.com/lorentzo/GSOC-Appleseed/wiki/BRDF:-From-C-----to-OSL)
