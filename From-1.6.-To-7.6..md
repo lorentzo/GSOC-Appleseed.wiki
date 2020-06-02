@@ -14,7 +14,7 @@
     * there is a param to disable fresnel in glossy and with that you can run a furnace test by setting reflectance to 1 and using a constant environment, energy compensation test scenes
 * Further work:
   * Use simpler casting method.
-  * Figure out what is wrong with view vector.
+  * Figure out what is wrong with view vector or global-local transformations which are causing the artifacts below.
   * Figure out nan values.
   * make project plan more specific.
 
