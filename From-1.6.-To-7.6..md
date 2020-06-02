@@ -57,7 +57,11 @@ Default:
 Microfacet:
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_2_6_2020/paper_microfacet.png)
 
-Now, the view, light and object is changed. We have errors again!
+Now, the view, light and object is changed. We have errors again! Lambda values are often NaN! Figure out the problem.
 
 Other results: https://github.com/lorentzo/GSOC-Appleseed/tree/master/metalBRDF/results_2_6_2020
+
+Further work:
+* Create some scene in Blender and try different textures.
+* Figure out why is lambda NaN for different orientations.
 
