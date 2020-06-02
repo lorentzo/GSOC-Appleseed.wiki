@@ -36,3 +36,28 @@ Other results: https://github.com/lorentzo/GSOC-Appleseed/tree/master/metalBRDF/
 * Fixing the artifacts from yesterday.
   * The problem was that clamped dot product should be used in lambda and shadow calculation.
 * New results.
+
+Default:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_2_6_2020/sin_default.png)
+
+Microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_2_6_2020/sin_microfacet.png)
+
+Default:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_2_6_2020/8900_default.png)
+
+Microfacet: 
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_2_6_2020/8900__microfacet.png)
+
+Seems like details are darker and more visible. In those cases not all microfacet correction factors are used.
+
+Default:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_2_6_2020/paper_default.png)
+
+Microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_2_6_2020/paper_microfacet.png)
+
+Now, the view, light and object is changed. We have errors again!
+
+Other results: https://github.com/lorentzo/GSOC-Appleseed/tree/master/metalBRDF/results_2_6_2020
+
