@@ -32,3 +32,7 @@ Microfacet based:
 
 Other results: https://github.com/lorentzo/GSOC-Appleseed/tree/master/metalBRDF/results_1_6_2020
 
+### Tuesday
+* Fixing the artifacts from yesterday.
+  * The problem was that clamped dot product should be used in lambda and shadow calculation.
+* New results.
