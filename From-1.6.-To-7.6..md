@@ -65,3 +65,50 @@ Further work:
 * Create some scene in Blender and try different textures.
 * Figure out why is lambda NaN for different orientations.
 
+### Wednesday
+* Creating new scenes in Blender:
+
+Existing metalBRDF:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_3_6_2020/default.png)
+
+NaN values are present. Franz on debugging NaN values:
+> basically the process for efficiently investigating this kind of problem is the following:
+> 1. configure the project to use 1 spp in final mode, and to use a single thread
+> 2. configure the frame to use box filtering with 0.5 radius
+> 3. do a first render in debug and note the coordinates of the first pixel reported as invalid
+> 4. configure the frame to set a window on that single pixel
+> 5. render again and make sure the (single) pixel is still reported as invalid
+> 6. render again, this time with breakpoints in the metal BRDF methods
+
+Microfacet based modification:
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_3_6_2020/microfacet.png)
+
+Existing:
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_3_6_2020/default2.png)
+
+Microfacet modification (original shading normal used for basis):
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_3_6_2020/microfacet2_original_shading_normal.png)
+
+Microfacet modification (geometric normal):
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_3_6_2020/microfacet2_geometric_normal.png)
+
+Franz:
+> so to summarize:
+> - appleseed's geometric normal is normalize(cross(edge1, edge2)), i.e. it's the true normal vector (local_geometry.shadingpoint.get_geometric_normal)
+> - appleseed's unperturbed shading normal is the result of interpolating vertex normals of the triangle; "unperturbed" means "not affected by bump mapping or normal mapping"; for maximum confusion, the paper calls this normal the geometric normal (local_geometry.shadingpoint.get_original_shading_normal)
+> - appleseed's (possibly perturbed) shading normal is the shading normal after optionally applying bump or normal mapping (local_geometry.shadingpoint.get_shading_normal)
+
+Further investigation showed that most of the contribution is by value calculated in evaluate(). More correct: by masking factor.
+
+Franz:
+
+> sample() is used when we need the BSDF to tell us where to scatter next, for instance (i.e. during path tracing) while evaluate() is used to evaluate the BRDF when the pair of incoming and outgoing directions is known
+
+Further work:
+* Investigate masking function in evaluate()
+* Why are correction factors different for evaluate() and sample()?
+
