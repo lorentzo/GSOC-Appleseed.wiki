@@ -153,3 +153,6 @@ Further work:
 >   given incoming and outgoing, return BSDF value for (incoming, outgoing)
 > in a way we could simplify sample() such that it only determines incoming, and the user would then call evaluate() to determine the BSDF value
 > but sample() usually already does a lot of the work so it's more efficient to also have it return the BSDF value
+
+* Future work:
+* Figure out why is masking function causing problems.
