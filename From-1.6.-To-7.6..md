@@ -112,3 +112,44 @@ Further work:
 * Investigate masking function in evaluate()
 * Why are correction factors different for evaluate() and sample()?
 
+### Thursday
+* Intersection probability should be understood as switch between light incoming on perturbed or tangent facet. Once that is decided, masking function is applied. 
+* The most contribution is from masking function which is in interval [0,1]. It only lowers the BRDF value. And it causes the occurrence of even more black regions.
+  * Theory: https://github.com/lorentzo/GSOC-Appleseed/tree/master/theory/2nd_order_scattering
+* The only way to remove the black regions on original implementation is to have multiple scattering on that places (because more BRDF values are obtained).
+  * It seems that Masking function is "activated" in wrong places. Masking function should decrease value while multiple scattering, not always.
+* Franz on sample() and evaluate():
+> sample() determines the incoming direction (that's its primary job), you can't pass it an existing incoming direction, but indeed, given an outgoing direction + an incoming direction returned by sample(), if you pass this pair of directions to evaluate(), then it will return the same BSDF value as sample()
+> BSDF always calculate the incoming direction for a given outgoing direction
+
+> the conventions are laid out in renderer/modeling/bsdf/bsdf.h:
+> //
+> // Bidirectional Scattering Distribution Function (BSDF).
+> //
+> // Conventions (Veach, 3.7.5, figure 3.3 on page 93):
+> //
+> //   * All direction vectors are expressed in world space.
+> //
+> //   * All direction vectors are unit-length and pointing outward.
+> //
+> //   * All probability densities are measured with respect to solid angle.
+> //
+> //   * When the adjoint flag is false, such as in path tracing, the BSDF
+> //     characterizes the light flow.
+> //
+> //   * When the adjoint flag is true, such as in photon tracing, the BSDF
+> //     characterizes the importance flow.
+> //
+> //   * Regardless of the adjoint flag, light and importance always flow
+> //     from the incoming direction to the outgoing direction.
+> //
+> //   * The incoming direction is always the sampled direction.
+> //
+
+> sample:
+>   given outgoing, determine incoming via sampling, then return BSDF value for (incoming, outgoing)
+
+> evaluate:
+>   given incoming and outgoing, return BSDF value for (incoming, outgoing)
+> in a way we could simplify sample() such that it only determines incoming, and the user would then call evaluate() to determine the BSDF value
+> but sample() usually already does a lot of the work so it's more efficient to also have it return the BSDF value
