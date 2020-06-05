@@ -34,6 +34,7 @@ Mitsuba documentation [here](https://www.mitsuba-renderer.org/api/group__librend
         * `toWorld()` -- Convert from local coordinates to world coordinates
         * `cosTheta(), sinTheta(), tanTheta(), sinPhi(), cosPhi()`
       * `wi` (Vector) -- Incident direction in the local shading frame
+      * `uv` (Point2) -- UV surface coordinates. Used in texture evaluation (see below)
       * other 
     * `sampler` (Sampler) -- Some BSDF implementations can significantly improve the quality of their importance sampling routines when having access to extra random numbers. This attribute provides a means of providing this capability to the BSDF.
       * [sampler.h](https://github.com/mitsuba-renderer/mitsuba/blob/master/include/mitsuba/render/sampler.h), [sampler.cpp](https://github.com/mitsuba-renderer/mitsuba/blob/1fd0f671dfcb77f813c0d6a36f2aa4e480b5ca8e/src/libbidir/rsampler.cpp), [random.h](https://github.com/mitsuba-renderer/mitsuba/blob/1fd0f671dfcb77f813c0d6a36f2aa4e480b5ca8e/include/mitsuba/core/random.h)
