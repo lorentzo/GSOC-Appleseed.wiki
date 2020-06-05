@@ -156,3 +156,10 @@ Further work:
 
 * Future work:
 * Figure out why is masking function causing problems.
+
+### Friday
+* What if perturbed normal shouldn't be tranformed to local space, but all other vectors should be transformed in perturbed normal space? 
+* Meeting with Lars.
+  * Getting that metalBRDF (microfacet based) going
+  * Getting the metalBRDF PR ready
+  * Investigate NaNs
