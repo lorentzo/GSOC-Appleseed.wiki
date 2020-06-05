@@ -9,12 +9,8 @@
 ## Coding and research #1: June 1, 2020 - June 29, 2020
 ### week #1 June 1 - June 7
   * RESEARCH
-    * Section 4 from the paper with special attention to equations: 6,7,8,9,13.
-      * Aim: theoretical analysis of microfacet profile, distribution of normals, projected areas, intersection probabilities.
-    * Section 5 from the paper with special attention to equations: 15,16,17.
-      * Aim: understanding single scattering and 2nd order scattering model.
-    * Section 6 from the paper with special attention to equation 23.
-      * Aim: understanding analytical expression for 2nd order scattering microfacet based model with specular tangent facet.
+    * Section 6.2, equation 23
+      * Note for me: Section 4, equations: 6,7,8,9,13. Section 5 equations: 15,16,17.
   * DEVELOPMENT
     * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
       * Aim: understanding the implementation 2nd order scattering microfacet based model with specular tangent facet for `sample()`, `evaluate()`, `pdf()`.
@@ -30,12 +26,8 @@
 
 ### week #2 June 7 - June 14
   * RESEARCH
-    * Section 4 from the paper with special attention to equations: 6,7,8,9,13.
-      * Aim: theoretical analysis masking functions.
-    * Section 5 from the paper with special attention to equations: 15,16,17.
-      * Aim: understanding single scattering and 2nd order scattering model.
-    * Section 6 from the paper with special attention to equation 23.
-      * Aim: understanding analytical expression for 2nd order scattering microfacet based model with specular tangent facet.
+    * Section 6.2, equation 23 (same as last week, but with implementation knowledge)
+      * Note for me: Section 4, equations: 6,7,8,9,13. Section 5 equations: 15,16,17.
   * DEVELOPMENT
     * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
       * Aim: understand 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
@@ -51,12 +43,9 @@
 
 ### week #3 June 15 - June 21
   * RESEARCH
-    * Section 5 from the paper with special attention to equations: 15,16,17.
-      * Aim: understanding single scattering and 2nd order scattering model.
-      * Aim: understanding higher-order scattering.
-    * Section 6 from the paper with special attention to equation 23.
-      * Aim: understanding analytical expression for 2nd order scattering microfacet based model with specular tangent facet.
-      * Aim: understanding non-analytical expression for 2nd order scattering microfacet based model with specular tangent facet (starting with random walk).
+    * Section 6.2, equation 23 (same as last week, but with implementation knowledge)
+      * Note for me: Section 4, equations: 6,7,8,9,13. Section 5 equations: 15,16,17.
+    * Multiple scattering (section 5.2)
   * DEVELOPMENT
       * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
         * Aim: understand 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
@@ -74,10 +63,8 @@
 
 ### week #4 June 22 - June 28
   * RESEARCH
-    * Section 5 from the paper with special attention to equations: 15,16,17.
-      * Aim: understanding higher-order scattering.
-    * Section 6 from the paper with special attention to equation 23.
-      * Aim: non-analytical expression for 2nd order scattering microfacet based model with specular tangent facet (algorithm 2).
+    * Section 6.2, algorithm 2 and equation 23 (if needed)
+    * Section 5.2, algorithm 1
   * DEVELOPMENT
       * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
         * Aim: understand 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
@@ -104,10 +91,8 @@
 ## Coding and research #2: June 29 - July 27, 2020
 ### week #5: June 29 - July 5
   * RESEARCH
-    * Section 5 from the paper with special attention to equations: 15,16,17.
-      * Aim: understanding higher-order scattering (algorithm 1)
-    * Section 6 from the paper with special attention to equation 23.
-      * Aim: non-analytical expression for 2nd order scattering microfacet based model with specular tangent facet (algorithm 2) and derivation of analytical expression.
+    * Section 6.2. Algorithm 2
+    * Section 5.1. with Section 6.1
   * DEVELOPMENT
       * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
         * Aim: understand 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
@@ -124,10 +109,7 @@
 
 ### week #6: July 6 - July 12
   * RESEARCH
-    * Section 5 from the paper with special attention to equations: 15,16,17.
-      * Aim: understanding higher-order scattering (algorithm 1)
-    * Section 6 from the paper with special attention to equation 23.
-      * Aim: non-analytical expression for 2nd order scattering microfacet based model with specular tangent facet (algorithm 2) and derivation of analytical expression.
+    * multiple scattering (random walk algorithm)
   * DEVELOPMENT
       * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
         * Aim: understand 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
@@ -145,10 +127,7 @@
 
 ### week #7: July 13 - July 19
   * RESEARCH
-    * Section 5 from the paper with special attention to equations: 15,16,17.
-      * Aim: understanding higher-order scattering (algorithm 1)
-    * Section 6 from the paper with special attention to equation 23.
-      * Aim: non-analytical expression for 2nd order scattering microfacet based model with specular tangent facet (algorithm 2) and derivation of analytical expression.
+    * mutliple scattering: other algorithms.
   * DEVELOPMENT
       * Modification of `metalBRDF` and `glossyBRDF` for usage in OSL. This means the usage of `keyword` which serves as a flag if microfacet based normal mapping is used.
   * TESTING
