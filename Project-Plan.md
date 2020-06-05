@@ -24,7 +24,7 @@
   * MEETING
       * Mentor.
 
-### week #2 June 7 - June 14
+### week #2 June 8 - June 14
   * RESEARCH
     * Section 6.2, equation 23 (same as last week, but with implementation knowledge)
       * Note for me: Section 4, equations: 6,7,8,9,13. Section 5 equations: 15,16,17.
