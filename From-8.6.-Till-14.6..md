@@ -11,3 +11,9 @@ Existing:
 
 * Further work:
   * figure out why existing normal mapping black areas exist.
+
+### Tuesday
+* Using simpler test scene for testing.
+* It seems the most error is produced in `evaluate()` for i->p->o path.
+* It seems that `sample()` is used only for calculating the incoming direction.
+* Partially, `pdf()` is causing errors too.
