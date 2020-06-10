@@ -51,6 +51,13 @@ Different camera positions do not change the artefacts.
 * Also, I have figured out that function for calculating tangent vector gave wrong values.
 * Current results are quite similar to the existing normal map. That is, the same black regions exist.
   * I have explored this problem. It turned out that for pixels in those black regions the `evaluate()` is not called at all! Only `sample()` is called. But `sample()` is calculating the incident direction while `evaluate()` is calculating value. Therefore, microfacet based normal mapping can not be applied on value because `evaluate()` is not called.
+
+Existing metalBRDF:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_10_6/106CRdef.png)
+
+Modification:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_10_6/106CR.png)
+
 * Further work:
   * Examine what happens at pixel level and figure out if my modification contains some error. If `sample()` is called, maybe I can make somehow that incoming direction is calculated correctly and then `evaluate()` would be called.
   * Examine what happenes at pixel level and figure out why is `evaluate()` not called.
