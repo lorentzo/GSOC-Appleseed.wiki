@@ -34,10 +34,23 @@ Modification:
 
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_9_6_2020/969-L.png)
 
-Light position in not changing the artefacts.
+Light position is not changing the artefacts.
 
 Different camera positions do not change the artefacts.
 
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_9_6_2020/9630.png)
 
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_9_6_2020/9631.png)
+
+### Wednesday
+* I have figured out why artefact occurred:
+   * I have transformed incoming, outgoing and shading normal in basis constructed around world normal. And then when I was calculating dot product for sin(theta), cos(theta) and others, I have used world basis normal.
+  * Idea is to use all vectors in world space but then dot product should be manually calculated OR
+  * transform vectors to local space and then calculate sin(theta) and cos(theta) using local normal which is (0,1,0) in appleseed.
+  * I am using the first way. All vectors are in world space.
+* Also, I have figured out that function for calculating tangent vector gave wrong values.
+* Current results are quite similar to the existing normal map. That is, the same black regions exist.
+  * I have explored this problem. It turned out that for pixels in those black regions the `evaluate()` is not called at all! Only `sample()` is called. But `sample()` is calculating the incident direction while `evaluate()` is calculating value. Therefore, microfacet based normal mapping can not be applied on value because `evaluate()` is not called.
+* Further work:
+  * Examine what happens at pixel level and figure out if my modification contains some error. If `sample()` is called, maybe I can make somehow that incoming direction is calculated correctly and then `evaluate()` would be called.
+  * Examine what happenes at pixel level and figure out why is `evaluate()` not called.
