@@ -68,3 +68,12 @@ Modification:
   * Assumptions: `evaluate()` not called is because the incoming direction calculated by `sample()` is invalid (i.e. under the surface).
   * Fix #1: try to figure out if `sample()` modification can fix the incoming vector calucation.
   * Fix #2: try to locate where exactly the `evaluate()` is discarded.
+  * Interesting blender thread: https://developer.blender.org/T51008
+
+Modification:
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_11_6/106CTdef.png)
+
+Classic:
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_11_6/106CTdef.png)
