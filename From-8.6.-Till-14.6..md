@@ -61,3 +61,10 @@ Modification:
 * Further work:
   * Examine what happens at pixel level and figure out if my modification contains some error. If `sample()` is called, maybe I can make somehow that incoming direction is calculated correctly and then `evaluate()` would be called.
   * Examine what happenes at pixel level and figure out why is `evaluate()` not called.
+
+### Thursday
+* I have figured out that during tangent calculation vector is not normalized. Now I have much brighter image with brighter highlights. 
+* For pixels in black regions `evaluate()` is not called, only `sample()`:
+  * Assumptions: `evaluate()` not called is because the incoming direction calculated by `sample()` is invalid (i.e. under the surface).
+  * Fix #1: try to figure out if `sample()` modification can fix the incoming vector calucation.
+  * Fix #2: try to locate where exactly the `evaluate()` is discarded.
