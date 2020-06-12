@@ -21,11 +21,11 @@ I have concluded:
 * `BDPTLightingEngine::compute_lighting()`:
   * First, rays are traced from camera `BDPTLightingEngine::trace_camera()` and from light `BDPTLightingEngine::trace_light()`. These functions are using `path_tracer::trace()` which is using `BSDF::sample()` to calculate the incoming direction given the outgoing direction. Also OSL's `shading_context.execute_osl_shading` is performed here.
   * After that, BDPTLightingEngine::connect() is calling BSDF::evaluate() for results of `BDPTLightingEngine::trace_camera()` and from light `BDPTLightingEngine::trace_light(). `BDPTLightingEngine::connect()` is calling `BSDF::evaluate()` with following parameters:
-  * data: `camera_vertex.m_bsdf_data`
-  * local_geometry: `local_geometry`
-    * shading point
-    * geometric normal
-    * shading basis  **NOTE:** OSL shaders can modify the shading basis in the shading point when using bump, normal maps or anisotropy. -- which means that shading basis contains shading normal which is not equal to geometric normal if bump, normal maps or anisotropy are used.
-  * outgoing: `static_cast<Vector3f>(normalize(light_vertex.m_position - camera_vertex.m_position))`
-  * incoming: `static_cast<Vector3f>(camera_vertex.m_dir_to_prev_vertex)`
-  * other
+    * data: `camera_vertex.m_bsdf_data`
+    * local_geometry: `local_geometry`
+      * shading point
+      * geometric normal
+      * shading basis  **NOTE:** OSL shaders can modify the shading basis in the shading point when using bump, normal maps or anisotropy. -- which means that shading basis contains shading normal which is not equal to geometric normal if bump, normal maps or anisotropy are used.
+    * outgoing: `static_cast<Vector3f>(normalize(light_vertex.m_position - camera_vertex.m_position))`
+    * incoming: `static_cast<Vector3f>(camera_vertex.m_dir_to_prev_vertex)`
+    * other
