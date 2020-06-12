@@ -13,19 +13,14 @@ I have concluded:
   * `ShadingEngine::shade_hit_point()`
     * OSL and surface shader are called here. Surface shader is `physical_surface_shader` as default.
   * `ShadingEngine::shade_environment()`
-
-NOTES:
-
-* A physical surface shader is using lightning engine which is then using OSL shader and/or BSDF::sample() (e.g. bptlightning engine).
-* Light engine is passing light geometry to the BSDF::sample().
-
-### From physical surface shader on
-* [PhysicalSurfaceShader](https://github.com/appleseedhq/appleseed/blob/0c01e1e67e4e9460eed62bec1cf5b68841587ab9/src/appleseed/renderer/modeling/surfaceshader/physicalsurfaceshader.cpp) is evaluated when primary ray intersects an object.
-* For evaluation `SamplingContext`, `PixelContext`, `ShadingContext`, `ShadingPoint` are used.
-  * `shading_context` contains light engine.
-  * `shading_point` contains `shading_basis`. **NOTE:** OSL shaders can modify the shading basis in the shading point when using bump, normal maps or anisotropy.
+* [PhysicalSurfaceShader](https://github.com/appleseedhq/appleseed/blob/0c01e1e67e4e9460eed62bec1cf5b68841587ab9/src/appleseed/renderer/modeling/surfaceshader/physicalsurfaceshader.cpp) 
+  * For evaluation `SamplingContext`, `PixelContext`, `ShadingContext`, `ShadingPoint` are used.
+    * `shading_context` contains light engine.
+    * `shading_point` contains `shading_basis`. **NOTE:** OSL shaders can modify the shading basis in the shading point when using bump, normal maps or anisotropy.
 * `PhysicalSurfaceShader::evaluation()` is using light engine for further value calculation in the intersected point. Example of light engine is [bidirection path tracing light engine](https://github.com/appleseedhq/appleseed/blob/3667a520a7f84edfaaebe20c4813aef67f8e1c42/src/appleseed/renderer/kernel/lighting/bdpt/bdptlightingengine.cpp). Important parameters: `SamplingContext`, `PixelContext`, `ShadingContext`, `ShadingPoint`
-* `BDPTLightingEngine::compute_lighting()` is using `BDPTLightingEngine::connect()` which is calling `BSDF::evaluate()` with following parameters:
+* `BDPTLightingEngine::compute_lighting()`:
+  * First, rays are traced from camera `BDPTLightingEngine::trace_camera()` and from light `BDPTLightingEngine::trace_light()`. These functions are using `path_tracer::trace()` which is using `BSDF::sample()` to calculate the incoming direction given the outgoing direction. Also OSL's `shading_context.execute_osl_shading` is performed here.
+  * After that, BDPTLightingEngine::connect() is calling BSDF::evaluate() for results of `BDPTLightingEngine::trace_camera()` and from light `BDPTLightingEngine::trace_light(). `BDPTLightingEngine::connect()` is calling `BSDF::evaluate()` with following parameters:
   * data: `camera_vertex.m_bsdf_data`
   * local_geometry: `local_geometry`
     * shading point
