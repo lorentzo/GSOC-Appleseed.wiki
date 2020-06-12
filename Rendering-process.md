@@ -29,3 +29,8 @@ I have concluded:
     * outgoing: `static_cast<Vector3f>(normalize(light_vertex.m_position - camera_vertex.m_position))`
     * incoming: `static_cast<Vector3f>(camera_vertex.m_dir_to_prev_vertex)`
     * other
+* Other example of lighting engine is [path tracing lighting engine](https://github.com/appleseedhq/appleseed/blob/d68bf9a772fa3816bb43c590dfd5dc65dedbd9a5/src/appleseed/renderer/kernel/lighting/pt/ptlightingengine.cpp).
+  * First `physical_surface_shader` calls `ptlightingengine::compute_lighting()` which invokes `do_compute_lighting()` which calls `PathTracer::trace()`. ptlightingengine.cpp also provides `PathVisitor` which is called during `PathTracer::trace()`
+  * `PathTracer::trace()` first collects BSSRDF, BSDF and EDF. Then `PathTracer::process_bounce()` is called which:
+    * calls `m_path_visitor.on_scatter(vertex)` which calls `add_direct_lighting_contribution_bsdf()` which calls `integrator.compute_outgoing_radiance_light_sampling_low_variance()` (DirectLightingintegrator) which calls `add_non_physical_light_sample_contribution()` which calls `m_material_sampler.evaluate()` and finally in `materialsamplers.cpp`, `BSDFSampler::evaluate()` is calling `m_bsdf.evaluate()`
+    * calls `m_bsdf->sample()`
