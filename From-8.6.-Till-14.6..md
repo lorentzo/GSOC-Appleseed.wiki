@@ -84,3 +84,11 @@ Classic:
   * It turned out that the rendering process for good and bad pixels is same all the way! Except that in materialsampler.cpp, the m_bsdf->evaluate() is not called for some reason. 
 * Meeting with mentor.
   * I have opened wiki page for Issues: https://github.com/lorentzo/GSOC-Appleseed/wiki/Issues
+
+Good pixels:
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/rendering_process/good_pixel.png)
+
+Bad pixels:
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/rendering_process/bad_pixel.png)
