@@ -20,7 +20,7 @@ I have concluded:
 * `PhysicalSurfaceShader::evaluation()` is using light engine for further value calculation in the intersected point. Example of light engine is [bidirection path tracing light engine](https://github.com/appleseedhq/appleseed/blob/3667a520a7f84edfaaebe20c4813aef67f8e1c42/src/appleseed/renderer/kernel/lighting/bdpt/bdptlightingengine.cpp). Important parameters: `SamplingContext`, `PixelContext`, `ShadingContext`, `ShadingPoint`
 * `BDPTLightingEngine::compute_lighting()`:
   * First, rays are traced from camera `BDPTLightingEngine::trace_camera()` and from light `BDPTLightingEngine::trace_light()`. These functions are using `path_tracer::trace()` which is using `BSDF::sample()` to calculate the incoming direction given the outgoing direction. Also OSL's `shading_context.execute_osl_shading` is performed here.
-  * After that, BDPTLightingEngine::connect() is calling BSDF::evaluate() for results of `BDPTLightingEngine::trace_camera()` and from light `BDPTLightingEngine::trace_light(). `BDPTLightingEngine::connect()` is calling `BSDF::evaluate()` with following parameters:
+  * After that, `BDPTLightingEngine::connect()` is calling `BSDF::evaluate()` for results of `BDPTLightingEngine::trace_camera()` and from light `BDPTLightingEngine::trace_light()`. `BDPTLightingEngine::connect()` is calling `BSDF::evaluate()` with following parameters:
     * data: `camera_vertex.m_bsdf_data`
     * local_geometry: `local_geometry`
       * shading point
