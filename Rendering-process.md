@@ -25,7 +25,7 @@ I have concluded:
     * local_geometry: `local_geometry`
       * shading point
       * geometric normal
-      * shading basis  **NOTE:** OSL shaders can modify the shading basis in the shading point when using bump, normal maps or anisotropy. -- which means that shading basis contains shading normal which is not equal to geometric normal if bump, normal maps or anisotropy are used.
+      * shading basis  **NOTE:** OSL shaders can modify the shading basis in the shading point when using bump, normal maps or anisotropy. -- which means that shading basis contains shading normal which is not equal to geometric normal if bump, normal maps or anisotropy are used. How is [normal mapping modifier](https://github.com/appleseedhq/appleseed/blob/9c6daf3dc8667b57d824ff2f7967f046da317dd2/src/appleseed/renderer/modeling/material/normalmappingmodifier.cpp) and [bumpmappingmodifier](https://github.com/appleseedhq/appleseed/blob/ed7d9f13361d0bddd292b492cf833d12da6561df/src/appleseed/renderer/modeling/material/bumpmappingmodifier.cpp) connected to that?
     * outgoing: `static_cast<Vector3f>(normalize(light_vertex.m_position - camera_vertex.m_position))`
     * incoming: `static_cast<Vector3f>(camera_vertex.m_dir_to_prev_vertex)`
     * other
