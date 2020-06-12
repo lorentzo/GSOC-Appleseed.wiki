@@ -19,7 +19,7 @@ NOTES:
 * A physical surface shader is using lightning engine which is then using OSL shader and/or BSDF::sample() (e.g. bptlightning engine).
 * Light engine is passing light geometry to the BSDF::sample().
 
-### Another approach
+### From physical surface shader on
 * [PhysicalSurfaceShader](https://github.com/appleseedhq/appleseed/blob/0c01e1e67e4e9460eed62bec1cf5b68841587ab9/src/appleseed/renderer/modeling/surfaceshader/physicalsurfaceshader.cpp) is evaluated when primary ray intersects an object.
 * For evaluation `SamplingContext`, `PixelContext`, `ShadingContext`, `ShadingPoint` are used.
   * `shading_context` contains light engine.
