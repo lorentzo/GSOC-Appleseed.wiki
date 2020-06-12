@@ -77,3 +77,10 @@ Modification:
 Classic:
 
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_11_6/106CTdef.png)
+
+### Friday
+* I have traced the rendering process all the way from intersect to `metalBRDF::evaluate()` for one pixel in order to find out why is not called.
+  * The rendering process is exaplained here: https://github.com/lorentzo/GSOC-Appleseed/wiki/Rendering-process
+  * It turned out that the rendering process for good and bad pixels is same all the way! Except that in materialsampler.cpp, the m_bsdf->evaluate() is not called for some reason. 
+* Meeting with mentor.
+  * I have opened wiki page for Issues: https://github.com/lorentzo/GSOC-Appleseed/wiki/Issues
