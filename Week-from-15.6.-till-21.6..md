@@ -12,3 +12,14 @@
 > 6.1. Examine if BSDFSampler::evaluate() and metalBRDF::evaluate() is called.
 
 * Currently no results.
+
+### Tuesday
+* GDB setup...
+* Lars found out that:
+> The materialsampler doesn't call the metalBRDF directly, but the BSDFWrapper::evaluate() (in src/appleseed/renderer/modeling/bsdf/bsdfwrapper.h:198). In that evaluate function, there is a cull check (line 213), which then prevents any further evaluation for the mentioned bad pixels.
+  * This is very useful! Now the complete process is here.
+* Examining bsdfwrapper::evaluate()
+  * before `BSDFImpl::evaluate()` is called, the `is_culled()` is called.
+  * `is_culled()` checks the `incoming` (direction calculated by sample() from outgoing) direction regarding to geometric normal. And here the `cos(n, incoming)` is lower than 0.0 - which clearly means that incoming light direction is below the geometric surface -- the thing I am trying to fix!
+* Future work:
+  * microfacet modification of sample must be analysed. Because that function should produce the correct `incoming` direction.
