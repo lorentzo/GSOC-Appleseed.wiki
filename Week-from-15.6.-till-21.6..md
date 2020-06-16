@@ -21,5 +21,6 @@
 * Examining bsdfwrapper::evaluate()
   * before `BSDFImpl::evaluate()` is called, the `is_culled()` is called.
   * `is_culled()` checks the `incoming` (direction calculated by sample() from outgoing) direction regarding to geometric normal. And here the `cos(n, incoming)` is lower than 0.0 - which clearly means that incoming light direction is below the geometric surface -- the thing I am trying to fix!
+  * Rendering process updated: https://github.com/lorentzo/GSOC-Appleseed/wiki
 * Future work:
   * microfacet modification of sample must be analysed. Because that function should produce the correct `incoming` direction.
