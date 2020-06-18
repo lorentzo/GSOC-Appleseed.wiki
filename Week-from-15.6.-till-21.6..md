@@ -27,7 +27,7 @@
 
 ### Wednesday & Thursday
 * Found out that bsdfwrapper is called before metalBRDF. 
-  * bsdfwrapper contains cosine multiplication and cull check.
+  * bsdfwrapper contains cosine multiplication and cull check. I have disbled cull check and modified cosine multipler.
 * fixed the masking and probability of intersection function calculation. The problem was that I swapped the incoming and outgoing vectors. Outgoing (the view vector) is used in calculation of intersection probability (lambda) of perturbed or tangent facet. While incoming (light direction) is used for masking (G1) calculation.
 * Also, I have fixed the masking in some cases (the provided implementation seems wrong, because it makes more sense and it differs from the paper). The problem was that in i->p->t->o cases, tangent direction should be used instead of perturbed normal.
 * Also I have fixed the usage of incoming/outgoing throughout the code.
@@ -35,3 +35,7 @@
 * I have omitted the testing for perturbed normal validity for now (it seems it is not needed because I am performing calculations in world space).
 * I have checked the vector directions (e.g. reflection calculation can cause problems). Everything seems fine
 * For now the results are better, but still some artefacts are present. I will show it now.
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_18_6/106CBdef.png)
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_18_6/186back_culloff_cosmultoff_CB5.png)
