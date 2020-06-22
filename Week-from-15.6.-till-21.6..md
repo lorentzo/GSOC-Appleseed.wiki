@@ -219,3 +219,67 @@
 > **we just haven't added test scenes for normal mapping, but if you want to do that, it would be a welcome contribution!**
 > As far as I know, bump mapping or normal mapping should give the same perturbed normal in the end, right? (assuming that heights in the bump map are corresponding to normals in normal map).
 > **yes, i think so**
+
+
+> 6. To define the material containing basis modification made by bump or normal map, only difference is keyword bump or normal in displacement_method, right?
+> **that's correct
+> the relevant code is in material.cpp lines 234-284, here are the relevant bits:
+
+> `// Retrieve the displacement method.**`
+
+`> const std::string displacement_method =`
+
+`>     m_params.get_required<std::string>(`
+
+`>         "displacement_method",`
+
+`>         "bump",`
+
+`>         make_vector("bump", "normal"),`
+
+`>         context);`
+
+
+`> // Create the basis modifier.`
+
+`> if (displacement_method == "bump")`
+
+`> {`
+
+`>     const float offset = m_params.get_optional<float>("bump_offset", 0.5f);`
+
+`>     const float amplitude = m_params.get_optional<float>("bump_amplitude", 1.0f);`
+
+`>     return new BumpMappingModifier(displacement_source, offset, amplitude);`
+
+`> }`
+
+`> else`
+
+`> {`
+
+`>     const NormalMappingModifier::UpVector up_vector =`
+
+`>         m_params.get_optional<std::string>("normal_map_up", "z", make_vector("y", "z"), context) == 
+"y"`
+
+`>             ? NormalMappingModifier::UpVectorY`
+
+`>             : NormalMappingModifier::UpVectorZ;`
+
+`>     return new NormalMappingModifier(displacement_source, up_vector);`
+
+`> }`
+
+> **keep in mind that this stuff is specific to the built-in shading system
+> things work differently in OSL**
+
+> 7. metalBRDF::sample(), metalBRDF::evaluate(), metalBRDF::evaluate_pdf() calculate everything in local space without taking in the account the attenuation factor, right? This factor is added in bsdfwrapper.h (cos_multiplier)?
+> **your terminology is potentially confusing here: all these methods take world space arguments and return world space directions
+> cos(incoming, normal) is sometimes called "weakening factor" which is less confusing than "attenuation factor"
+> This factor is added in bsdfwrapper.h (cos_multiplier)?
+> correct, the BSDF value is multiplied by the cosine factor if cosine_mult is true**
+
+> 8. adjoint flag in bsdfwrapper.h is used only for photon mapping?
+> **yes: more generally, it's set to true for adjoint methods, i.e. those for which rays carry importance rather than radiance
+> SPPM is one of the method, light tracing (which is fully functioning but not exposed to the end user) is another**
