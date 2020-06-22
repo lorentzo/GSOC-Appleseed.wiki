@@ -39,3 +39,104 @@
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_18_6/106CBdef.png)
 
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_18_6/186back_culloff_cosmultoff_CB5.png)
+
+### Friday
+* Meeting with mentor. It seems that equation 23 might be wrong. It should be inspected.
+* Questions for franz:
+> 1. Physical surface shader is using lighting engine for color calculation. I am mostly working with path tracing light engine, I have seen there is also bidirectional path tracing lighting engine. Is this engine ready for usage? 
+> **no, BDPT is not finished and not ready; don't bother with it at the moment**
+
+> 2. local_geometry.m_shading_basis.to_parent(). I am bit confused by this to_parent() it should be a inverse to to_local(). That is, to_parent() is actually "to_world()", right? I am guessing that if I have only one object in the scene then the "parent" of that object is the world. But if I have world-obj1-obj2, then calling to_parent() on obj2 gives us obj1 space, right?
+> **yes, absolutely, in appleseed's terminology: local = object, parent = world
+> local/parent is just a generalization of object and world
+> the reason why we need the more general local/parent terms is because appleseed supports the notion of "assemblies" (basically, sub-scenes), and moreover those can be nested arbitrarily
+> but in many places, we just have local = object and parent = world
+> note that even though assemblies can be nested, we compute a "flat" list of assemblies (assembly instances, really) at the beginning of rendering, so the hierarchy is always just object -> assembly instance -> world (i.e. there are always only three spaces, not arbitrarily many)**
+
+> 3. In physicalsurfaceshader.h it is explained that OSL  can modfiy the shading basis.  But in basis modifer tests, bump texture is passed to the genericmaterial which is using BumpMappingModifier/NormalMappingModifier. Is this an older approach?
+> **yes. There are two shading systems in appleseed: the built-in one (the original one), and the OSL one (which came later)
+> both coexist nicely
+> but it certainly makes things slightly confusing for newcomers
+> generic_material is the material type for the built-in shading system
+> osl_material is the material type for the OSL shading system
+> BumpMappingModifier and NormalMappingModifier are exclusively used by the built-in shading system
+> in general, you shouldn't bother with the built-in shading system, we don't plan to really extend it further; that said, all closures that are exposed to OSL are actually part of the built-in shading system (in other words, the same closures --BSDFs, EDFs, etc.-- are used in both shading systems)**
+
+> 4. Despite the method for for basis modification, I assume the perturbed normal is obtained in local (texture) space. While working with BSDF, local_geometry.shading_point provides that perturbed normal in world space. Is this world space perturbed normal obtained by calling local_geometry.m_shading_basis.to_parent() on local perturbed normal? Where m_shading_basis is constructed around geometric normal?
+> one important thing to remember is that in appleseed, generally speaking, shading happens in world space
+> so intersection points, normals, tangents, incoming and outgoing directions, etc. are all expressed in world space when it comes to shading
+> (more on that topic below)
+> Where m_shading_basis is constructed around geometric normal?
+> **the geometric normal is basically never used for shading because that would lead to facetting artifacts; the shading basis is constructed around the (original, unperturbed) shading normal; then the shading basis is optionally modified by the active shading basis modifier (which can be a bump modifier or a normal map modifier)
+> all this happens in ShadingPoint::compute_shading_basis() in shadingpoint.cpp lines 770-861
+> the important bits are:**
+
+> `// Construct an orthonormal basis.`
+
+> `const Vector3d& sn = get_original_shading_normal();`
+
+> `const Vector3d bitangent = cross(tangent, sn);`
+
+> `const double norm_bitangent = norm(bitangent);`
+
+> `...`
+
+> `const Vector3d t = bitangent / norm_bitangent;`
+
+> `const Vector3d s = cross(sn, t);`
+
+> `m_shading_basis.build(sn, s, t);`
+
+> `...`
+
+> `if (material_data.m_basis_modifier)`
+
+> `{`
+
+>     `m_shading_basis =`
+
+>         `material_data.m_basis_modifier->modify(`
+
+>             `*m_texture_cache,`
+
+>             `m_shading_basis,`
+
+>             `*this);`
+
+> `}`
+
+>  I assume the perturbed normal is obtained in local (texture) space
+> **yes; if you want to see how the normal mapping basis modifier works, check normalmappingmodifier.cpp, it's a very short file
+> here's the relevant code:**
+
+> `// Lookup the normal map.`
+
+> `Color3f normal_rgb;`
+
+> `m_map->evaluate(texture_cache, SourceInputs(uv), normal_rgb);`
+
+> `// Reconstruct the normal from the texel value.`
+
+> `const double x = static_cast<double>(normal_rgb[0]);`
+
+> `const double y = static_cast<double>(normal_rgb[m_y]);`
+
+> `const double z = static_cast<double>(normal_rgb[3 - m_y]);`
+
+> `const Vector3d normal(`
+
+>     `x * 2.0 - 1.0,`
+
+>     `y * 2.0 - 1.0,`
+
+>     `z * 2.0 - 1.0);`
+
+> `// Construct an orthonormal basis around the new normal.`
+
+> `return Basis3d(`
+
+>     `normalize(basis.transform_to_parent(normal)),`
+
+>     `basis.get_tangent_u());`
+
+> as you can see, we retrieve the (tangent space) normal, then transform it to world space using the (original, unperturbed) shading basis, which gives us a new (perturbed) shading basis that will be used for all subsequent shading
