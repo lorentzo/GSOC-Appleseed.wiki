@@ -140,3 +140,82 @@
 >     `basis.get_tangent_u());`
 
 > as you can see, we retrieve the (tangent space) normal, then transform it to world space using the (original, unperturbed) shading basis, which gives us a new (perturbed) shading basis that will be used for all subsequent shading
+
+> 4. Just to check, for example in metalBRDF::sample() or metalBRDF::evaluate(), vectors incoming, outgoing, original_shading_normal and shading_normal are all in the same space, that is in world space?
+> **correct, everything is in world space when it comes to shading; these conventions are all stated in src/appleseed/renderer/modeling/bsdf/bsdf.h:**
+
+> `//`
+
+> `// Conventions (Veach, 3.7.5, figure 3.3 on page 93):`
+
+> `//`
+
+> `//   * All direction vectors are expressed in world space.`
+
+> `//`
+
+> `//   * All direction vectors are unit-length and pointing outward.`
+
+> `//`
+
+> `//   * All probability densities are measured with respect to solid angle.`
+
+> `//`
+
+> `//   * When the adjoint flag is false, such as in path tracing, the BSDF`
+
+> `//     characterizes the light flow.`
+
+> `//`
+
+> `//   * When the adjoint flag is true, such as in photon tracing, the BSDF`
+
+> `//     characterizes the importance flow.`
+
+> `//`
+
+> `//   * Regardless of the adjoint flag, light and importance always flow`
+
+> `//     from the incoming direction to the outgoing direction.`
+
+> `//`
+
+> `//   * The incoming direction is always the sampled direction.`
+
+> `//`
+
+> And I should be able to use those vectors in calculation without any transformation to different space?
+> **it depends, you can, but sometimes the first thing a BSDF do in its sample() and evaluate() methods is to convert the incoming directions to tangent space, where the normal is always (0, 1, 0)
+> that often makes sampling and evaluating BSDFs simpler
+> for instance, the metal BRDF does exactly this in its evaluate() method (this code is actually in MicrofacetBRDFHelper which the metal BRDF uses):**
+
+> `template <typename FresnelFun>`
+
+> `static float evaluate(`
+
+>     `const float                     alpha_x,`
+
+>     `const float                     alpha_y,`
+
+>     `FresnelFun                      f,`
+
+>     `const BSDF::LocalGeometry&      local_geometry,`
+
+>     `const foundation::Vector3f&     outgoing,`
+
+>     `const foundation::Vector3f&     incoming,`
+
+>     `Spectrum&                       value)`
+
+> `{`
+
+>     `foundation::Vector3f wo = local_geometry.m_shading_basis.transform_to_local(outgoing);`
+
+>     `foundation::Vector3f wi = local_geometry.m_shading_basis.transform_to_local(incoming);`
+
+>     `...`
+
+> 5. Basis modifer tests (sandbox/tests/test scenes/basis modifiers) use only bump mapping. Is there a reason why normal maps were not used?
+> **we just haven't added test scenes for normal mapping, but if you want to do that, it would be a welcome contribution!**
+> As far as I know, bump mapping or normal mapping should give the same perturbed normal in the end, right? (assuming that heights in the bump map are corresponding to normals in normal map).
+> **yes, i think so**
