@@ -1,0 +1,9 @@
+### Monday & Tuesday
+* Checking the equation 23 and its implementation both in mine and mitsuba code. 
+* It seems everything is correct.
+  * i -> p -> o: view and light direction intersect perturbed normal. Therefore, metalBRDF is evaluated for original view and light directions. Also, perturbed facet is checked for masking and intersection.
+  * i -> p -> t -> o: check how much light is arriving at tangent facet, check how much of it is reflected at a perturbed face, check the intersection probability with perturbed facet. Evaluate metalBRDF using original view and reflected light direction.
+  * i -> t -> p ->o: similar as above but different direction.
+* note the two bullets at pg 7, paragraph 1 (Evaluation and sampling). Here is 1-G1(w'o, wp) explained.
+* note the equation 13. Despite the masking is defined as fraction of microfacets with normal wm visible from wi, the eq13 is independent of input wm (which can be wp or wt). It actually takes the wp and wt in the consideration at the same time. Which is strange at first and this also brought us to wrong conclusions. For understanding equation 13 and masking which is specific for our case look at the figure 6 and its description.
+* Current fix gives the following results:
