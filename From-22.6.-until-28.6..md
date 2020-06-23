@@ -6,4 +6,10 @@
   * i -> t -> p ->o: similar as above but different direction.
 * note the two bullets at pg 7, paragraph 1 (Evaluation and sampling). Here is 1-G1(w'o, wp) explained.
 * note the equation 13. Despite the masking is defined as fraction of microfacets with normal wm visible from wi, the eq13 is independent of input wm (which can be wp or wt). It actually takes the wp and wt in the consideration at the same time. Which is strange at first and this also brought us to wrong conclusions. For understanding equation 13 and masking which is specific for our case look at the figure 6 and its description.
-* Current fix gives the following results:
+* meeting with mentor:
+  * add check for wi, wo validity
+  * add regular dot product and heaviside
+  * move modification to a file.
+* moving a modification to a file
+  * both .cpp and .h separation. Header should be used for definition if templates or inlines are used
+  * for now I think that modification should be on bsdfwrapper level. 
