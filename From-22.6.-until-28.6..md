@@ -24,3 +24,4 @@
 * Further work:
   * light tracing option in .appleseed file.
   * check lambda and G. Check sample().
+  * dark regions are too dark: roughness? Try one pixel sample test.
