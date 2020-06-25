@@ -17,3 +17,9 @@
 ### Wednesday
 * Separating the modification in a file. 
 * Modification is invoked in bsdfwrapper.h
+
+### Thursday
+* Finishing microfacet normal mapping moving to microfacetnormalmappinghelper.h
+* Further work:
+  * light tracing option in .appleseed file.
+  * check lambda and G. Check sample().
