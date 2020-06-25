@@ -13,3 +13,7 @@
 * moving a modification to a file
   * both .cpp and .h separation. Header should be used for definition if templates or inlines are used
   * for now I think that modification should be on bsdfwrapper level. 
+
+### Wednesday
+* Separating the modification in a file. 
+* Modification is invoked in bsdfwrapper.h
