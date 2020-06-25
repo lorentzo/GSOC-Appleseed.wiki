@@ -20,6 +20,7 @@
 
 ### Thursday
 * Finishing microfacet normal mapping moving to microfacetnormalmappinghelper.h
+* Using heaviside in masking.
 * Further work:
   * light tracing option in .appleseed file.
   * check lambda and G. Check sample().
