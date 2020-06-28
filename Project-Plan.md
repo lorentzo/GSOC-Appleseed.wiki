@@ -94,11 +94,7 @@
     * Section 6.2. Algorithm 2
     * Section 5.1. with Section 6.1
   * DEVELOPMENT
-      * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
-        * Aim: understand 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
-      * Modification of `glossyBRDF`.
-        * Aim: 2nd order scattering microfacet based model with specular tangent facet implementation for `sample()`, `evaluate()`, `pdf()`.
-        * Aim: finishing code, testing.
+      * verifying microfacetnormalmappinghelper.
   * TESTING
       * Test scenes: basis modifiers.
   * EVALUATION & DOCUMENTATION
@@ -111,11 +107,7 @@
   * RESEARCH
     * multiple scattering (random walk algorithm)
   * DEVELOPMENT
-      * Investigate supplemental code from mitsuba (default model: `normalmap_microfacet_default`).
-        * Aim: understand 2nd order scattering microfacet based model with specular tangent facet implementation of `sample()`, `evaluate()`, `pdf()`.
-      * Modification of `glossyBRDF`.
-        * Aim: 2nd order scattering microfacet based model with specular tangent facet implementation for `sample()`, `evaluate()`, `pdf()`.
-        * Aim: enhancing code (removing repetitive code, better integration, readibility, checking for Appleseed code guidlines, reusability)
+      * application of microfacetbasednormalmappinghelper on glossyBRDF.
   * TESTING
       * Test scenes: basis modifiers.
       * Adding additional test scenes with geometry and normal maps from the paper.
@@ -129,7 +121,7 @@
   * RESEARCH
     * mutliple scattering: other algorithms.
   * DEVELOPMENT
-      * Modification of `metalBRDF` and `glossyBRDF` for usage in OSL. This means the usage of `keyword` which serves as a flag if microfacet based normal mapping is used.
+      * Modification of microfacetnormalmappinghelper.h for usage in OSL. This means the usage of `keyword` which serves as a flag if microfacet based normal mapping is used.
   * TESTING
       * Testing OSL closures for metal and glossy.
   * EVALUATION & DOCUMENTATION
@@ -143,8 +135,7 @@
     * Sections 5 and 6 from the paper with special attention to equations 23.
       * Aim: understanding which parts of 2nd order scattering microfacet based model with specular tangent facet model can be reused for creating general-case helper class for microfacet based normal mapping.
   * DEVELOPMENT
-    * Continue `metalBRDF` and `glossyBRDF` modification for usage in OSL.
-    * Based on modifications made on `metalBRDF` and `glossyBRDF` figure out which parts can be reused for creating general-case helper class for microfacet based normal mapping which could be then incorporated in other BRDFs.
+    * verification of microfacetnormalmappinghelper in OSL.
   * TESTING
       * `metalBRDF` and `glossyBRDF` on different test scenes.
       * `metal` and `glossy` OSL closures.
