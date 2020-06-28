@@ -25,3 +25,14 @@
   * light tracing option in .appleseed file.
   * check lambda and G. Check sample().
   * dark regions are too dark: roughness? Environment? Try one pixel sample test.
+
+### Friday
+* testing roughness. Rougness doesn't change dark areas for normal mapping
+* testing environment. Environment doesn't change dark areas for normal mapping
+* testing bumps made using real geometry. 
+  * if only point light is used, then shadows are dark and depend on point light position.
+  * **if environment is used, shadows are not so dark!**
+* Also, it seems that evaluate() is called for direct light contribution BSDF value calculation and sample() is used for global, hemisphere sampling, contribution -- that is, sample() should take in the account the environment!
+* it seems that my modification of sample() is wrong.
+* Further work:
+  * sample() modification.
