@@ -3,8 +3,8 @@
 
 **Important dates:**
 * **May 4 - June 1** Community Bonding Period 
-* **June 1 - 29** First coding period **CURRENT**
-* **June 29 - July 3** First evaluation period
+* **June 1 - 29** First coding period 
+* **June 29 - July 3** First evaluation period **CURRENT**
 * **June 29 - July 27** Second coding period
 * **July 27 - 31** Second evaluation period
 * **July 27 - August 24** Final coding period
