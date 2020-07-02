@@ -13,3 +13,9 @@
   * how intersection prob changes the highlights
   * check the modification factors.
   * focus on dark areas.
+
+### Thursday
+* fixing intersection probability function. 
+  * using clamped dot for safe calculation.
+* it seems that view vector is causing problems.
+  * black areas apear when I change camera position but only environment light is used.
