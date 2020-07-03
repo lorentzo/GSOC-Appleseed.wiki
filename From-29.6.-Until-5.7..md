@@ -19,3 +19,10 @@
   * using clamped dot for safe calculation.
 * it seems that view vector is causing problems.
   * black areas apear when I change camera position but only environment light is used.
+
+### Friday
+* Outgoing and incoming vector directions were wrong after the specular reflection on tangent fact. I have fixed that.
+* In some cases masking function returns negative values. 
+  * Not sure yet why.
+* Also in some cases sample() function returns negative values.
+  * Connected with given outgoing direction.
