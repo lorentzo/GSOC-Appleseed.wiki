@@ -39,3 +39,8 @@ as explained above, i.e. "i" refers to incoming (previous) vertex and
 "o" to the outgoing (next) vertex as traced.
 
 * so if I understand correctly, outgoing in appleseed is wo and incoming in appleseed is wi. I have used this notation to fix my code.
+
+### Thursday
+* Refactoring code.
+* for cases where geometric normal is similar to perturbed normal added dot(geometric normal, perturbed normal) > 1.0f-1e6 check. In this case modification is not called.
+
