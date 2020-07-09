@@ -43,4 +43,4 @@ as explained above, i.e. "i" refers to incoming (previous) vertex and
 ### Thursday
 * Refactoring code.
 * for cases where geometric normal is similar to perturbed normal added dot(geometric normal, perturbed normal) > 1.0f-1e6 check. In this case modification is not called.
-
+* Very nice results:
