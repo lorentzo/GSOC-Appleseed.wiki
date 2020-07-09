@@ -87,3 +87,4 @@ Further work:
 * More simple test scenes and comparison with original with different camera and light setup
 * Some complex scenes from paper for comparison
 * Adjoint and cull check in bsdfwrapper
+* Incoming/outgoing with point light
