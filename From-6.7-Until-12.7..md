@@ -44,3 +44,40 @@ as explained above, i.e. "i" refers to incoming (previous) vertex and
 * Refactoring code.
 * for cases where geometric normal is similar to perturbed normal added dot(geometric normal, perturbed normal) > 1.0f-1e6 check. In this case modification is not called.
 * Very nice results:
+
+Original, only environment light:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_9_7/original_onlyenv.png)
+
+Modification, only environment light:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_9_7/modification_onlyenv.png)
+
+Looks good!
+
+Original, point light, generic env:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_9_7/original_point_genericenv.png)
+
+Modification, point light, generic env:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_9_7/modification_point_genericenv.png)
+
+Looks good!
+
+Original, point light, generic env:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_9_7/original_point_genericenv2.png)
+
+Modification, point light, generic env:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_9_7/modification_point_genericenv2.png)
+
+Much better. Problems:
+* Some noise
+* Some dark areas are left. Is that OK? In the paper there are also some dark areas left.
+
+Original, point light, generic env:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_9_7/original_point_genericenv3.png)
+
+Modification, point light, generic env:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_9_7/modification_point_genericenv3.png)
+
+
+Again, much better. Problems:
+* Some noise!
+* Some dark areas are left. Is that OK? In the paper there are also some dark areas left.
