@@ -81,3 +81,9 @@ Modification, point light, generic env:
 Again, much better. Problems:
 * Some noise!
 * Some dark areas are left. Is that OK? In the paper there are also some dark areas left.
+
+Further work:
+* Noise
+* More simple test scenes and comparison with original with different camera and light setup
+* Some complex scenes from paper for comparison
+* Adjoint and cull check in bsdfwrapper
