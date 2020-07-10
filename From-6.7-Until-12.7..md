@@ -90,4 +90,4 @@ Further work:
 * Incoming/outgoing with point light
 
 ### Friday
-* noise that appears on non-normal mapped surface is due to perturbed normal which is should but it is not equal to geometric normal.
+* noise that appears on non-normal mapped surface is due to perturbed normal which is should but it is not equal to geometric normal. In this cases small threshold is introduced. If it is satisfied then modification is not used.
