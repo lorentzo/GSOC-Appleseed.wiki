@@ -90,10 +90,27 @@ Further work:
 * Incoming/outgoing with point light
 
 ### Friday
-* noise that appears on non-normal mapped surface is due to perturbed normal which is should but it is not equal to geometric normal. In this cases small threshold is introduced. If it is satisfied then modification is not used.
+* noise that appears on non-normal mapped surface is due to perturbed normal which is should but it is not equal to geometric normal. In this cases small threshold is introduced. If it is satisfied then modification is not used. Threshold should be 1e-4.
 
 before:
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_10_7/noise.png)
 
 After:
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_10_7/no_noise.png)
+
+Meeting with Franz and Lars:
+* Ask the authors:
+  * sample() in Mitsuba
+  * textures and geometry
+* Create really simple scenes and compare with geometry
+  * only point light: then only the evaluate() is called. Then I know that incoming is light direction and outgoing is camera direction.
+  * simple normals: no normals, uniform, tent, ramp, stars
+  * draw stuff so that I have ground truth (vpython: https://github.com/appleseedhq/appleseed/blob/master/src/appleseed/foundation/utility/vpythonfile.h. python sandbox\tests\unit tests\outputs\test_transform_transforminterpolator.py. install VPython package first. maybe only for Python 2.x, i'm not sure).
+* Simplify tests:
+  * only evaluate
+  * no modification, only ipo, only ipto, only itpo
+* Original is correct. The modification should introduce small changes and small changes in dark areas.
+* Mitsuba:
+  * build
+  * create test scenes and have a ground truth
+* Try to create coloring as in figure 1 (evaluate?)
