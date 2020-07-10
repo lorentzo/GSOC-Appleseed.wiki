@@ -88,3 +88,6 @@ Further work:
 * Some complex scenes from paper for comparison
 * Adjoint and cull check in bsdfwrapper
 * Incoming/outgoing with point light
+
+### Friday
+* noise that appears on non-normal mapped surface is due to perturbed normal which is should but it is not equal to geometric normal.
