@@ -45,7 +45,7 @@
 ### Second coding period and evaluation (29.6.-31.7.)
 * [Week 29.6. - 5.7](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-29.6.-Until-5.7.)
 * [Week 6.7. - 12.7](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-6.7-Until-12.7.)
-* Week 13.7 - 19.7
+* [Week 13.7 - 19.7(https://github.com/lorentzo/GSOC-Appleseed/wiki/From-13.7-Untill-19.7)
 * Week 20.7. - 26.7
 
 ### Third coding period and evaluation (27.7.-31.8.)
