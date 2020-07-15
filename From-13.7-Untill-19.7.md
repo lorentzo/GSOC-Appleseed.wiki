@@ -54,11 +54,11 @@ DirectX VS OpenGL convention:
 * https://doc.babylonjs.com/how_to/normal_maps
 * https://blender.stackexchange.com/questions/100017/directx-vs-opengl-normal-maps
 * https://community.foundry.com/discuss/topic/129960/directx-normal-or-opengl-normal
-* OpenGL expects the first pixel in the texture to be at the bottom (lower-left pixel) and can be thought of as bottom up
-* DirectX expects the first pixel in the texture to be at the top (upper-left pixel) and can be thought of as top down
-* Truly, the only difference between the two formats at the file level is that the Y coordinate is inverted, positive being up in OpenGL and down in DirectX. If you assume the R, G, and B channels map to the coordinate system X, Y, and Z, you can see that we only need to change the G channel of the texture to convert between the formats. 
+* Difference in what direction the graphics API thinks the V direction of UV goes (starting at bottom left and going up, or starting at top left and going down).
+ * OpenGL expects the first pixel in the texture to be at the bottom (lower-left pixel) and can be thought of as bottom up
+ * DirectX expects the first pixel in the texture to be at the top (upper-left pixel) and can be thought of as top down
+* Difference between the two formats at the file level is that the Y coordinate is inverted, positive being up in OpenGL and down in DirectX. If you assume the R, G, and B channels map to the coordinate system X, Y, and Z, you can see that we only need to change the G channel of the texture to convert between the formats.
   * Note that the orientation of the V axis, in the texture coordinates system, is not reliable to define the type of normal map used by an application.
 * Checking the normal map:
   * understand if details on the texture are embossed (stands proud of the surface) or debossed (does not stand proud of the surface)
   * "In DirectX style the pink is at the top right side of an extruded shape"
-*
