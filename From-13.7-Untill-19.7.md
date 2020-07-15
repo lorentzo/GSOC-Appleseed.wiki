@@ -15,3 +15,8 @@ Appleseed original:
 
 Appleseed microfacet:
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_13_7/137simple_modification_lightright.png)
+
+### Tuesday
+* Learned more about scene creation in mitsuba.
+* Created geometry in Blender, baked it into normal map
+* Created same scene in appleseed and mitsuba. 
