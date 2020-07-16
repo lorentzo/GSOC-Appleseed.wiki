@@ -90,3 +90,5 @@ Analysis of mitsuba implementation of microfacet modification:
 * In the case when light is (-1,0,1) both closer and far facet are visible.
   * closer facet. IPO and IPTO cases are activated. I think that IPTO case cause problems. Similar as above, outgoing (light) (-0.8, -0.03, 0.6) is reflected at tangent facet (-0.9999, -0.0055, 0) and results in (0.03, 0.13, 0.99). Incoming (view) is (0.64, -0.01, 0.76). Perturbed facet (0.71, -0.031, 0.71). Therefore, this facet is visible, but it shouldn't be.
   * far facet. ITPO case is activated. Similarly as above, incoming is reflected and then incoming, outgoing and perturbed facet look in the same direction. Therefore, it is visible but it shouldn't be.
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_16_7/mitsuba.pdf)
