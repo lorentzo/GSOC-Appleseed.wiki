@@ -49,6 +49,7 @@ Franz:
 * put aside the microfacet modification stuff entirely
 * keep in mind that there are two normal map conventions (DirectX and OpenGL). Make sure to fully understand how normal maps work, how they're interpreted in both conventions, etc. and make sure you're able to use the normal map correctly in both Mitsuba and appleseed before even considering the microfacet stuff
 
+### Wednesday
 DirectX VS OpenGL convention:
 * http://www.werwackfx.com/index.php/graphictools/graphicsarticles/graphics-articles/45-normalmapsart
 * https://doc.babylonjs.com/how_to/normal_maps
@@ -62,3 +63,28 @@ DirectX VS OpenGL convention:
 * Checking the normal map:
   * understand if details on the texture are embossed (stands proud of the surface) or debossed (does not stand proud of the surface)
   * "In DirectX style the pink is at the top right side of an extruded shape"
+
+The problem was in rotation of normal map. Blender by default bakes normal map for OpenGL convention and mitsuba uses openGL convention. I have rotated the map therefore the problem appeared.
+
+Correct original normal mapping (plane is rotated):
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_15_7/original_correct_rotated.gif)
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_15_7/original_correct.gif)
+
+It might seem wrong, but looking at geometry:
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_15_7/geometry.gif)
+
+Now, microfacet modification:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_15_7/microfacet_correct.gif)
+
+It seems more is visible then it should be.
+
+### Thursday
+Analysis of mitsuba implementation of microfacet modification:
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_15_7/microfacet_correct.gif)
+
+* In the case when the light is (1,0,1) the modification is correct (see real geometry)
+* In the case when light is (0,0,1), the opposite (far) plane is visible due to i->t->p->o case. Incoming (view) vector (0.74, 0.005, 0.68) is reflected on tangent facet (0.999, -0.006, 0) and results in (-0.74, 0.01, 0.68). Opposite (perturbed in this case) facet is (-0.71, 0.003, 0.71) and outgoing (light) is (0.18, 0.014, 0.98). Therefore, opposite (far/perturbed) plane is "visible" and not black. This is not correct (see real geometry)
+* In the case when light is (-1,0,1) both closer and far facet are visible.
