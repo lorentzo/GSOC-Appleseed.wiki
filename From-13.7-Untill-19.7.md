@@ -124,3 +124,6 @@ If they're black because they should be, then the microfacet modification can cr
 Or other things that are important to debug then.
 That way, you don't just have to rely on a single-pixel debug mechanism, but can have a broader overview of what happens"
   4. Return to microfacet in general with color-coding knowledge. 
+
+* Comparison of masking function: Heaviside function is zero in my code and it doesn't exist in mitsuba modification. 
+  * outgoing is called twice. Only incoming (light) vector is different. Currently it doesn't make sense.
