@@ -114,6 +114,9 @@ normal mapping microfacet
   * perturbed normal is same, but y coordinate is different in some cases. The case is when G channel is 128 and y should be 0 but in appleseed is -0.0039 and in mitsuba is 0.0039.
   * intersection probability is same. Check!
   * masking function is different. Why?
+* Lars made some really nice real life experiments
+  * "Question is: Are the black areas in the (regular) normal mapped result shadow/non-reflection black, or are they black as in the 1st Figure of the paper?
+If they're black because they should be, then the microfacet modification can create non-plausible results, which we should at least know. If they're black because there is some problem as described in Figure 1, then the microfacet code would improve correctness."
 * Meeting with Lars:
   1. Fix normal map problem with y coordinate.
   2. Take a little time to compare masking and intersection probs bit further
