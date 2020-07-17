@@ -91,5 +91,33 @@ We have three cases that depend where the light is.
 3) light position (-1,0,1). Light is at "top".
 3.1) Closer (in this case perturbed) facet is visible. This is due to i->p->t->o case. Outgoing direction which is obstructed in regular normal mapping is reflected on tangent facet and therefore visible to perturbed facet. Again, single pixel rendering confirms this. Outgoing (light) (-0.8, -0.03, 0.6) is reflected at tangent facet (-0.9999, -0.0055, 0) and results in (0.03, 0.13, 0.99). Incoming (view) is (0.64, -0.01, 0.76). Perturbed facet (0.71, -0.031, 0.71). Therefore, this facet is visible. This is not true as we can see in geometry scene.
 3.2) Far (in this case perturbed) facet is visible. In this case i->t->p->o case is responsible for that. Incoming which is obstructed in regular normal mapping is reflected at tangent facet and therefore visible to perturbed (far) facet. Using single pixel test incoming direction (0.75 -0.0002 0.66) is reflected at tangent facet (-0.9999, -0.0055, 0) and results in (-0.75 0.0081 0.66). Outgoing direction is (0.27 -0.0006 0.96). Perturbed facet is (-0.71 0.004 0.71).
+
 I have also made sketches for these cases: https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_16_7/mitsuba.pdf
 To conclude, the reason why the regular normal mapping differs from microfacet modification is due to 2nd order scattering (i->p->t->o and i ->t->p->o) cases. That is, reflection on tangent facet
+
+Therefore, I have created the lower geometry:
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_16_7/geometry.gif)
+
+normal mapping regular
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_16_7/regular_normal.gif)
+
+normal mapping microfacet
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_16_7/microfacet.gif)
+
+### Friday
+* Comparing single pixel renderers in appleseed and mitsuba.
+  * view (wi mitsuba, outgoing appleseed) is same. The y coordinate is bit off. Difference might be due to transformation of camera. 
+  * light (wo mitsuba, incoming appleseed) is same. But for some reason the y coordinate is bit off. But difference is small and it is the same for other light positions. 
+  * perturbed normal is same, but y coordinate is different in some cases. The case is when G channel is 128 and y should be 0 but in appleseed is -0.0039 and in mitsuba is 0.0039.
+  * intersection probability is same. Check!
+  * masking function is different. Why?
+* Meeting with Lars:
+  1. Fix normal map problem with y coordinate.
+  2. Take a little time to compare masking and intersection probs bit further
+  3. Make color coding. "And I thought about not just coloring the two cases they had there [in the paper]. As soon as you know how to color the scene by things that happen during the rendering process, you can color everything that's interesting (e.g. you could colorcode in RGB which path contributes how much to the result, e.g. by having i -> p -> o = Red, i -> t -> p -> o = Green and i -> p -> t -> o = Blue or so)
+Or other things that are important to debug then.
+That way, you don't just have to rely on a single-pixel debug mechanism, but can have a broader overview of what happens"
+  4. Return to microfacet in general with color-coding knowledge. 
