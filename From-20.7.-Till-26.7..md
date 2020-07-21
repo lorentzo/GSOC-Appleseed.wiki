@@ -14,3 +14,9 @@
 Example:
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_21_7/microfacet_color_code_v(2%2C0%2C2)_l(0%2C0%2C1).png)
 green is IPO, red is IPTO and yellow is ITPO case.
+
+* Started working on color coding in mitsuba
+* Future work:
+  * finish color coding in mitsuba
+  * compare the color coding made in appleseed with theory
+  * compare the color coding from mitsuba to appleseed
