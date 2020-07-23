@@ -36,3 +36,37 @@ green is IPO, red is IPTO and yellow is ITPO case.
   * Cull
   * Suspicious faces in final renders investigation (theory)
   * check the cos(wi,wp) term contribution
+
+### Thursday
+* comparison between original normal mapping and microfacet normal mapping both in appleseed and mitsuba:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_23_7/appleseed_modification.png)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_23_7/mitsuba_modification%C5%BE.png)
+Scene contains one point light. That is placed in (x,0,1) where x = {0,1,-1}. Image title shows what is the current x. Also, image title shows if original or microfacet is used. Appleseed scene is bit darker due to roughness value.
+There are some things I would like to point out and discuss.
+1. Comparing the differences of original and microfacet normal mapping between appleseed and mitsuba it can be seen that behaviour is quite similar. That is, my modification is similar to ground truth.
+2. The thing that is "wrong" in both appleseed and mitsuba is that the face opposite to light source is bit brighter in microfacet normal mapping than original normal mapping. And I say "wrong" because it is not due to implementation, rather due to original idea of the microfacet normal mapping. This can be explained using color coding:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_23_7/appleseed_modification_colorcode.png)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_23_7/mitsuba_modification_colorcode.png)
+Just a general notes. Blue in appleseed represents areas where normal map is (quite) similar to original shading normal. In mitsuba they have larger threshold, but it is not changing the final render. So this can be ignored. Only the normal mapped areas are of interest.
+Green represents IPO case, red IPTO, and yellow ITPO. And image names contain where the light is (light is placed in (x,0,1) where x = {0,1,-1}).
+First, it can be seen that microfacet normal mapping affects the same normal mapped areas both in appleseed and mitsuba.
+But more importantly, same normal mapped areas are affected multiple times. For example, middle row (x=1). I would say that this explains why is back facet in this case is brighter. Similar inference can be made for other cases where we have face opposite to light.
+Again, that is why I say this is "wrong". Now, this is a part of equation 23. So, I would say this is not due to implementation, rather the theory.
+
+Just for a case of experiment, I took a more complex normal map and did comparison of original normal mapping in mitsuba and appleseed. I have inspected following only visually:
+
+Mitsuba (original and modification)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_23_7/_mitsuba_original_simple6.png)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_23_7/_mitsuba_microfacet_simple6_uv1-1.png)
+Appleseed (original and modification)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_23_7/original_simple6_uv1-1.png)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_23_7/microfacet_simple6_uv1-1.png)
+
+Currently, it is not important to go into the details. Just a high level observations.
+1. comparing behaviour of original normal mapping compared to microfacet normal mapping is similar for mitsuba and appleseed: the image is brighter a bit and we have additional highlights. To connect with previous images: we can see that facets that are darker in original have highlighs in modification. And only those facets that are looking away. As I have mentioned, this can be explained using color coding (that is why I have introduced the simple example first) - multiple scattering happens for the one face due to scattering on tangent facet.
+2. Although behavior is similar. It can be seen that the renders in mitsuba and appleseed are mirrored around y axis.
+3. Problem in (2) actually pointed to new problem with this normal map (which is OpenGL style, made in Blender). In the case of this normal map I had to scale the V by -1 while creating texture instance in order to get the highlights in place. This had to be done both in appleseed and mitsuba. This is something that I didn't know before, and that is why the examples I showed before had arbitrary highlights.
+
+To point out the important stuff from all I have written by now:
+* the only thing that is bit off are those highlights in facets opposite and facing away from the light source. This is present in both my and author code/renders. Color coding explain this so it is not a implementation error rather a specific case of 2nd order scattering presented in the paper. I will investigate this particular problem further but I am currently not sure what to about that.
+* for this complex normal map, it seems that V should be scaled by -1, othervise the highlights are off. This is something I should investigate bit more because currently, I don't understand why is this needed at all.
