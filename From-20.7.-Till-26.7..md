@@ -70,3 +70,11 @@ Currently, it is not important to go into the details. Just a high level observa
 To point out the important stuff from all I have written by now:
 * the only thing that is bit off are those highlights in facets opposite and facing away from the light source. This is present in both my and author code/renders. Color coding explain this so it is not a implementation error rather a specific case of 2nd order scattering presented in the paper. I will investigate this particular problem further but I am currently not sure what to about that.
 * for this complex normal map, it seems that V should be scaled by -1, othervise the highlights are off. This is something I should investigate bit more because currently, I don't understand why is this needed at all.
+
+Further work:
+* test with normal map "simple2" (light positions, color coding, highlights, UV)
+* Theory proof of color coding and explanation of highlights present in modification
+* Try different normal maps and see:
+  * how mitsuba and appleseed behaves
+  * why is scaling -v needed
+
