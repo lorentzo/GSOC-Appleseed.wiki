@@ -80,3 +80,11 @@ Further work:
 
 ### Friday
 OK, to clear up things with scaling V in UV while creating the texture instance. Appleseed uses DX normal map convention. This is especially important when we have normal maps non-symmetrical around y axis. I had to scale V by -1 in non-symmetrical (y axis) normal map so that I can get DX convention (-y) from OpenGL convention because I am baking maps in OpenGL convention (+y).
+
+OpenGL normal map:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_24_7/simple5_rotbake_GL.png)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_24_7/rot_gl_y1.png)
+
+DirectX normal map:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_24_7/simple5_rotbake_DX.png)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_24_7/rot_dx_y1.png)
