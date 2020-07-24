@@ -78,3 +78,5 @@ Further work:
   * how mitsuba and appleseed behaves
   * why is scaling -v needed
 
+### Friday
+OK, to clear up things with scaling V in UV while creating the texture instance. Appleseed uses DX normal map convention. This is especially important when we have normal maps non-symmetrical around y axis. I had to scale V by -1 in non-symmetrical (y axis) normal map so that I can get DX convention (-y) from OpenGL convention because I am baking maps in OpenGL convention (+y).
