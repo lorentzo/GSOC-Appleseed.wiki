@@ -36,13 +36,13 @@
 * [Week 18.5. - 24.5.](https://github.com/lorentzo/GSOC-Appleseed/wiki/week-18.5.-Till-24.5.)
 * [Week 25.5. - 31.5](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-25.5-Till-31.5.)
 
-### First coding period and evaluation (1.6.-3.7.)
+### First coding period and evaluation (1.6.-28.6.)
 * [Week 1.6. - 7.6.](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-1.6.-To-7.6.)
 * [Week 8.6. - 14.6](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-8.6.-Till-14.6.)
 * [Week 15.6. - 21.6.](https://github.com/lorentzo/GSOC-Appleseed/wiki/Week-from-15.6.-till-21.6.)
 * [Week 22.6. - 28.6.](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-22.6.-until-28.6.)
 
-### Second coding period and evaluation (29.6.-31.7.)
+### Second coding period and evaluation (29.6.-26.7.)
 * [Week 29.6. - 5.7](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-29.6.-Until-5.7.)
 * [Week 6.7. - 12.7](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-6.7-Until-12.7.)
 * [Week 13.7 - 19.7](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-13.7-Untill-19.7)
