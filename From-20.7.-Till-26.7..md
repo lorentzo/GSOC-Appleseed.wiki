@@ -103,3 +103,14 @@ DirectX normal map:
     * https://www.pinterest.com/pin/476677941802401478/
     * https://www.pinterest.com/bombjack73/normal-map/
   * open issue for reading normal maps: G channel, 128
+
+* Performing matching
+ * it seems that light intensity in mitsuba should be lower (e.g. 1) while in appleseed higher (e.g. 2)
+ * it seems that roughness in mitsuba should be lower (e.g. 0.1) while in appleseed higher (e.g. 0.3)
+
+Comparing Appleseed and mitsuba modification:
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_24_7/match_mitsuba/microfacet_x-1y-1.png)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_24_7/match_appleseed/microfacet_x-1y1.png)
+
+More here: https://github.com/lorentzo/GSOC-Appleseed/tree/master/metalBRDF/results_24_7/match_mitsuba and here https://github.com/lorentzo/GSOC-Appleseed/tree/master/metalBRDF/results_24_7/match_appleseed
