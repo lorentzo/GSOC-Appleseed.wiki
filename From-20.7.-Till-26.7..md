@@ -88,3 +88,18 @@ OpenGL normal map:
 DirectX normal map:
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_24_7/simple5_rotbake_DX.png)
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_24_7/rot_dx_y1.png)
+
+* Performing tests:
+  * different light positions, different normal maps
+  * original normal mapping and microfacet comparison in appleseed and mitsuba.
+* Quite similar.
+* Meeting with Franz and Lars
+  * match the parameters in appleseed and mitsuba scenes
+    * roughness, light, export (sRGB)
+    * try other simpler BRDFs (Lambertian)
+  * Redo tests in mitsuba and appleseed (specifically: x=1, y=1, simple6 normal map. Due to H?)
+  * change view directions and see if highlights in simple6 are OK
+  * complex normal maps (DX!)
+    * https://www.pinterest.com/pin/476677941802401478/
+    * https://www.pinterest.com/bombjack73/normal-map/
+  * open issue for reading normal maps: G channel, 128
