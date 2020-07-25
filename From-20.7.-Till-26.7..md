@@ -103,6 +103,7 @@ DirectX normal map:
     * https://www.pinterest.com/pin/476677941802401478/
     * https://www.pinterest.com/bombjack73/normal-map/
   * open issue for reading normal maps: G channel, 128
+  * compare real geometry and its normal maps for highlights
 
 * Performing matching
  * it seems that light intensity in mitsuba should be lower (e.g. 1) while in appleseed higher (e.g. 2)
