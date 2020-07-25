@@ -114,3 +114,9 @@ Comparing Appleseed and mitsuba modification:
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_24_7/match_appleseed/microfacet_x-1y1.png)
 
 More here: https://github.com/lorentzo/GSOC-Appleseed/tree/master/metalBRDF/results_24_7/match_mitsuba and here https://github.com/lorentzo/GSOC-Appleseed/tree/master/metalBRDF/results_24_7/match_appleseed
+
+### Saturday
+* Comparing real geometry highlights and highlights from same normal mapped surface:
+
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_25_7/geom.png)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_25_7/match.png)
