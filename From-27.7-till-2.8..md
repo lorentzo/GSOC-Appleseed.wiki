@@ -22,7 +22,8 @@ Appleseed original:
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_27_7/original_complex_appleseed.png)
 Appleseed modification:
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_27_7/microfacet_complex1_appleseed.png)
-
+In some cases additional shadows exist in appleseed modification. Those shadows are correct because they are not visibile to light as it is visible in original render.
+Those shadows are existing in appleseed microfacet modification because of cull check.
 * making mitsuba renders sharp.
   * problem was in film filtering.
 
