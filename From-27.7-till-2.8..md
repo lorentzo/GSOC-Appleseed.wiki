@@ -3,6 +3,7 @@
 Geometry:
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_27_7/geom6_y-1.png)
 Normal map:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_27_7/original_y-1.png)
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/metalBRDF/results_27_7/wiggle.gif)
 * Matching the appleseed and mitsuba. To get the same visual appearance:
   * light intensity must be higher in appleseed
