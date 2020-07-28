@@ -49,7 +49,7 @@
 * [Week 20.7. - 26.7](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-20.7.-Till-26.7.)
 
 ### Third coding period and evaluation (27.7.-31.8.)
-* [Week](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-27.7-till-2.8.)
+* [Week 27.7 - 2.8](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-27.7-till-2.8.)
 * Week
 * Week
 * Week
