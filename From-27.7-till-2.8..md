@@ -32,3 +32,19 @@ Those shadows are existing in appleseed microfacet modification because of cull 
   * matching mitsuba and appleseed with same parameters
   * testing with environment (sample)
   * create a switch for microfacet modification
+
+### Tuesday
+* Implementing switch/flag to enable/disable microfacet normal mapping.
+  * Implemented in BSDF as optional`InputValues` (`metadata`) which can be set in project file or OSL closure. 
+  * Example for `metalBRDF`. 
+    *`metalBRDF` is inheriting the `BSDF` which is inheriting `Entity`. `Entity` has `get_params()` function which gives `ParamArray` which has `get_required()` or `get_optional()`. 
+    * microfacet_normal_mapping flag is first defined in `metalBRDF.h` in `InputValues`, then in `metalBRDF.cpp` set to `m_inputs` and add to `metadata`.
+* Making tests with sheenBRDF (good for cloth). 
+  * sheen is quite dark, therefore light should be closer.
+* Testing the modification under environment light in mitsuba and appleseed
+  * hard to make same visual appearance with same parameters.
+* Further:
+  * testing the modification under environment lighting 
+    * mitsuba scene, appleseed scene.
+    * simpler scenes.
+    * finding suspicious highlights/shadows and color-coding.
