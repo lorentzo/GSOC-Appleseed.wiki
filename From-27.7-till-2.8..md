@@ -74,4 +74,5 @@ mitsuba microfacet:
   * "Sensors in Mitsuba areright-handed" -- mitsuba manual pg 135 -- "To switch the handedness, flip any one of the axes, e.g. bypassing a scale transformation like <scale x="-1"/> to the sensor’s toWorld parameter."
   * Problem appeared because appleseed scene was exported from blender, and mitsuba camera was set using look-at notation. 
 * problem of matching appleseed and mitsuba scenes:
-  * color spaces: srgb, linear_rgb, spectrum. While defining point, const_environment or diffuse reflectance use same colorspace.
+  * color spaces: srgb, linear_rgb, spectrum. While defining point, const_environment or diffuse reflectance/illumination use same colorspace.
+  * roughness: mitsuba uses alpha, appleseed uses roughness. Relation alpha = roughness * roughness (if anisotropy = 0). Map roughness to microfacet distribution function's alpha parameter in a perceptually linear fashion.
