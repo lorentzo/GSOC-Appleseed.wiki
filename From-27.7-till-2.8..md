@@ -75,4 +75,23 @@ mitsuba microfacet:
   * Problem appeared because appleseed scene was exported from blender, and mitsuba camera was set using look-at notation. 
 * problem of matching appleseed and mitsuba scenes:
   * color spaces: srgb, linear_rgb, spectrum. While defining point, const_environment or diffuse reflectance/illumination use same colorspace.
-  * roughness: mitsuba uses alpha, appleseed uses roughness. Relation alpha = roughness * roughness (if anisotropy = 0). Map roughness to microfacet distribution function's alpha parameter in a perceptually linear fashion.
+  * roughness: mitsuba uses alpha, appleseed uses roughness. Relation alpha = roughness * roughness (if anisotropy = 0). Map roughness to microfacet distribution function's alpha parameter in a perceptually linear fashion (https://github.com/appleseedhq/appleseed/blob/2f760372c5350c6b3a15908caad4ba116ab5c3c5/src/appleseed/renderer/modeling/bsdf/microfacethelper.h#L63)
+* very similar appearance in appleseed and mitsuba with the same params.
+
+appleseed:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_29_7/appleseed_%20original_metal_r0.3_pointRGB2_x-1_y1_z1.png)
+mitsuba:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_29_7/mitsuba_original_metal_a0.09_pointRGB2_x-1y-1z1.png)
+
+* Dealing with cull. Cull check is present in mitsuba original normal mapping. While it is not present in mitsuba microfacet modification. Existing cull check available in appleseed is not correct for microfacet normal mapping. This is due to IPTO case where incoming is reflected. Therefore, cull check should be performed for IPO, IPTO and ITPO case separately (similar as cosine weight)
+
+appleseed:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_29_7/appleseed_microfacet_metal_r0.3_pointRGB2_x-1_y1_z1_CULLcorrect.png)
+
+mitsuba:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_29_7/mitsuba_microfacet_metal_a0.09_pointRGB2_x-1y-1z1_CULLcorrect.png)
+
+Further work:
+* mitsuba for blender
+* only environment testing
+* se if position is using same units in mitsuba and appleseed.
