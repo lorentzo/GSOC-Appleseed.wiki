@@ -73,3 +73,5 @@ mitsuba microfacet:
 * problem of mirroring normal map in mitsuba compared to appleseed (e.g. simple6):
   * "Sensors in Mitsuba areright-handed" -- mitsuba manual pg 135 -- "To switch the handedness, flip any one of the axes, e.g. bypassing a scale transformation like <scale x="-1"/> to the sensor’s toWorld parameter."
   * Problem appeared because appleseed scene was exported from blender, and mitsuba camera was set using look-at notation. 
+* problem of matching appleseed and mitsuba scenes:
+  * color spaces: srgb, linear_rgb, spectrum. While defining point, const_environment or diffuse reflectance use same colorspace.
