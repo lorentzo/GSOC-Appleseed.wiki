@@ -68,3 +68,8 @@ mitsuba microfacet:
     * mitsuba scene, appleseed scene.
     * simpler scenes.
     * finding suspicious highlights/shadows and color-coding.
+
+### Wednesday
+* problem of mirroring normal map in mitsuba compared to appleseed (e.g. simple6):
+  * "Sensors in Mitsuba areright-handed" -- mitsuba manual pg 135 -- "To switch the handedness, flip any one of the axes, e.g. bypassing a scale transformation like <scale x="-1"/> to the sensor’s toWorld parameter."
+  * Problem appeared because appleseed scene was exported from blender, and mitsuba camera was set using look-at notation. 
