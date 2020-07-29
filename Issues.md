@@ -2,6 +2,7 @@
 * Try Furnance test (after implementing glossyBRDF)
 
 ### Implementation 
+* microfacet_normal mapping flag in material? How to access it from bsdfwrapper?
 * `sample()` function in mitsuba is bit unclear
 * conversion of normal map RGB values to vectors: if channel has 128 it is not 0 but 0.0039.
 * use keyword proposed by Est that enable/disable microfacet normal mapping for other BRDFs (not only metal, sheen and diffuse).
