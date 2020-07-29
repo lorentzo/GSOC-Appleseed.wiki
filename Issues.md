@@ -5,7 +5,7 @@
 * `sample()` function in mitsuba is bit unclear
 * conversion of normal map RGB values to vectors: if channel has 128 it is not 0 but 0.0039.
 * use keyword proposed by Est that enable/disable microfacet normal mapping for other BRDFs (not only metal, sheen and diffuse).
-* problem of mirroring normal map in mitsuba compared to appleseed (e.g. simple6)
+* problem of mirroring normal map in mitsuba compared to appleseed (e.g. simple6) -- "Sensors in Mitsuba areright-handed" -- mitsuba manual pg 135 -- "To switch the handedness, flip any one of the axes, e.g. bypassing a scale transformation like<scale x="-1"/>to the sensor’stoWorldparameter."
 * Consider the check: `if(dot(perturbed_normal_world, original_normal_world) <= 0 // cos theta`
    `|| std::abs(perturbed_normal_world.x) < 1e-6`
    `|| std::abs(perturbed_normal_world.y) < 1e-6)`. Lars proposed: `dot(pertubed_normal_world, geometric_normal_world) >= 1 - 1e-6) or`
