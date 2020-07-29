@@ -41,8 +41,28 @@ Those shadows are existing in appleseed microfacet modification because of cull 
     * microfacet_normal_mapping flag is first defined in `metalBRDF.h` in `InputValues`, then in `metalBRDF.cpp` set to `m_inputs` and add to `metadata`.
 * Making tests with sheenBRDF (good for cloth). 
   * sheen is quite dark, therefore light should be closer.
+
+Original:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_28_7/original_sheen_z0.1x0.2.png)
+
+Microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_28_7/microfacet_sheen_z0.1x0.2.png)
+
 * Testing the modification under environment light in mitsuba and appleseed
   * hard to make same visual appearance with same parameters.
+
+appleseed original:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_28_7/original_complex1_appleseed.png)
+
+appleseed microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_28_7/microfacet_complex1_appleseed.png)
+
+mitsuba original:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_28_7/original_complex_mitsuba.png)
+
+mitsuba microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_28_7/microfacet_complex_mitsuba.png)
+
 * Further:
   * testing the modification under environment lighting 
     * mitsuba scene, appleseed scene.
