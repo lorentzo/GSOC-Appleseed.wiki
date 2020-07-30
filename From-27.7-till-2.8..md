@@ -95,3 +95,6 @@ Further work:
 * mitsuba for blender
 * only environment testing
 * se if position is using same units in mitsuba and appleseed.
+
+# Thursday
+* evnironment testing: 3 different normal maps
