@@ -97,4 +97,35 @@ Further work:
 * se if position is using same units in mitsuba and appleseed.
 
 # Thursday
-* evnironment testing: 3 different normal maps
+* testing sample() using only environment light. Simple normal map:
+
+Appleseed original:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_30_7/appleseed_original_metal_r0.9_envRGB1_simple7.png)
+
+Appleseed microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_30_7/appleseed_microfacet_metal_r0.9_envRGB1_simple7.png)
+
+Mitsuba original:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_30_7/mitsuba_original_simple7_envRGB1_a0.81.png)
+
+Mitsuba microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_30_7/mitsuba_microfacet_simple7_envRGB1_a0.81.png)
+
+Color coding: 
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_30_7/mitsuba_appleseed_colorcode_simple7.png)
+
+Complex normal map:
+Appleseed original:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_30_7/appleseed_original_metal_r0.9_envRGB1_complex1.png)
+
+Appleseed microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_30_7/appleseed_microfacet_metal_r0.9_envRGB1_complex1.png)
+
+Mitsuba original:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_30_7/mitsuba_oirginal_complex1_envRGB1_a0.81.png)
+
+Mitsuba microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_30_7/mitsuba_microfacet_complex1_envRGB1_a0.81.png)
+
+Similar shadows as in mitsuba original are seen for lower roughness in appleseed: 
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_30_7/appleseed_original_metal_r0.6_envRGB1_complex1.png)
