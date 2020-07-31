@@ -142,3 +142,6 @@ Similar shadows as in mitsuba original are seen for lower roughness in appleseed
   * beside roughness, normal incidence should be used.
     * mitsuba uses either explicit material or eta and k of index of refraction. Using: Al
     * appleseed uses normal incidence. Using 0.93 which is Al.
+* comparing metal (Al, 0.93), env light, roughness (0.9/0.81alpha, 0.5/0.25alpha)
+  * appleseed original is much brighter in areas where mitsuba is dark
+  * microfacet in appleseed and mitsuba behave the same
