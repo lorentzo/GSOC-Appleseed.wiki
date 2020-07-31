@@ -145,3 +145,4 @@ Similar shadows as in mitsuba original are seen for lower roughness in appleseed
 * comparing metal (Al, 0.93), env light, roughness (0.9/0.81alpha, 0.5/0.25alpha)
   * appleseed original is much brighter in areas where mitsuba is dark
   * microfacet in appleseed and mitsuba behave the same
+* area light tests
