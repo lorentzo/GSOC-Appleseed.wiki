@@ -129,3 +129,9 @@ Mitsuba microfacet:
 
 Similar shadows as in mitsuba original are seen for lower roughness in appleseed: 
 ![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_30_7/appleseed_original_metal_r0.6_envRGB1_complex1.png)
+
+# Friday
+* Mitsuba for blender:
+  * http://mitsuba-renderer.org/plugins.html
+  * Download mitsuba-blender plugin. Add plugin to scripts/addons. Add path to mitsuba instalation.
+  * Exporting works good for camera, geometry and light position.
