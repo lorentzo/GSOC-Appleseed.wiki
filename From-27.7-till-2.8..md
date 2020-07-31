@@ -135,3 +135,10 @@ Similar shadows as in mitsuba original are seen for lower roughness in appleseed
   * http://mitsuba-renderer.org/plugins.html
   * Download mitsuba-blender plugin. Add plugin to scripts/addons. Add path to mitsuba instalation.
   * Exporting works good for camera, geometry and light position.
+* Using simple material for scene environment matching: diffuse:
+  * same in appleseed and mitsuba with same parameters
+  * appleseed diffuse with normal mapping is not working?
+* Scene matching with metal and environment:
+  * beside roughness, normal incidence should be used.
+    * mitsuba uses either explicit material or eta and k of index of refraction. Using: Al
+    * appleseed uses normal incidence. Using 0.93 which is Al.
