@@ -145,4 +145,25 @@ Similar shadows as in mitsuba original are seen for lower roughness in appleseed
 * comparing metal (Al, 0.93), env light, roughness (0.9/0.81alpha, 0.5/0.25alpha)
   * appleseed original is much brighter in areas where mitsuba is dark
   * microfacet in appleseed and mitsuba behave the same
-* area light tests
+* area light tests with metal material:
+Mitsuba original and microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_31_7/mitsuba_original_simple6_area.png)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_31_7/mitsuba_microfacet_simple6_area.png)
+Appleseed original and microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_31_7/appleseed_original_simple6_area.png)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_31_7/appleseed_microfacet_simple6_area.png)
+Mitsuba microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_31_7/mitsuba_microfacet_circle_area_metal_r0.09.png)
+Appleseed microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_31_7/appleseed_microfacet_circle_area_metal_r0.3.png)
+Problem with brightness jump. All other is OK.
+
+Area light testing with new normal map:
+Mitsuba original and microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_31_7/mitsuba_original_circle2_area_metal_r0.09.png)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_31_7/mitsuba_microfacet_circle2_area_metal_r0.09.png)
+Appleseed original and microfacet:
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_31_7/appleseed_original_circle2_area_metal_r0.3.png)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_31_7/appleseed_microfacet_circle2_area_metal_r0.3.png)
+
+General behavior is OK.
