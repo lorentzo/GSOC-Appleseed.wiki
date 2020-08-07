@@ -6,8 +6,8 @@
 * **June 1 - 29** First coding period 
 * **June 29 - July 3** First evaluation period 
 * **June 29 - July 27** Second coding period 
-* **July 27 - 31** Second evaluation period **CURRENT**
-* **July 27 - August 24** Final coding period
+* **July 27 - 31** Second evaluation period 
+* **July 27 - August 24** Final coding period **CURRENT**
 * **August 24 - 31** Students submit their code, write the final report.
 * **September 8** Students passing GSoC 2020 are announced
 
