@@ -58,3 +58,20 @@ There are several things I am planning to do:
 Lars:
 * prepare code for PR.
 * think about final report.
+
+### Thursday
+Further testing. Problem appeared: if geometry is not in x-y axis. Tangent calculation was wrong. The solution:
+* construct basis around original shading normal
+* transfrom perturbed normal to local space using original basis
+* calculate tangent as: tangent = perturbed(-x,0,-z)
+* transform local tangent to world using original basis.
+
+### Friday
+Working with OSL.
+
+Normal map material construction with OSL can be done using max OSL shaders (color_texture and normal_map).
+
+It turned out that OSL metadata can't be accessed from bsdfwrapper for finding out the microfacet normal mapping flag.
+
+### Sunday
+Adding microfacet flag in material metadata. Material metadata can be accessed from local_geometry.
