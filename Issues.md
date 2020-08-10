@@ -1,9 +1,8 @@
 * Explore NaN values that occur using certain normal maps and metalBRDF.
 * Try Furnance test (after implementing glossyBRDF)
+* tangent calculation function.
 
 ### Implementation 
-* microfacet_normal mapping flag in material? How to access it from bsdfwrapper?
-* `sample()` function in mitsuba is bit unclear
 * conversion of normal map RGB values to vectors: if channel has 128 it is not 0 but 0.0039.
 * use keyword proposed by Est that enable/disable microfacet normal mapping for other BRDFs (not only metal, sheen and diffuse).
 * Consider the check: `if(dot(perturbed_normal_world, original_normal_world) <= 0 // cos theta`
@@ -12,7 +11,6 @@
 `std::abs(pertubed_normal_local.y - geometric_normal_local) < 1e-6` -- also note "in local space, y is the principal direction" -- also "I'm totally in favor of calling the "regular pipeline" if the pertubed normal is (almost) equal to the geometric one. Anything else seems counterintuitive to me."
 
 ### Tests
-* comparing mitsuba and applseed: why are light intensity and roughness so different?
 * add normal mapping tests
 * use more complex normal maps (not synthetic)
 
