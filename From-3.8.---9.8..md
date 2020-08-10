@@ -66,12 +66,17 @@ Further testing. Problem appeared: if geometry is not in x-y axis. Tangent calcu
 * calculate tangent as: tangent = perturbed(-x,0,-z)
 * transform local tangent to world using original basis.
 
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_6_8/microfacet_cubescene_metal_point5_r0.5_wrong_tangent_mark.png)
+![](https://github.com/lorentzo/GSOC-Appleseed/blob/master/results_6_8/appleseed_microfacet_cubescene_metal_point5_r0.5test.png)
+
 ### Friday
 Working with OSL.
 
 Normal map material construction with OSL can be done using max OSL shaders (color_texture and normal_map).
 
-It turned out that OSL metadata can't be accessed from bsdfwrapper for finding out the microfacet normal mapping flag.
+It turned out that OSL metadata can't be accessed from bsdfwrapper for finding out the microfacet normal mapping flag. This is becase void* is pointing to block of memory which should be unpacked using structure known only at BSDF level.
 
 ### Sunday
-Adding microfacet flag in material metadata. Material metadata can be accessed from local_geometry.
+
+Solution for finding microfacet normal mapping flag.
+Adding microfacet flag in material metadata. Material metadata can be accessed from local_geometry in bsdfwrapper.
