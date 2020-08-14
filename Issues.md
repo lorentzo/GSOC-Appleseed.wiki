@@ -1,12 +1,7 @@
-* Explore NaN values that occur using certain normal maps and metalBRDF.
-* Try Furnance test (after implementing glossyBRDF)
-
-### Implementation 
 
 ### Tests
-* add normal mapping tests
-* use more complex normal maps (not synthetic)
-
+* Explore NaN values that occur using complex1_GL.
+* Try Furnance test (after implementing glossyBRDF)
 
 ### General coding style
 * Make the signatures of microfacet based modification functions as close as possible to existing functions.
