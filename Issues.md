@@ -2,6 +2,8 @@
 * align function call and constructor parameters
 * https://github.com/appleseedhq/appleseed/wiki/Copyright-Notices
 * untabify the whole file. The tab size is 4, indent is 4 as well and all tabs have to be spaces. Check the alignment afterwards.
+* line widths: function parameters and other lines
+* variables in blocks where used
 
 
 ### Tests
