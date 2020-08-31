@@ -7,8 +7,8 @@
 * **June 29 - July 3** First evaluation period 
 * **June 29 - July 27** Second coding period 
 * **July 27 - 31** Second evaluation period 
-* **July 27 - August 24** Final coding period **CURRENT**
-* **August 24 - 31** Students submit their code, write the final report.
+* **July 27 - August 24** Final coding period 
+* **August 24 - 31** Students submit their code, write the final report. **CURRENT**
 * **September 8** Students passing GSoC 2020 are announced
 
 ## Project Plan and deliverables
@@ -52,8 +52,12 @@
 * [Week 27.7 - 2.8](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-27.7-till-2.8.)
 * [Week 3.8. - 9.8.](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-3.8.---9.8.)
 * [Week 10.8 - 16.8.](https://github.com/lorentzo/GSOC-Appleseed/wiki/10.8.---16.8)
-* [week 17.8 - 23.8]()
+* [week 17.8 - 23.8](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-17.8-till-23.8.)
 * [Week 24-30.8.](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-24.8.-Until-30.8.)
+
+### Final evaluation (31.9. - 6.9.)
+PR: https://github.com/appleseedhq/appleseed/pull/2886
+Report: https://github.com/lorentzo/GSOC-2020-Report
 
 ### Appleseed inspired
 * [Animation](https://github.com/lorentzo/GSOC-Appleseed/wiki/Appleseed-inspired:-animation)
