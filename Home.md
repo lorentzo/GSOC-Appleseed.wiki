@@ -52,6 +52,7 @@
 * [Week 27.7 - 2.8](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-27.7-till-2.8.)
 * [Week 3.8. - 9.8.](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-3.8.---9.8.)
 * [Week 10.8 - 16.8.](https://github.com/lorentzo/GSOC-Appleseed/wiki/10.8.---16.8)
+* [week 17.8 - 23.8]()
 * [Week 24-30.8.](https://github.com/lorentzo/GSOC-Appleseed/wiki/From-24.8.-Until-30.8.)
 
 ### Appleseed inspired
