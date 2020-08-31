@@ -57,6 +57,7 @@
 
 ### Final evaluation (31.9. - 6.9.)
 PR: https://github.com/appleseedhq/appleseed/pull/2886
+
 Report: https://github.com/lorentzo/GSOC-2020-Report
 
 ### Appleseed inspired
